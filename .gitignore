@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+*.db-wal
+*.db-shm
+*.db.bak
+*.db.*.bak
+*.db.damaged-*
+*.bak
+*.bak2
+*.orig
+*~

@@ -1,0 +1,47 @@
+"""Depth as capacity. The only place the depth divisor lives."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+Orientation = Literal["front", "side", "top_stack"]
+
+EYE_LO_MM = 1100
+EYE_HI_MM = 1450
+
+
+def extent(orientation: Orientation, width_mm: int, depth_mm: int) -> int:
+    """Shelf width consumed by one unit."""
+    return depth_mm if orientation == "side" else width_mm
+
+
+def depth_used(orientation: Orientation, width_mm: int, depth_mm: int) -> int:
+    """Shelf depth consumed by one unit."""
+    return width_mm if orientation == "side" else depth_mm
+
+
+def units_deep(usable_depth_mm: int, depth_used_mm: int) -> int:
+    """Whole units front to back. Zero means the shelf is too shallow."""
+    if depth_used_mm <= 0:
+        return 0
+    return usable_depth_mm // depth_used_mm
+
+
+def total_units(facings: int, deep: int, stack: int) -> int:
+    return facings * deep * stack
+
+
+def in_eye_band(elevation_mm: int) -> bool:
+    return EYE_LO_MM <= elevation_mm <= EYE_HI_MM
+    
+    
+def inch(mm: int) -> str:
+    """Display helper: millimetres as inches, one decimal."""
+    return f"{mm / 25.4:.1f}in"
+
+
+def mass(g: int) -> str:
+    """Display helper: grams as ounces, pounds once past a pound."""
+    if g >= 453.59237:
+        return f"{g / 453.59237:.2f}lb"
+    return f"{g / 28.349523125:.1f}oz"    
