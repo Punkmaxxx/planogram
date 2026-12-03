@@ -7,6 +7,7 @@ from collections.abc import Iterator
 from dataclasses import asdict
 
 from fastapi import APIRouter, Depends, Query, Response
+from pydantic import BaseModel
 from sqlmodel import Session, select
 
 from .. import autofill
@@ -437,3 +438,55 @@ def export_csv(fixture_id: int, db: Session = Depends(db_dep)) -> Response:
 def export_pack(fixture_id: int, db: Session = Depends(db_dep)) -> Response:
     fixture = fixture_or_404(db, fixture_id)
     return Response(pack_html(db, fixture), media_type="text/html")
+
+
+class MoveIn(BaseModel):
+    delta: int | None = None
+    before_id: int | None = None
+
+
+@router.post("/placements/{placement_id}/move")
+def move_placement(
+    placement_id: int, body: MoveIn | None = None, db: Session = Depends(db_dep)
+) -> dict:
+    p = db.get(Placement, placement_id)
+    if p is None:
+        raise NotFound(f"placement {placement_id} not found")
+    shelf = shelf_or_404(db, p.shelf_id)
+    fixture = fixture_or_404(db, shelf.fixture_id)
+    body = body or MoveIn()
+
+    rows = list(db.exec(select(Placement).where(Placement.shelf_id == shelf.id)
+                        .order_by(Placement.x_mm)).all())
+    index = next((i for i, r in enumerate(rows) if r.id == placement_id), None)
+    if index is None:
+        raise NotFound(f"placement {placement_id} not on shelf {shelf.id}")
+
+    if body.before_id is not None:
+        target = next((i for i, r in enumerate(rows) if r.id == body.before_id), None)
+        if target is None:
+            raise NotFound(f"placement {body.before_id} not on shelf {shelf.id}")
+        new_index = target
+    else:
+        new_index = index + (body.delta or 0)
+    new_index = max(0, min(len(rows) - 1, new_index))
+    if new_index == index:
+        return {"moved": 0}
+
+    widths = {}
+    for r in rows:
+        prod = product_or_404(db, r.product_id)
+        widths[r.id] = extent(r.orientation, prod.width_mm, prod.depth_mm) * r.facings  # type: ignore[arg-type]
+    if sum(widths.values()) > fixture.width_mm:
+        raise InsufficientWidth(fixture.width_mm, sum(widths.values()))
+
+    rows.pop(index)
+    rows.insert(new_index, p)
+
+    cursor = 0
+    for r in rows:
+        r.x_mm = cursor
+        cursor += widths[r.id]
+        db.add(r)
+    db.commit()
+    return {"moved": 1, "index": new_index}
