@@ -135,6 +135,22 @@ def delete_shelf(shelf_id: int, db: Session = Depends(db_dep)) -> Response:
     return Response(status_code=204)
 
 
+@router.delete("/fixtures/{fixture_id}", status_code=204)
+def delete_fixture(fixture_id: int, db: Session = Depends(db_dep)) -> Response:
+    fixture = fixture_or_404(db, fixture_id)
+    shelf_ids = [sh.id for sh in shelves_of(db, fixture_id)]
+    if shelf_ids:
+        for p in db.exec(select(Placement).where(Placement.shelf_id.in_(shelf_ids))).all():
+            db.delete(p)
+        for row in db.exec(select(ProposalRow).where(ProposalRow.shelf_id.in_(shelf_ids))).all():
+            db.delete(row)
+    for sh in shelves_of(db, fixture_id):
+        db.delete(sh)
+    db.delete(fixture)
+    db.commit()
+    return Response(status_code=204)
+
+
 @router.get("/fixtures/{fixture_id}/layout", response_model=LayoutOut)
 def get_layout(fixture_id: int, db: Session = Depends(db_dep)) -> LayoutOut:
     fixture = fixture_or_404(db, fixture_id)

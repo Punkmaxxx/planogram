@@ -583,6 +583,37 @@ window.addEventListener('pointerup', async e => {
   try { await api(`/placements/${id}/move`, json('POST', {before_id: over.id})); await refresh(); }
   catch (err) { alert(`${err.code}: ${err.detail}`); }
 });
+
+(function fixtureDelButton() {
+  const sel = $('fixtureSel');
+  if (!sel) return;
+  const b = document.createElement('button');
+  b.id = 'fixtureDel';
+  b.textContent = '\u2212';
+  b.title = 'delete this gondola';
+  b.style.marginLeft = '6px';
+  b.onclick = async () => {
+    const id = S.fixtureId;
+    if (!id) return;
+    const f = S.layout && S.layout.fixture;
+    const n = S.layout ? S.layout.shelves.length : 0;
+    if (!confirm(`Delete ${f ? f.name : 'gondola #' + id} and its ${n} shelf/shelves?`)) return;
+    try {
+      await api(`/fixtures/${id}`, {method: 'DELETE'});
+      const list = await api('/fixtures');
+      paintFixtureOptions(list);
+      if (list.length) { await selectFixture(list[0].id); }
+      else {
+        S.fixtureId = null; S.layout = null; S.shelf = null;
+        localStorage.removeItem('fixtureId');
+        $('selInfo').textContent = 'No shelf selected';
+        $('stage').innerHTML = '';
+        $('placementList').innerHTML = '';
+      }
+    } catch (e) { alert(`${e.code}: ${e.detail}`); }
+  };
+  sel.parentNode.insertBefore(b, sel.nextSibling);
+})();
 </script>
 </body>
 </html>
