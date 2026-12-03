@@ -81,11 +81,14 @@ def _order(
     """Brands strongest first, then each brand's own block. Jitter shuffles neighbours."""
     best = {b: max(c.velocity for c in g) for b, g in groups.items()}
 
-    def brand_key(b: str) -> float:
-        return -best[b] * (1 + rng.uniform(-randomness, randomness))
+    def jitter() -> float:
+        return rng.uniform(-1.0, 1.0) * randomness * 5.0
 
-    def cand_key(c: Candidate) -> tuple[float, float]:
-        return (-(c.velocity * (1 + rng.uniform(-randomness, randomness))), -c.margin)
+    def brand_key(b: str) -> float:
+        return -(best[b] + jitter())
+
+    def cand_key(c: Candidate) -> tuple[float, float, int]:
+        return (-(c.velocity + jitter()), -c.margin, -c.weight_g)
 
     ordered: list[Candidate] = []
     for brand in sorted(groups, key=brand_key):

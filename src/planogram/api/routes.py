@@ -303,7 +303,6 @@ def shelf_findings(shelf_id: int, db: Session = Depends(db_dep)) -> list[dict]:
         shelf_load_g=shelf.load_g,
         current_load_g=load_of(db, shelf),
         placements=placement_views(db, shelf_id),
-        randomness=randomness,
         rules=rules(db),
     )
     return [asdict(f) for f in found]
