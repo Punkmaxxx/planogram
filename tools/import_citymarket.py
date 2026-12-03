@@ -91,10 +91,29 @@ SKU = re.compile(r"\[UNFI #(\d+)\]")
 G = {"OZ": 28.3495, "FZ": 29.5735, "LB": 453.592, "G": 1.0, "CT": 1.0}
 
 
-def get(url: str, timeout: int = 30) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def get(url: str, timeout: int = 30, tries: int = 5) -> bytes:
+    """Serve sitemaps from the local cache; retry rate limits and transient 5xx."""
+    if url.startswith("https://citymarket.provisions.coop/"):
+        tail = url.rsplit("/", 1)[-1]
+        local = CACHE / ("index.xml" if tail == "sitemap.xml" else tail)
+        if local.is_file():
+            return local.read_bytes()
+    delay = 5.0
+    for attempt in range(tries):
+        req = urllib.request.Request(url, headers={"User-Agent": UA,
+                                                  "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == tries - 1:
+                raise
+            ra = e.headers.get("Retry-After")
+            wait = float(ra) if ra and ra.isdigit() else delay
+            print(f"    {e.code}, waiting {wait:.0f}s")
+            time.sleep(wait)
+            delay *= 2
+    raise RuntimeError("unreachable")
 
 
 def fmt_for(size: float, unit: str, cat: str, default: str, desc: str) -> str:
@@ -224,10 +243,10 @@ def main() -> None:
             continue
 
         con.execute(
-            "insert into product (code, upc, brand, description, category, width_mm, "
-            "height_mm, depth_mm, weight_g, velocity, margin, verified, source_url) "
-            "values (?,?,?,?,?,?,?,?,?,?,?,0,?)",
-            (code, sku.zfill(11)[-11:], a.brand, desc, cat, w, h, d, grams,
+            "insert into product (code, upc, brand, description, category, format, "
+            "width_mm, height_mm, depth_mm, weight_g, velocity, margin, verified, source_url) "
+            "values (?,?,?,?,?,?,?,?,?,?,?,?,0,?)",
+            (code, sku.zfill(11)[-11:], a.brand, desc, cat, fmt, w, h, d, grams,
              8 + (n * 7) % 22, 0.25 + (n % 14) / 100.0, r["url"]))
         n += 1
         if img and not a.no_images:

@@ -58,6 +58,11 @@ def _wanted_facings(velocity: float) -> int:
     return 1
 
 
+def _min_need(c: Candidate, shelf_depth_mm: int) -> int:
+    """Grams for one facing, one deep, one high - the smallest useful placement."""
+    return c.weight_g * max(1, units_deep(shelf_depth_mm, depth_used("front", c.width_mm, c.depth_mm)))
+
+
 def _first_fit(occupied: list[Span], shelf_width_mm: int, width: int) -> int | None:
     """Leftmost x where width fits clear of everything, or None."""
     if width > shelf_width_mm:
@@ -136,23 +141,33 @@ def propose(
             rejected.append(Rejection(c.id, "skipped"))
             continue
 
-        deep = max(1, units_deep(shelf_depth_mm, depth_used("front", c.width_mm, c.depth_mm)))
-        per_unit = c.weight_g * deep
+        per_unit = _min_need(c, shelf_depth_mm)
         stack = min(stack_cap, max(1, band_mm // c.height_mm))
 
         facings = min(_wanted_facings(c.velocity), max_f)
         if randomness and rng.random() < randomness * 0.6:
             facings = min(max_f, max(min_f, facings + rng.choice((-1, 1))))
 
-        x: int | None = None
-        while facings >= min_f:
-            spot = _first_fit(occupied, shelf_width_mm, c.width_mm * facings)
-            if spot is not None and per_unit * facings * stack <= remaining:
-                x = spot
-                break
-            facings -= 1
+        # keep one facing's worth of load free for every viable SKU still to come,
+        # so an early fast mover cannot consume the shelf and starve the rest.
+        reserve = 0
+        for other in ordered[ordered.index(c) + 1:]:
+            if other.height_mm <= band_mm and other.depth_mm <= shelf_depth_mm:
+                reserve += _min_need(other, shelf_depth_mm)
+        budget = remaining - reserve
 
-        if x is None or facings < min_f:
+        # breadth beats depth: shed stack before facings
+        x: int | None = None
+        for st in range(stack, 0, -1):
+            for f in range(facings, min_f - 1, -1):
+                spot = _first_fit(occupied, shelf_width_mm, c.width_mm * f)
+                if spot is not None and per_unit * f * st <= budget:
+                    x, facings, stack = spot, f, st
+                    break
+            if x is not None:
+                break
+
+        if x is None:
             rejected.append(Rejection(c.id, "no width or load headroom"))
             continue
 

@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
+from sqlalchemy.exc import OperationalError
 from sqlmodel import SQLModel, create_engine
 
 from .api import errors
@@ -23,14 +24,20 @@ engine = create_engine(
 
 
 def apply_migrations() -> None:
-    sql = Path("migrations/001_init.sql").read_text()
+    path = Path("migrations/001_init.sql")
+    if not path.is_file():
+        return
     with engine.begin() as conn:
-        for statement in filter(None, (s.strip() for s in sql.split(";"))):
-            conn.execute(text(statement))
+        for statement in filter(None, (s.strip() for s in path.read_text().split(";"))):
+            try:
+                conn.execute(text(statement))
+            except OperationalError:   # table already exists
+                pass
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    apply_migrations()
     SQLModel.metadata.create_all(engine)
     yield
 

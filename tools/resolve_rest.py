@@ -8,12 +8,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+GO = "--go" in sys.argv
 spec = importlib.util.spec_from_file_location("w", ROOT / "tools" / "woodstock.py")
 w = importlib.util.module_from_spec(spec)
 sys.argv = ["w"]
 spec.loader.exec_module(w)
 
-GO = "--go" in sys.argv
 index = {w.base(n): w.key(g) for _, g, n in w.parse_index(w.load_index())}
 
 con = sqlite3.connect(ROOT / "planogram.db")

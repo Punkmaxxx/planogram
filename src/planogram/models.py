@@ -30,6 +30,8 @@ class Product(SQLModel, table=True):
     brand: str = Field(index=True)
     description: str
     category: str = Field(index=True)
+    format: str = ""
+    source_url: str | None = None
     width_mm: int
     height_mm: int
     depth_mm: int
