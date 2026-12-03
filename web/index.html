@@ -476,9 +476,12 @@ $('clearShelf').onclick = async () => {
   await refresh();
 };
 $('autofill').onclick = async () => {
-  const r = Number($('rnd').value);
-  const prop = await api(`/shelves/${S.shelf}/autofill?randomness=${r}`, {method:'POST'});
-  if (!confirm(`${prop.items.length} proposed, ${prop.rejected.length} rejected. Apply?`)) return;
+  const q = new URLSearchParams({randomness: $('rnd').value});
+  if (S.brand) q.set('brand', S.brand);
+  if (S.cat) q.set('category', S.cat);
+  const scope = [S.brand, S.cat].filter(Boolean).join(' / ') || 'all products';
+  const prop = await api(`/shelves/${S.shelf}/autofill?${q}`, {method:'POST'});
+  if (!confirm(`${prop.items.length} proposed for ${scope}, ${prop.rejected.length} rejected. Apply?`)) return;
   await api(`/proposals/${prop.proposal_id}/apply`, json('POST', {accept:null}));
   await refresh();
 };
