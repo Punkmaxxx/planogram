@@ -55,6 +55,9 @@
   .hard{color:#fca5a5}.soft{color:#fcd34d}.ok{color:#86efac}.muted{color:var(--dim)}
   .legend{font-size:10px;color:var(--dim);line-height:1.5}
   .legend b{color:var(--fg)}
+  .row .mv{padding:0 2px;line-height:1.1;color:var(--dim);background:none;border:0;cursor:pointer}
+  .row .mv:hover{color:var(--fg)}
+  body.dragging, body.dragging *{cursor:grabbing}
 </style>
 </head>
 <body>
@@ -497,6 +500,89 @@ addEventListener('keydown', e => {
 });
 
 boot().catch(e => alert(`${e.code}: ${e.detail}`));
+
+/* --- shelf rearrange --- */
+let mvBusy = false;
+
+function mvDecorate() {
+  if (mvBusy) return;
+  mvBusy = true;
+  try {
+    const list = $('placementList');
+    if (!list) return;
+    [...list.children].forEach(row => {
+      if (row.querySelector('.mv')) return;
+      const xb = row.querySelector('[data-x]');
+      const id = xb && Number(xb.dataset.x);
+      if (!id) return;
+      [-1, 1].forEach(d => {
+        const b = document.createElement('button');
+        b.className = 'mv';
+        b.textContent = d < 0 ? '\u2191' : '\u2193';
+        b.title = d < 0 ? 'move left' : 'move right';
+        b.onclick = async ev => {
+          ev.stopPropagation();
+          try { await api(`/placements/${id}/move`, json('POST', {delta: d})); await refresh(); }
+          catch (e) { alert(`${e.code}: ${e.detail}`); }
+        };
+        row.appendChild(b);
+      });
+    });
+  } finally { setTimeout(() => { mvBusy = false; }, 0); }
+}
+
+(function mvHook() {
+  const list = $('placementList');
+  if (!list) return setTimeout(mvHook, 100);
+  new MutationObserver(mvDecorate).observe(list, {childList: true, subtree: true});
+  mvDecorate();
+})();
+
+let dragId = null, dragMoved = false, dragX0 = 0;
+
+function placementAt(clientX) {
+  const svg = $('stage').querySelector('svg');
+  const sh = S.layout && S.layout.shelves.find(x => x.id === S.shelf);
+  if (!svg || !sh || !sh.placements.length) return null;
+  const groups = [...svg.querySelectorAll('g')].filter(g => g.querySelector('image, use'));
+  if (!groups.length) return null;
+  if (groups.length === sh.placements.length) {
+    for (let i = 0; i < groups.length; i++) {
+      const b = groups[i].getBoundingClientRect();
+      if (b.width && clientX >= b.left && clientX <= b.right) return sh.placements[i];
+    }
+    return null;
+  }
+  let best = null, bestD = Infinity;
+  for (const g of groups) {
+    const b = g.getBoundingClientRect();
+    if (!b.width) continue;
+    const d = Math.abs((b.left + b.right) / 2 - clientX);
+    if (d < bestD) { bestD = d; best = g; }
+  }
+  return best ? sh.placements[groups.indexOf(best)] || null : null;
+}
+
+$('stage').addEventListener('pointerdown', e => {
+  if (!S.shelf) return;
+  const pl = placementAt(e.clientX);
+  if (!pl) return;
+  dragId = pl.id; dragMoved = false; dragX0 = e.clientX;
+  document.body.classList.add('dragging');
+});
+$('stage').addEventListener('pointermove', e => {
+  if (dragId && Math.abs(e.clientX - dragX0) > 4) dragMoved = true;
+});
+window.addEventListener('pointerup', async e => {
+  if (!dragId) return;
+  const id = dragId; dragId = null;
+  document.body.classList.remove('dragging');
+  if (!dragMoved) return;
+  const over = placementAt(e.clientX);
+  if (!over || over.id === id) return;
+  try { await api(`/placements/${id}/move`, json('POST', {before_id: over.id})); await refresh(); }
+  catch (err) { alert(`${err.code}: ${err.detail}`); }
+});
 </script>
 </body>
 </html>
