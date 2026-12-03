@@ -303,6 +303,7 @@ def shelf_findings(shelf_id: int, db: Session = Depends(db_dep)) -> list[dict]:
         shelf_load_g=shelf.load_g,
         current_load_g=load_of(db, shelf),
         placements=placement_views(db, shelf_id),
+        randomness=randomness,
         rules=rules(db),
     )
     return [asdict(f) for f in found]
@@ -313,6 +314,7 @@ def autofill_shelf(
     shelf_id: int,
     brand: str | None = None,
     category: str | None = None,
+    randomness: float = 0.0,
     db: Session = Depends(db_dep),
 ) -> ProposalOut:
     shelf = shelf_or_404(db, shelf_id)
@@ -322,7 +324,7 @@ def autofill_shelf(
     cands = [
         autofill.Candidate(p.id or 0, p.brand, p.width_mm, p.height_mm, p.depth_mm,
                            p.weight_g, p.velocity, p.margin)
-        for p in catalogue(db, brand, category) if p.id not in here
+        for p in catalogue(db, brand, category) if p.id not in here and p.brand != "Gap"
     ]
     proposal = autofill.propose(
         shelf_width_mm=fixture.width_mm,
