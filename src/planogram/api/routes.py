@@ -171,6 +171,15 @@ def get_layout(fixture_id: int, db: Session = Depends(db_dep)) -> LayoutOut:
     )
 
 
+@router.delete("/shelves/{shelf_id}/placements", status_code=204)
+def clear_shelf(shelf_id: int, db: Session = Depends(db_dep)) -> Response:
+    shelf_or_404(db, shelf_id)
+    for p in placements_of(db, shelf_id):
+        db.delete(p)
+    db.commit()
+    return Response(status_code=204)
+
+
 @router.post("/shelves/{shelf_id}/placements", response_model=PlacementOut, status_code=201)
 def place(shelf_id: int, body: PlacementIn, db: Session = Depends(db_dep)) -> PlacementOut:
     shelf = shelf_or_404(db, shelf_id)
@@ -332,6 +341,7 @@ def autofill_shelf(
         load_headroom_g=max(0, shelf.load_g - load_of(db, shelf)),
         existing=occupied(db, shelf_id),
         candidates=cands,
+        randomness=randomness,
         rules=rules(db),
     )
     payload = {
