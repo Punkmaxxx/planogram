@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from collections.abc import Iterator
 from dataclasses import asdict
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, Query, Response
 from pydantic import BaseModel
@@ -13,6 +14,7 @@ from sqlmodel import Session, select
 from .. import autofill
 from ..errors import (
     FacingsOutOfRange, HardRuleViolation, InsufficientWidth, NotFound,
+    ProposalAlreadyApplied,
     ShelfOverload, StackExceeded, TooDeep, TooTall,
 )
 from ..export import pack_html, schedule_csv
@@ -39,6 +41,13 @@ def db_dep() -> Iterator[Session]:
 
     with Session(engine) as session:
         yield session
+
+
+def _invalidate(fixture: Fixture, db: Session) -> None:
+    """Any edit invalidates an approval, so the fixture must be re-approved."""
+    if fixture.status == "approved":
+        fixture.status = "draft"
+        db.add(fixture)
 
 
 def _placement_out(db: Session, p: Placement) -> PlacementOut:
@@ -99,6 +108,7 @@ def create_shelf(fixture_id: int, body: ShelfIn, db: Session = Depends(db_dep)) 
         raise TooTall(f"elevation {inch(body.elevation_mm)} outside height {inch(fixture.height_mm)}")
     shelf = Shelf(fixture_id=fixture_id, **body.model_dump())
     db.add(shelf)
+    _invalidate(fixture, db)
     db.commit()
     db.refresh(shelf)
     return {"id": shelf.id, "elevation_mm": shelf.elevation_mm,
@@ -119,6 +129,7 @@ def patch_shelf(shelf_id: int, body: ShelfPatch, db: Session = Depends(db_dep)) 
     for key, value in data.items():
         setattr(shelf, key, value)
     db.add(shelf)
+    _invalidate(fixture, db)
     db.commit()
     db.refresh(shelf)
     return {"id": shelf.id, "elevation_mm": shelf.elevation_mm,
@@ -128,8 +139,12 @@ def patch_shelf(shelf_id: int, body: ShelfPatch, db: Session = Depends(db_dep)) 
 @router.delete("/shelves/{shelf_id}", status_code=204)
 def delete_shelf(shelf_id: int, db: Session = Depends(db_dep)) -> Response:
     shelf = shelf_or_404(db, shelf_id)
+    fixture = fixture_or_404(db, shelf.fixture_id)
     for p in placements_of(db, shelf_id):
         db.delete(p)
+    for row in db.exec(select(ProposalRow).where(ProposalRow.shelf_id == shelf_id)).all():
+        db.delete(row)
+    _invalidate(fixture, db)
     db.delete(shelf)
     db.commit()
     return Response(status_code=204)
@@ -173,7 +188,8 @@ def get_layout(fixture_id: int, db: Session = Depends(db_dep)) -> LayoutOut:
 
 @router.delete("/shelves/{shelf_id}/placements", status_code=204)
 def clear_shelf(shelf_id: int, db: Session = Depends(db_dep)) -> Response:
-    shelf_or_404(db, shelf_id)
+    shelf = shelf_or_404(db, shelf_id)
+    _invalidate(fixture_or_404(db, shelf.fixture_id), db)
     for p in placements_of(db, shelf_id):
         db.delete(p)
     db.commit()
@@ -211,6 +227,7 @@ def place(shelf_id: int, body: PlacementIn, db: Session = Depends(db_dep)) -> Pl
 
     placement = Placement(shelf_id=shelf_id, x_mm=x, **body.model_dump(exclude={"x_mm"}))
     db.add(placement)
+    _invalidate(fixture, db)
     db.commit()
     db.refresh(placement)
     return _placement_out(db, placement)
@@ -287,6 +304,7 @@ def patch_placement(placement_id: int, body: PlacementPatch, db: Session = Depen
     p.facings, p.stack, p.orientation = facings, stack, orientation
     p.locked = data.get("locked", p.locked)
     db.add(p)
+    _invalidate(fixture, db)
     db.commit()
     db.refresh(p)
     return _placement_out(db, p)
@@ -297,6 +315,8 @@ def delete_placement(placement_id: int, db: Session = Depends(db_dep)) -> Respon
     p = db.get(Placement, placement_id)
     if p is None:
         raise NotFound(f"placement {placement_id} not found")
+    shelf = shelf_or_404(db, p.shelf_id)
+    _invalidate(fixture_or_404(db, shelf.fixture_id), db)
     db.delete(p)
     db.commit()
     return Response(status_code=204)
@@ -364,6 +384,8 @@ def apply_proposal(proposal_id: int, body: ApplyIn, db: Session = Depends(db_dep
     shelf = shelf_or_404(db, row.shelf_id)
     fixture = fixture_or_404(db, shelf.fixture_id)
     payload = json.loads(row.payload)
+    if row.applied_at is not None:
+        raise ProposalAlreadyApplied(f"proposal {proposal_id} already applied at {row.applied_at}")
 
     applied, skipped = 0, []
     spans = occupied(db, row.shelf_id)
@@ -391,6 +413,9 @@ def apply_proposal(proposal_id: int, body: ApplyIn, db: Session = Depends(db_dep
         spans.append(Span(x, x + width))
         headroom -= added
         applied += 1
+    row.applied_at = datetime.now(UTC).isoformat()
+    db.add(row)
+    _invalidate(fixture, db)
     db.commit()
     return {"applied": applied, "skipped": skipped}
 
@@ -515,5 +540,6 @@ def move_placement(
         r.x_mm = cursor
         cursor += widths[r.id]
         db.add(r)
+    _invalidate(fixture, db)
     db.commit()
     return {"moved": 1, "index": new_index}

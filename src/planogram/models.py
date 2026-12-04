@@ -65,3 +65,5 @@ class ProposalRow(SQLModel, table=True):
     shelf_id: int = Field(foreign_key="shelf.id")
     payload: str
     created_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
+    applied_at: str | None = None
+    applied_at: str | None = None

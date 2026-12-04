@@ -51,6 +51,14 @@ class FacingsOutOfRange(ValidationFailure):
     code = "FACINGS_OUT_OF_RANGE"
 
 
+class ProposalAlreadyApplied(PlanogramError):
+    code, status = "PROPOSAL_ALREADY_APPLIED", 409
+
+
+class ProposalAlreadyApplied(PlanogramError):
+    code, status = "PROPOSAL_ALREADY_APPLIED", 409
+
+
 class HardRuleViolation(PlanogramError):
     code, status = "HARD_RULE_VIOLATION", 409
 

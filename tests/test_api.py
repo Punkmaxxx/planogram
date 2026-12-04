@@ -60,3 +60,44 @@ def test_rules_crud(client):
     created = client.post("/api/v1/rules", json={"kind": "max_facings", "param": 4}).json()
     assert client.patch(f"/api/v1/rules/{created['id']}", json={"kind": "max_facings", "param": 2}).json()["param"] == 2
     assert client.delete(f"/api/v1/rules/{created['id']}").status_code == 204
+
+
+def test_apply_twice_is_refused(client, product, shelf):
+    _, sh = shelf
+    prop = client.post(f"/api/v1/shelves/{sh['id']}/autofill").json()
+    first = client.post(f"/api/v1/proposals/{prop['proposal_id']}/apply", json={"accept": None})
+    assert first.status_code == 201
+    again = client.post(f"/api/v1/proposals/{prop['proposal_id']}/apply", json={"accept": None})
+    assert again.status_code == 409
+    assert again.json()["code"] == "PROPOSAL_ALREADY_APPLIED"
+
+
+def test_delete_shelf_removes_its_proposals(client, product, shelf, db):
+    from sqlmodel import select
+    from planogram.models import ProposalRow
+    _, sh = shelf
+    client.post(f"/api/v1/shelves/{sh['id']}/autofill")
+    assert db.exec(select(ProposalRow)).all()
+    assert client.delete(f"/api/v1/shelves/{sh['id']}").status_code == 204
+    assert db.exec(select(ProposalRow)).all() == []
+
+
+def test_shelf_depth_defaults_to_450(client):
+    fx = client.post("/api/v1/fixtures", json={"name": "B", "width_mm": 1200, "height_mm": 1800}).json()
+    sh = client.post(f"/api/v1/fixtures/{fx['id']}/shelves", json={"elevation_mm": 300}).json()
+    assert sh["depth_mm"] == 450
+
+
+def test_facings_bound_is_six(client, product, shelf):
+    _, sh = shelf
+    r = client.post(f"/api/v1/shelves/{sh['id']}/placements",
+                    json={"product_id": product.id, "x_mm": 0, "facings": 7})
+    assert r.status_code == 422
+
+
+def test_edit_returns_fixture_to_draft(client, product, shelf):
+    fx, sh = shelf
+    client.post(f"/api/v1/fixtures/{fx['id']}/approve")
+    assert client.get(f"/api/v1/fixtures/{fx['id']}").json()["status"] == "approved"
+    client.post(f"/api/v1/shelves/{sh['id']}/placements", json={"product_id": product.id, "x_mm": 0})
+    assert client.get(f"/api/v1/fixtures/{fx['id']}").json()["status"] == "draft"
