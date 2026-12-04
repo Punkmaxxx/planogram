@@ -72,3 +72,20 @@ def test_is_valid_requires_a_real_check_digit():
 
 def test_with_check_matches_parse():
     assert with_check("04256301877") == parse("04256301877").value
+
+
+def test_valid_gtin14_passes_and_yields_the_unit_code():
+    parsed = parse("10042563018211")
+    assert parsed == Parsed("042563018214", valid=True, corrected=False, indicator=True)
+
+
+def test_gtin14_with_bad_check_digit_is_flagged():
+    parsed = parse("10042563018219")
+    assert parsed is not None
+    assert parsed.valid is False and parsed.corrected is True
+
+
+def test_gtin14_indicator_zero_keeps_the_unit_check():
+    parsed = parse("00042563018214")
+    assert parsed is not None
+    assert parsed.value == "042563018214" and parsed.valid is True

@@ -56,9 +56,13 @@ def parse(raw: str) -> Parsed | None:
         return None
 
     indicator = False
+    ok14 = None
     if len(s) == GTIN14_LEN:
         if s[0] not in "01":
             return None
+        # Verified before the indicator is stripped: the 14-digit check covers
+        # the indicator, so it is not the same digit as the unit's own check.
+        ok14 = gtin_check(s[:-1]) == s[-1]
         indicator = True
         s = s[1:]
     if len(s) == EAN_LEN and s[0] == "0":
@@ -66,7 +70,10 @@ def parse(raw: str) -> Parsed | None:
 
     if len(s) in (UPC_LEN, EAN_LEN, EAN8_LEN):
         want = gtin_check(s[:-1])
-        return Parsed(s[:-1] + want, want == s[-1], want != s[-1], indicator)
+        value = s[:-1] + want
+        if ok14 is not None:
+            return Parsed(value, ok14, not ok14, indicator)
+        return Parsed(value, want == s[-1], want != s[-1], indicator)
     if len(s) in (UPC_LEN - 1, EAN_LEN - 1):
         return Parsed(with_check(s), False, False, indicator)
     return None
