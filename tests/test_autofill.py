@@ -36,7 +36,20 @@ def test_load_headroom_stops_placement():
 
 
 def test_share_cap_rejects_second_item_of_brand():
+    # a second brand in the set arms the cap; the wide shelf keeps geometry
+    # from being the thing that rejects item 2.
+    out = propose(existing=[],
+                  candidates=[cand(1, w=600), cand(2, w=600), cand(3, "Other")],
+                  rules=[Rule("brand_share_cap", "soft", 60)],
+                  **{**LIMITS, "shelf_width_mm": 3000})
+    assert [i.product_id for i in out.items] == [1, 3]
+    assert "cap" in next(r.reason for r in out.rejected if r.product_id == 2)
+
+
+def test_share_cap_skipped_for_single_brand_run():
+    # a brand-filtered fill should fill the shelf, not stop at one SKU.
     out = propose(existing=[], candidates=[cand(1, w=600), cand(2, w=600)],
-                  rules=[Rule("brand_share_cap", "soft", 60)], **LIMITS)
-    assert len(out.items) == 1
-    assert "cap" in out.rejected[0].reason
+                  rules=[Rule("brand_share_cap", "soft", 60)],
+                  **{**LIMITS, "shelf_width_mm": 3000})
+    assert [i.product_id for i in out.items] == [1, 2]
+    assert out.rejected == []
