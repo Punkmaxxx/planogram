@@ -1128,24 +1128,24 @@ KA29,042563300296,King Arthur,Gluten Free Vanilla Cake Mix,Baking,box16,8.4,0.30
 KA30,042563300302,King Arthur,Gluten Free Pie Crust Mix,Baking,box14,4.3,0.329
 KA31,042563300319,King Arthur,Bread & Pizza Flour Blend,Baking,flour5,8.4,0.322
 KA32,042563300326,King Arthur,Organic Sprouted Wheat Flour,Baking,bag32,7.5,0.327
-KET001,31004763,& Fire,& Fire Vegetable Broth Low Sodium,Soups,cartonSoup,29.9,0.345
-KET002,31003858,& Fire,& Fire Broth Organic Vegetable,Soups,cartonSoup,33.9,0.338
-KET003,31004015,& Fire,& Fire Beef Broth Low Sodium,Soups,cartonSoup,23.7,0.317
-KET004,31004350,& Fire,& Fire Chicken Broth Low Sodium,Soups,cartonSoup,36.0,0.308
-KET005,31003285,& Fire,& Fire Broth Beef,Soups,cartonSoup,20.9,0.334
-KET006,31003773,& Fire,& Fire Broth Organic Chicken,Soups,cartonSoup,20.1,0.351
-KET007,31002035,& Fire,& Fire Bone Broth Classic Chicken,Soups,cartonSoup,17.2,0.291
-KET008,31001878,& Fire,& Fire Bone Broth Classic Beef,Soups,cartonSoup,18.3,0.292
+KET001,31004763,Kettle & Fire,Kettle & Fire Vegetable Broth Low Sodium,Soups,cartonSoup,29.9,0.345
+KET002,31003858,Kettle & Fire,Kettle & Fire Broth Organic Vegetable,Soups,cartonSoup,33.9,0.338
+KET003,31004015,Kettle & Fire,Kettle & Fire Beef Broth Low Sodium,Soups,cartonSoup,23.7,0.317
+KET004,31004350,Kettle & Fire,Kettle & Fire Chicken Broth Low Sodium,Soups,cartonSoup,36.0,0.308
+KET005,31003285,Kettle & Fire,Kettle & Fire Broth Beef,Soups,cartonSoup,20.9,0.334
+KET006,31003773,Kettle & Fire,Kettle & Fire Broth Organic Chicken,Soups,cartonSoup,20.1,0.351
+KET007,31002035,Kettle & Fire,Kettle & Fire Bone Broth Classic Chicken,Soups,cartonSoup,17.2,0.291
+KET008,31001878,Kettle & Fire,Kettle & Fire Bone Broth Classic Beef,Soups,cartonSoup,18.3,0.292
 KET009,31569736,Kettle Chips,Kettle Air Fried Texas BBQ Chips,Snacks,bagChip5,30.9,0.318
 KET010,31604215,Kettle Chips,Kettle Chips 3 Flavour Variety Pack,Snacks,bagChip5,32.3,0.336
-KET011,31674003,& Fire,& Fire Maui Venison Bone Broth,Soups,cartonSoup,20.1,0.321
+KET011,31674003,Kettle & Fire,Kettle & Fire Maui Venison Bone Broth,Soups,cartonSoup,20.1,0.321
 KET012,32582666,Kettle Chips,Kettle Smoky Buffalo Potato Chips,Snacks,bagChip8,24.7,0.328
 KET013,32578218,Kettle Chips,Kettle Spicy Kimchi Potato Chips,Snacks,bagChip5,29.3,0.353
 KET014,31604130,Kettle Chips,Kettle Special Sauce Chips,Snacks,bagChip5,34.0,0.347
 KET015,31604055,Kettle Chips,Kettle Apple Cider Vinegar Chips,Snacks,bagChip5,29.8,0.313
 KET016,31603973,Kettle Chips,Kettle Sea Salt Chips,Snacks,bagChip5,20.0,0.354
-KET017,30611733,& Fire,& Fire Bone Broth Reduced Sodium Classic Beef,Soups,cartonSoup,22.4,0.331
-KET018,30611818,& Fire,& Fire Bone Broth Organic Reduced Sodium Classic Chicken,Soups,cartonSoup,31.9,0.329
+KET017,30611733,Kettle & Fire,Kettle & Fire Bone Broth Reduced Sodium Classic Beef,Soups,cartonSoup,22.4,0.331
+KET018,30611818,Kettle & Fire,Kettle & Fire Bone Broth Organic Reduced Sodium Classic Chicken,Soups,cartonSoup,31.9,0.329
 KET019,30136793,Uglies,Uglies Kettle Potato Chips Sweet Potato Chips,Snacks,bagChip5,25.1,0.335
 KET020,24524568,Cape Cod,Cape Cod Potato Chips Kettle Cooked Original,Snacks,bagChip5,23.8,0.31
 KET021,20228798,Angie's,Angies Kettle Corn Sweet & Salty 6 Snack Bags 4/,Snacks,bagPop3,18.3,0.315
@@ -1155,19 +1155,19 @@ KET024,05824786,Good Health,Good Health Kettle Chips Olive Oil Sea Salt,Snacks,b
 KET025,25054446,Kettle Chips,Kettle Parmesan Garlic Potato Chips,Snacks,bagChip5,18.9,0.306
 KET027,22530608,Uglies,Uglies Potato Chips Kettle Cooked Salt & Vinegar,Snacks,bagChip5,23.4,0.357
 KET028,22530455,Uglies,Uglies Kettle Potato Chips Bar-B-Que Flavored,Snacks,bagChip5,20.1,0.311
-KET029,25824506,& Fire,& Fire Bone Broth Keto Organic Butter Chicken,Soups,cartonSoup,29.8,0.344
+KET029,25824506,Kettle & Fire,Kettle & Fire Bone Broth Keto Organic Butter Chicken,Soups,cartonSoup,29.8,0.344
 KET030,04035848,Good Health,Good Health Kettle Chips Avocado Oil Lime Ranch,Snacks,bagChip5,33.6,0.304
-KET031,27402801,& Fire,& Fire Bone Broth Chicken,Soups,cartonSoup,23.6,0.286
-KET032,27402726,& Fire,& Fire Bone Broth Beef,Soups,cartonSoup,19.7,0.344
+KET031,27402801,Kettle & Fire,Kettle & Fire Bone Broth Chicken,Soups,cartonSoup,23.6,0.286
+KET032,27402726,Kettle & Fire,Kettle & Fire Bone Broth Beef,Soups,cartonSoup,19.7,0.344
 KET033,22530370,Uglies,Uglies Kettle Potato Chips Sea Salt,Snacks,bagChip5,31.4,0.347
 KET035,27118283,Kettle Chips,Kettle Truffle Oil & Sea Salt Krinkle Cut Chips,Snacks,bagChip5,24.9,0.283
 KET036,29169719,Kettle Chips,Kettle Air Fried Himalayan Salt Chips,Snacks,bagChip5,23.7,0.356
 KET038,27815656,Jackson's,Jacksons Sweet Potato Chips Carolina Bbq Kettle Cooked,Snacks,bagChip5,35.7,0.339
 KET039,27472774,Cape Cod,Cape Cod Potato Chips Kettle Cooked Original Party Size,Snacks,bagChip12,30.0,0.293
 KET040,27472699,Cape Cod,Cape Cod Potato Chips Original Kettle Cooked Party Size,Snacks,bagChip12,22.9,0.325
-KET041,22886521,& Fire,& Fire Bone Broth Lemongrass Ginger Beef,Soups,cartonSoup,32.2,0.33
+KET041,22886521,Kettle & Fire,Kettle & Fire Bone Broth Lemongrass Ginger Beef,Soups,cartonSoup,32.2,0.33
 KET042,26420073,Barnana,Barnana Plantain Chips Organic Acapulco Lime Kettle Cooked,Snacks,bagChip5,32.1,0.328
-KET043,31152761,& Fire,& Fire Bone Broth Organic Turmeric Ginger,Soups,cartonSoup,24.8,0.333
+KET043,31152761,Kettle & Fire,Kettle & Fire Bone Broth Organic Turmeric Ginger,Soups,cartonSoup,24.8,0.333
 KET044,15190406,SkinnyPop,Skinnypop Kettle Corn Sweet & Salty,Snacks,bagChip5,35.4,0.322
 KET045,06820961,Kettle Chips,Kettle Unsalted Potato Chips,Snacks,bagChip5,17.8,0.352
 KET046,11147350,Kettle Chips,Kettle Jalapeño Potato Chips,Snacks,bagPop3,34.1,0.348
@@ -1176,7 +1176,7 @@ KET050,042599000016,Boulder Canyon,Boulder Canyon Potato Chips Kettle Cooked Oli
 KET051,11147275,Kettle Chips,Kettle Backyard Barbeque Potato Chips,Snacks,bagPop3,33.1,0.303
 KET052,04679851,Kettle Chips,Kettle Hot Jalapeño Potato Chips,Snacks,bagChip5,26.1,0.321
 KET053,06817756,Kettle Chips,Kettle Honey Dijon Potato Chips,Snacks,bagChip5,17.2,0.318
-KET055,20581053,& Fire,& Fire Bone Broth Mushroom Chicken,Soups,cartonSoup,29.2,0.286
+KET055,20581053,Kettle & Fire,Kettle & Fire Bone Broth Mushroom Chicken,Soups,cartonSoup,29.2,0.286
 KET056,11146773,Kettle Chips,Kettle Sea Salt Potato Chips,Snacks,bagPop3,24.0,0.342
 KET057,29517961,Kettle Chips,Kettle Assorted Variety Pack 4 Pack,Snacks,bagPop3,19.0,0.313
 KET058,26419183,Barnana,Barnana Plantain Chips Organic Himalayan Pink Salt Kettle Cooked,Snacks,bagChip5,29.3,0.327
