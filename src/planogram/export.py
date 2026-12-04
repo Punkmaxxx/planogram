@@ -33,7 +33,7 @@ PACK = Template("""<!doctype html><meta charset="utf-8">
 {% endfor %}
 <table><thead><tr><th>Elev</th><th>X</th><th>Code</th><th>UPC</th><th>Brand</th><th>Item</th><th>W×H×D</th><th>F</th><th>St</th><th>Deep</th><th>Units</th></tr></thead><tbody>
 {% for r in rows %}<tr><td>{{ r.elevation }}</td><td>{{ r.x }}</td><td>{{ r.code }}</td><td>{{ r.upc }}</td><td>{{ r.brand }}</td><td>{{ r.description }}</td><td>{{ r.dims }}</td><td>{{ r.facings }}</td><td>{{ r.stack }}</td><td>{{ r.deep }}</td><td>{{ r.units }}</td></tr>{% endfor %}
-</tbody></table>""")
+</tbody></table>""", autoescape=True)
 
 PALETTE = ["#a63b2f", "#4a5c66", "#8a6a3a", "#b5762a", "#7a4a2e", "#2f6b7a", "#3f7a8a",
            "#4a6b5a", "#6a4a7a", "#7a6a2a"]
