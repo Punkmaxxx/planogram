@@ -191,8 +191,8 @@ def discover(domain: str, noun: str) -> list[str]:
         for page in range(2):
             html = ""
             for engine in (
-                "https://lite.duckduckgo.com/lite/?q=" + urllib.parse.quote(q),
-                "https://www.bing.com/search?q=" + urllib.parse.quote(q) + f"&first={page * 10 + 1}",
+                "https://lite.duckduckgo.com/lite/?q=" + urllib.parse.quote(q)
+                + f"&s={page * 10}",
             ):
                 try:
                     html = get(engine).decode("utf-8", "replace")
