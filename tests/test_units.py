@@ -26,3 +26,13 @@ def test_more_depth_never_lowers_capacity(depth, product, f, s):
     base = units_deep(depth, product)
     assert units_deep(depth + 50, product) >= base
     assert total_units(f, base, s) == f * base * s
+
+
+def test_side_swaps_width_and_depth():
+    assert extent("side", 80, 40) == 40
+    assert depth_used("side", 80, 40) == 80
+
+
+def test_top_stack_keeps_the_front_footprint():
+    for fn in (extent, depth_used):
+        assert fn("top_stack", 80, 40) == fn("front", 80, 40)

@@ -76,6 +76,11 @@
     <option value="0.6" selected>varied</option>
     <option value="1">wild</option>
   </select>
+  <select id="orient" title="Orientation">
+    <option value="front">front</option>
+    <option value="side">side</option>
+    <option value="top_stack">top stack</option>
+  </select>
   <button id="approve">Approve</button>
   <span class="sep"></span>
   <button id="exportCsv">CSV</button>
@@ -318,10 +323,10 @@ function paintInspector() {
   };
   $('placementList').innerHTML = s.placements.length ? s.placements.map(p => {
     const prod = S.byId.get(p.product_id) || {description:'#' + p.product_id, brand:'', category:''};
-    const units = p.facings * p.units_deep;
+    const units = p.facings * p.units_deep * p.stack;
     const tip = [
       `${prod.brand} — ${prod.category} — ${prod.description}`,
-      `${p.facings} facing${p.facings > 1 ? 's' : ''} × ${p.units_deep} deep = ${units} unit${units > 1 ? 's' : ''}`,
+      `${p.facings} facing${p.facings > 1 ? 's' : ''} × ${p.units_deep} deep × ${p.stack} high = ${units} unit${units > 1 ? 's' : ''}`,
     ].join('\n');
     return `<div class="row"><span class="nm" title="${esc(tip)}"><b>${esc(prod.brand)}</b>${esc(prod.description)}</span>
       <button data-f="${p.id}" data-d="-1">−</button><span>${p.facings}</span>
@@ -357,7 +362,8 @@ async function placeAt(productId, clientX) {
   const x = stageX(clientX);
   if (x === null || !S.shelf) return;
   try {
-    await api(`/shelves/${S.shelf}/placements`, json('POST', {product_id:productId, x_mm:x}));
+    await api(`/shelves/${S.shelf}/placements`,
+      json('POST', {product_id:productId, x_mm:x, orientation: $('orient').value}));
     await refresh();
   } catch (e) { alert(`${e.code}\n\n${e.detail}`); }
 }
@@ -410,6 +416,12 @@ $('stage').addEventListener('pointerup', async e => {
   if (!d.moved) return;
   const x = stageX(e.clientX);
   if (x === null) return;
+  const over = placementAt(e.clientX);
+  if (over && over.id !== d.id) {
+    try { await api(`/placements/${d.id}/move`, json('POST', {before_id: over.id})); await refresh(); }
+    catch (err) { alert(`${err.code}: ${err.detail}`); }
+    return;
+  }
   try { await api(`/placements/${d.id}`, json('PATCH', {x_mm:x})); await refresh(); }
   catch (err) { /* drop had nowhere to snap */ }
 });
@@ -541,8 +553,6 @@ function mvDecorate() {
   mvDecorate();
 })();
 
-let dragId = null, dragMoved = false, dragX0 = 0;
-
 function placementAt(clientX) {
   const svg = $('stage').querySelector('svg');
   const sh = S.layout && S.layout.shelves.find(x => x.id === S.shelf);
@@ -565,27 +575,6 @@ function placementAt(clientX) {
   }
   return best ? sh.placements[groups.indexOf(best)] || null : null;
 }
-
-$('stage').addEventListener('pointerdown', e => {
-  if (!S.shelf) return;
-  const pl = placementAt(e.clientX);
-  if (!pl) return;
-  dragId = pl.id; dragMoved = false; dragX0 = e.clientX;
-  document.body.classList.add('dragging');
-});
-$('stage').addEventListener('pointermove', e => {
-  if (dragId && Math.abs(e.clientX - dragX0) > 4) dragMoved = true;
-});
-window.addEventListener('pointerup', async e => {
-  if (!dragId) return;
-  const id = dragId; dragId = null;
-  document.body.classList.remove('dragging');
-  if (!dragMoved) return;
-  const over = placementAt(e.clientX);
-  if (!over || over.id === id) return;
-  try { await api(`/placements/${id}/move`, json('POST', {before_id: over.id})); await refresh(); }
-  catch (err) { alert(`${err.code}: ${err.detail}`); }
-});
 
 (function fixtureDelButton() {
   const sel = $('fixtureSel');
