@@ -127,7 +127,7 @@ def propose(
     remaining = load_headroom_g
     brand_used: dict[str, int] = {}
 
-    for c in ordered:
+    for idx, c in enumerate(ordered):
         if c.height_mm > band_mm:
             rejected.append(Rejection(c.id, "too tall"))
             continue
@@ -154,9 +154,12 @@ def propose(
         # keep one facing's worth of load free for every viable SKU still to come,
         # so an early fast mover cannot consume the shelf and starve the rest.
         reserve = 0
-        for other in ordered[ordered.index(c) + 1:]:
+        for other in ordered[idx + 1:]:
             if other.height_mm <= band_mm and other.depth_mm <= shelf_depth_mm:
                 reserve += _min_need(other, shelf_depth_mm)
+        # a shelf holds a fraction of the catalogue; reserving for every SKU
+        # still to come drives the budget negative and nothing gets placed.
+        reserve = min(reserve, int(load_headroom_g * 0.6))
         budget = remaining - reserve
 
         # breadth beats depth: shed stack before facings
