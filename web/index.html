@@ -206,7 +206,7 @@ async function newLayout() {
   const fx = await api('/fixtures', json('POST',
     {name:`Gondola ${n}`, width_mm: mmOf(48), height_mm: mmOf(72)}));
   for (const e of [5, 18, 31, 44, 57])
-    await api(`/fixtures/${fx.id}/shelves`, json('POST', {elevation_mm: mmOf(e), depth_mm: 450}));
+    await api(`/fixtures/${fx.id}/shelves`, json('POST', {elevation_mm: mmOf(e), depth_mm: 600}));
   const list = await api('/fixtures'); paintFixtureOptions(list);
   selectFixture(fx.id);
 }
