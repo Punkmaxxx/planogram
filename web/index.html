@@ -267,9 +267,9 @@ function render() {
         for (let f = 0; f < p.facings; f++) {
           const fx = px + f * unitW;
           g += `<svg x="${fx}" y="${py}" width="${unitW}" height="${ph}" overflow="hidden"
-                  preserveAspectRatio="xMidYMax meet">
+                  preserveAspectRatio="none">
                   <image href="/static/sprites/${esc(prod.code)}.webp" width="${unitW}" height="${ph}"
-                    preserveAspectRatio="xMidYMax meet"/></svg>`;
+                    preserveAspectRatio="none"/></svg>`;
           if (f) g += `<line x1="${fx}" x2="${fx}" y1="${py}" y2="${y}"
                          stroke="#fff" stroke-opacity=".45" stroke-width="1"/>`;
         }
