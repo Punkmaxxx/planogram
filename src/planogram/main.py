@@ -24,15 +24,14 @@ engine = create_engine(
 
 
 def apply_migrations() -> None:
-    path = Path("migrations/001_init.sql")
-    if not path.is_file():
-        return
+    files = sorted(Path("migrations").glob("*.sql"))
     with engine.begin() as conn:
-        for statement in filter(None, (s.strip() for s in path.read_text().split(";"))):
-            try:
-                conn.execute(text(statement))
-            except OperationalError:   # table already exists
-                pass
+        for path in files:
+            for statement in filter(None, (s.strip() for s in path.read_text().split(";"))):
+                try:
+                    conn.execute(text(statement))
+                except OperationalError:   # table or column already exists
+                    pass
 
 
 @asynccontextmanager
