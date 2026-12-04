@@ -46,9 +46,14 @@ BANDS: dict[str, list[tuple[float, float, str]]] = {
     "boxCracker": [(0, 15, "boxCracker"), (15, 26, "box16"), (26, 40, "box24")],
     "boxCookie":  [(0, 15, "boxCookie"), (15, 26, "box16")],
     "fixed":    [(0, 999, "")],
+    "jug":      [(0, 999, "jug100")],
+    "wipeStack": [(0, 999, "wipeStack")],
+    "bottle2":  [(0, 999, "bottle2")],
+    "cup":      [(0, 999, "cup4")],
 }
 
-FIXED = {"spice": "spice", "napkin": "napkin", "foil": "foil", "pt": "pt1",
+FIXED = {"spice": "spice", "jug": "jug100",
+         "wipeStack": "wipeStack", "bottle2": "bottle2", "cup": "cup4", "napkin": "napkin", "foil": "foil", "pt": "pt1",
          "tp": "tp4", "tube": "tubeChip"}
 
 FROZEN_MEAL = ("pizza", "burrito", "enchilada", "lasagna", "ravioli", "tortelloni",
@@ -61,7 +66,7 @@ FROZEN_VEG = ("broccoli", "cauliflower", "pea", "corn", "bean", "spinach", "kale
               "mirepoix", "medley", "pepper", "potato", "yam")
 SPICE = ("oregano", "cinnamon", "paprika", "cumin", "coriander", "cayenne",
          "nutmeg", "turmeric", "chili powder", "black pepper", "garlic powder",
-         "onion powder", "ginger ground", "curry powder")
+         "onion powder", "ginger ground", "curry powder", "red pepper", "pepper black")
 POURABLE = ("dressing", "ketchup", "oil", "vinegar", "syrup", "sauce", "mayonnaise",
             "mayo", "mustard", "squeeze", "spray")
 NUTS = ("almond", "cashew", "walnut", "pecan", "pistachio", "pinenut", "peanut",
@@ -79,10 +84,18 @@ def oz_hint(desc: str) -> float:
     return float(m.group(1)) if m else 0.0
 
 
-def family(cat: str, desc: str, brand: str, fmt: str) -> str | None:
+def family(cat: str, desc: str, brand: str, fmt: str, oz: float) -> str | None:
     c, d = cat.lower(), desc.lower()
     if brand == "Gap" or fmt.startswith("gap"):
         return None
+    if "fruit cup" in c: return "cup"
+    if "wipes" in d: return "wipeStack"
+    if "detergent" in d or "cleaner" in d:
+        if oz >= 50: return "jug"
+        if "pods" in d or "sngl" in d or "single" in d or "tabs" in d: return "pouch"
+        return "bottle"
+    if "trash" in d or "kitchen bags" in d: return "tp"
+    if "extract" in d: return "bottle2"
     if "household" in c:
         if "foil" in d: return "foil"
         if "napkin" in d: return "napkin"
@@ -94,7 +107,7 @@ def family(cat: str, desc: str, brand: str, fmt: str) -> str | None:
         if any(w in d for w in FROZEN_MEAL): return "fbox"
         if any(w in d for w in FROZEN_VEG): return "fveg"
         return "fbag"
-    if oz_hint(desc) < 5 and any(w in d for w in SPICE): return "spice"
+    if oz < 5 and any(w in d for w in SPICE): return "spice"
     if "soup" in c or "soup" in d or "broth" in d or "stock" in d: return "carton"
     if "beverage" in c:
         if "juice" in d or "water" in d: return "bottle"
@@ -126,6 +139,7 @@ def family(cat: str, desc: str, brand: str, fmt: str) -> str | None:
         return "bagFlour"
     if "canned" in c or "canned" in d:
         if "tuna" in d or "salmon" in d: return "can"
+        if "apple sauce" in d: return "jar"
         if any(w in d for w in POURABLE): return "bottle"
         if any(w in d for w in ("pickle", "salsa", "sauce", "olive")): return "jar"
         if any(w in d for w in FLOUR): return "bagFlour"
@@ -156,14 +170,15 @@ def main() -> int:
     import sqlite3
     db = sqlite3.connect(ROOT / "planogram.db")
     db.row_factory = sqlite3.Row
-    rows = db.execute("select id, code, brand, category, description, format, weight_g "
+    rows = db.execute("select id, code, brand, category, description, format, weight_g, "
+                      "width_mm, height_mm, depth_mm "
                       "from product").fetchall()
 
     moves: list[tuple[int, str, int, int, int, str, str]] = []
     unresolved: list[str] = []
     for r in rows:
         oz = r["weight_g"] / 28.35
-        fam = family(r["category"] or "", r["description"] or "", r["brand"], r["format"] or "")
+        fam = family(r["category"] or "", r["description"] or "", r["brand"], r["format"] or "", oz)
         if fam is None:
             continue
         key = preset(fam, oz)
@@ -171,7 +186,7 @@ def main() -> int:
             unresolved.append(f"{r['code']:8} {r['category'][:14]:14} {oz:6.1f}oz  "
                               f"fam={fam} out of band (was {r['format']})")
             continue
-        if r["format"] == key:
+        if r["format"] == key and (r["width_mm"], r["height_mm"], r["depth_mm"]) == presets[key]:
             continue
         moves.append((r["id"], r["code"], r["weight_g"], *presets[key], key, r["format"] or "-"))
 
@@ -179,7 +194,7 @@ def main() -> int:
     from collections import Counter
     print("\nby target preset:", Counter(m[6] for m in moves).most_common(30))
     print("\nsample:")
-    for m in moves[:20]:
+    for m in moves[:60]:
         print(f"  {m[1]:8} {m[2]/28.35:6.1f}oz  {m[7]:12} -> {m[6]}")
     print("\nunresolved (left untouched):")
     for u in unresolved[:25]:
