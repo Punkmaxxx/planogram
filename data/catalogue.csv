@@ -1784,18 +1784,15 @@ W069,000007232961,Woodstock,Peppers Organic Tri-Colored,Grocery,bag9,7.8,0.321
 W07,042563001605,Woodstock,Organic Frozen Mixed Vegetables,Frozen Vegetables,fveg10,15.1,0.258
 W070,042563008406,Woodstock,Almonds Unsalted Thick Sliced,Grocery,pouch8,9.0,0.329
 W072,000005593361,Woodstock,Tropical Fruit Blend Organic,Grocery,bag9,7.9,0.324
-W073,042563018450,Woodstock,Cauliflower Florets Organic,Grocery,bag16,6.0,0.279
 W074,000025424393,Woodstock,California Style Blend Organic,Grocery,bag16,6.3,0.327
 W075,000007232701,Woodstock,Snap Peas Sugar,Grocery,bagChip8,9.0,0.329
 W076,000010153956,Woodstock,Green Peas Organic Steamable,Grocery,bag12,9.4,0.293
 W077,000003624913,Woodstock,Almond Butter Smooth & Unsalted Lightly Toasted,Grocery,jar16,6.0,0.265
 W078,000010817360,Woodstock,Thompson Raisins Organic Unsweetened,Grocery,bag12,6.7,0.285
 W079,000003514375,Woodstock,Butternut Squash Diced,Grocery,bag9,6.9,0.315
-W08,042563200084,Woodstock,Organic Frozen Peas & Carrots,Frozen Vegetables,fveg10,11.6,0.282
-W080,042563001568,Woodstock,Edamame Whole Pod Organic,Grocery,bag9,7.5,0.3
+W08,042563007942,Woodstock,Organic Frozen Peas & Carrots,Frozen Vegetables,fveg10,11.6,0.282
 W081,000005591954,Woodstock,Blackberries Organic Whole,Grocery,bag9,9.5,0.301
 W082,000006513498,Woodstock,Mission Figs Organic Black Unsweetened,Grocery,bag9,11.5,0.282
-W083,042563016005,Woodstock,Sunflower Seeds Organic Hulled And Unsalted,Grocery,pouch10,11.0,0.274
 W084,000005701506,Woodstock,Peas & Carrots Organic,Grocery,bag9,11.6,0.267
 W085,042563012533,Woodstock,Pecan Halves Organic,Grocery,pouch4,5.3,0.291
 W086,042563009762,Woodstock,Sugar Powdered Organic,Grocery,bag16,9.6,0.267
@@ -1807,7 +1804,6 @@ W090,000007415951,Woodstock,Tofu Organic Firm,Grocery,bag12,5.9,0.27
 W091,042563007676,Woodstock,Mustard Organic Yellow,Grocery,bottle8,7.3,0.271
 W092,000025746716,Woodstock,Antioxidant Blend Organic Value Size,Grocery,bag32,9.6,0.305
 W093,000026250021,Woodstock,Avocado Organic Diced,Grocery,bag9,6.8,0.269
-W094,042563008284,Woodstock,Cashews Organic Dry Roasted And Salted Whole,Grocery,pouch6,10.4,0.294
 W095,042563012267,Woodstock,Mustard Organic Stone Ground,Grocery,bottle8,7.9,0.293
 W096,000010932025,Woodstock,Cashews Lrg Whl,Grocery,pouch6,4.7,0.291
 W097,000017051514,Woodstock,Slices Of Banana Organic,Grocery,bag7,9.2,0.329
@@ -1820,7 +1816,6 @@ W102,000025746556,Woodstock,Diced Mangoes Organic Value Size,Grocery,bag32,9.0,0
 W103,000022524768,Woodstock,Chunks Of Pineapple Organic Value Size,Grocery,bag32,7.7,0.324
 W104,000001011548,Woodstock,Peanut Butter Organic Crunchy & Salted,Grocery,jar16,5.6,0.314
 W105,000007361081,Woodstock,Almond Butter Smooth & Unsalted,Grocery,jar16,10.1,0.28
-W106,042563008338,Woodstock,Pumpkin Seeds Organic Shelled And Unsalted,Grocery,pouch10,9.9,0.306
 W107,042563007690,Woodstock,Mustard Organic Dijon,Grocery,bottle8,8.1,0.28
 W108,042563008253,Woodstock,Almonds Organic Raw,Grocery,pouch8,8.3,0.299
 W109,000008437303,Woodstock,Peanut Butter Organic Easy Spread Crunchy & Salted,Grocery,jar32,6.2,0.321
@@ -1846,7 +1841,7 @@ W126,000022523938,Woodstock,Cherries Organic Dark Sweet Value Size,Grocery,bag32
 W127,000004026440,Woodstock,Chunks Of Pineapple Organic,Grocery,bag9,9.6,0.294
 W128,000005574131,Woodstock,Shiitake Mushrooms Organic,Grocery,bag9,11.1,0.283
 W129,000022523440,Woodstock,Mixed Berries Organic Value Size,Grocery,bag32,8.2,0.322
-W13,042563200138,Woodstock,Organic Frozen Chopped Kale,Frozen Vegetables,fveg10,7.8,0.288
+W13,042563015923,Woodstock,Organic Frozen Chopped Kale,Frozen Vegetables,fveg10,7.8,0.288
 W130,042563013639,Woodstock,Sweet Relish Organic,Grocery,jar16,10.4,0.288
 W131,000010819425,Woodstock,Walnuts Organic Halves & Pieces,Grocery,pouch6,8.6,0.331
 W132,000028242253,Woodstock,Ravioli Organic Butternut Squash,Grocery,bag20,5.9,0.334
@@ -1868,7 +1863,7 @@ W146,000005592944,Woodstock,Diced Mangoes Organic,Grocery,bag9,8.5,0.293
 W147,000001544190,Woodstock,Green Peas Organic,Grocery,bag9,6.8,0.319
 W148,000022522528,Woodstock,Wild Blueberries Organic Value Size,Grocery,bag24,7.6,0.275
 W149,000005592371,Woodstock,Dark Sweet Cherries Organic,Grocery,bag9,11.6,0.286
-W15,042563200152,Woodstock,Organic Frozen Sliced Okra,Frozen Vegetables,fveg10,14.2,0.268
+W15,042563015930,Woodstock,Organic Frozen Sliced Okra,Frozen Vegetables,fveg10,14.2,0.268
 W150,000005997381,Woodstock,Petite Peas Organic,Grocery,bag9,4.6,0.269
 W151,000001545265,Woodstock,Wild Blueberries Organic,Grocery,bag9,6.9,0.314
 W152,042563018771,Woodstock,Woodstock Organic Banana Water,Beverages,cartonSoup,25.3,0.272
@@ -1878,7 +1873,7 @@ W155,042563018412,Woodstock,Frozen Organic Mangos_32 oz,Frozen,fbag32,11.2,0.261
 W156,042563016630,Woodstock,Organic Goji Getter Snack Mix (Cravings)_7 oz,Grocery,bag7,6.0,0.293
 W158,042563008208,Woodstock,Dried Sliced Mango Unsulphured_7.5 oz,Dried Fruit,bag7,9.4,0.296
 W159,042563008031,Woodstock,Organic Sweetened Banana Chips_6 oz,Grocery,bagChip5,7.8,0.327
-W16,042563200169,Woodstock,Organic Frozen Broccoli Rabe,Frozen Vegetables,fveg10,14.2,0.252
+W16,042563015947,Woodstock,Organic Frozen Broccoli Rabe,Frozen Vegetables,fveg10,14.2,0.252
 W160,042563008123,Woodstock,OrganicThompson Raisins_13 oz,Dried Fruit,bag12,10.3,0.289
 W161,042563012847,Woodstock,Organic Smooth Easy Spread Peanut Butter (PET)_35 oz,Nut Butters,jar32,6.6,0.336
 W162,042563012830,Woodstock,Organic Crunchy Easy Spread Peanut Butter (PET)_35 oz,Nut Butters,jar32,7.6,0.313
@@ -1886,18 +1881,14 @@ W163,042563012816,Woodstock,Organic Smooth Easy Spread Peanut Butter _18 oz,Nut 
 W164,042563015879,Woodstock,Brazil Nuts_9 oz,Nuts & Seeds,pouch8,10.7,0.322
 W165,042563012793,Woodstock,Organic Crunchy Easy Spread Peanut Butter _18 oz,Nut Butters,jar16,6.5,0.285
 W166,042563018245,Woodstock,Frozen Sliced Bananas_32 oz,Frozen,fbag32,6.9,0.253
-W167,042563008314,Woodstock,Organic Dry Roasted and Salted Pistachios_7 oz,Nuts & Seeds,pouch6,9.3,0.323
 W169,042563008321,Woodstock,Organic Dry Roasted and Unsalted Pistachios_7 oz,Nuts & Seeds,pouch6,10.4,0.318
-W17,042563200176,Woodstock,Organic Frozen Petite Brussels Sprouts,Frozen Vegetables,fveg10,11.7,0.248
+W17,042563015954,Woodstock,Organic Frozen Petite Brussels Sprouts,Frozen Vegetables,fveg10,11.7,0.248
 W170,042563008567,Woodstock,Shelled and Unsalted Pumpkin Seeds_10.5 oz,Nuts & Seeds,pouch10,5.7,0.307
 W171,042563018436,Woodstock,Frozen Organic Anti-Oxidant Fruit Blend_32 oz,Frozen,fbag32,13.8,0.282
 W172,042563008222,Woodstock,Dried Sliced Pineapple Unsulphured_11.5 oz,Dried Fruit,bag12,10.3,0.292
 W173,042563007416,Woodstock,Dried Sweetened Cherries_5 oz,Dried Fruit,bagPop3,9.6,0.325
-W174,042563008413,Woodstock,Whole Roasted &amp; Salted Almonds_7.5 oz,Nuts & Seeds,pouch8,8.8,0.314
 W175,042563015886,Woodstock,Roasted and Salted whole cashews_6 oz,Nuts & Seeds,pouch6,12.8,0.316
 W176,042563007386,Woodstock,Pinenuts_5.5 oz,Nuts & Seeds,pouch6,8.4,0.301
-W177,042563008390,Woodstock,"Almonds, Tamari Roasted_7.5 oz",Nuts & Seeds,pouch8,5.8,0.282
-W178,042563008604,Woodstock,Raw Walnuts Halves &amp; Pieces_6 oz,Nuts & Seeds,pouch6,8.7,0.305
 W179,042563008420,Woodstock,Roasted and Unsalted Almonds_7.5 oz,Nuts & Seeds,pouch8,9.0,0.297
 W18,042563019082,Woodstock,Organic Frozen Rainbow Carrots,Frozen Vegetables,fveg10,12.9,0.271
 W180,042563007393,Woodstock,Organic Pinenuts_6 oz,Nuts & Seeds,pouch6,8.4,0.327
@@ -1908,50 +1899,39 @@ W184,026938736194,Woodstock,"Almond Butter Smooth, NS_16 oz",Nut Butters,jar16,8
 W185,042563008376,Woodstock,Woodstock Organic Walnuts Halves &amp; Pieces_5.5 oz,Nuts & Seeds,cartonSoup,12.2,0.328
 W186,042563017408,Woodstock,Organic Paleo Go Snack Mix_6 oz,Grocery,bagPop3,11.6,0.285
 W187,026938737610,Woodstock,Lightly Toasted Smooth Almond Butter NS_16 oz,Nut Butters,jar16,11.6,0.289
-W188,026938736439,Woodstock,Cashew Butter NS_16 oz,Nut Butters,jar16,11.6,0.295
 W189,042563016647,Woodstock,Organic Goji Berries_4 oz,Grocery,bagPop3,4.8,0.277
-W19,042563200190,Woodstock,Organic Frozen Cauliflower Florets,Frozen Vegetables,fveg16,13.5,0.283
+W19,042563018450,Woodstock,Organic Frozen Cauliflower Florets,Frozen Vegetables,fveg16,13.5,0.283
 W190,026938737597,Woodstock,Sesame Tahini NS_16 oz,Nut Butters,jar16,11.8,0.323
-W191,042563009137,Woodstock,Organic Peanut Butter Smooth NS_16 oz,Nut Butters,jar16,6.5,0.264
-W192,042563009144,Woodstock,Organic Peanut Butter Crunchy NS_16 oz,Nut Butters,jar16,5.9,0.294
-W193,042563009151,Woodstock,Organic Sesame Tahini NS_16 oz,Nut Butters,jar16,9.3,0.27
 W194,042563015831,Woodstock,Organic Mayonnaise Squeeze_11.25 oz,Condiments,bottle12,7.4,0.364
 W195,042563009069,Woodstock,ORGANIC DARK CHOCOLATE ALMONDS (Cravings)_6.5 oz,Nuts & Seeds,pouch6,12.8,0.285
 W196,042563009045,Woodstock,ORGANIC DARK CHOCOLATE RAISINS (Cravings)_8.5 oz,Dried Fruit,bag8,5.6,0.305
 W197,042563018627,Woodstock,Organic Vegan Butternut Squash Ravioli_20 oz,Frozen,fbox16,13.5,0.252
 W198,042563018634,Woodstock,Organic 4 Cheese Tortelloni _20 oz,Frozen,fbox16,10.5,0.296
 W199,042563018641,Woodstock,Organic Vegan Garlic and Roasted Veggies Ravioli_20 oz,Frozen,fbox16,7.1,0.278
-W20,042563200206,Woodstock,Organic Frozen Winter Blend Broccoli & Cauliflower,Frozen Vegetables,fveg16,11.1,0.306
+W20,042563018467,Woodstock,Organic Frozen Winter Blend Broccoli & Cauliflower,Frozen Vegetables,fveg16,11.1,0.306
 W200,042563011710,Woodstock,Organic Firm Tofu - Water Pack_14 oz,Grocery,bag12,32.5,0.318
 W201,042563018658,Woodstock,Organic Spinach and Cheese Ravioli_20 oz,Frozen,fbox16,7.0,0.293
 W202,042563011727,Woodstock,Organic Extra Firm Tofu - Water Pack_ 14 oz,Grocery,bag12,44.5,0.334
 W203,042563018665,Woodstock,Organic Cauliflower and Cheese Ravioli_ 20 oz,Frozen,fbox16,12.2,0.286
 W204,042563018672,Woodstock,Organic Vegan Red Lentil and Eggplant Ravioli_20 oz,Frozen,fbox16,7.2,0.247
 W205,042563018528,Woodstock,Scorpion Pepper Hot Sauce_5 fl oz,Condiments,bottle5,9.3,0.327
-W206,042563018467,Woodstock,Organic Winter Blend ( Broccoli &amp; Cauliflower)_16 oz,Grocery,bag16,6.5,0.316
 W207,042563018535,Woodstock,Xxxxtra Hot Habanero Pepper Sauce_5 fl oz,Condiments,bottle5,12.9,0.373
-W208,042563018474,Woodstock,"Organic California Blend ( Broccoli, Cauliflower &amp; Carrots)_16 oz",Grocery,bag16,9.8,0.325
 W209,042563018689,Woodstock,Organic Sriracha Aioli_6.5 oz,Condiments,jar8,9.6,0.329
-W21,042563200213,Woodstock,Organic Frozen California Blend,Frozen Vegetables,fveg16,7.7,0.304
+W21,042563018474,Woodstock,Organic Frozen California Blend,Frozen Vegetables,fveg16,7.7,0.304
 W210,042563018542,Woodstock,Scotch Bonnet Caribbean Pepper Sauce_5 fl oz,Condiments,bottle5,10.2,0.319
 W211,042563007577,Woodstock,Frozen Organic Raspberries (4 x5lb)_20 lb,Frozen,fbag32,7.7,0.289
 W212,042563018610,Woodstock,Organic 50% Less Sugar and Sodium Original BBQ Sauce_17oz,Condiments,bottle17,8.5,0.348
 W213,042563018207,Woodstock,Wild Blueberries Org_28oz,Grocery,bag24,9.6,0.33
 W214,042563018863,Woodstock,Mango coconut habanero marinade sauce_9.7 fl oz,Condiments,bottle8,13.2,0.353
-W215,042563018917,Woodstock,Organic Dragon Fruit Cubes_10 oz,Grocery,bag9,6.0,0.289
-W216,042563018931,Woodstock,Organic Passion Fruit Cubes_10 oz,Grocery,bag9,7.2,0.314
-W217,042563007485,Woodstock,Organic Mixed Mushrooms_10 oz,Grocery,bag9,4.6,0.283
 W218,042563018948,Woodstock,Organic Acai Smoothie Packs_14.1 oz,Grocery,bag12,7.0,0.266
 W219,042563017651,Woodstock,Organic Garbanzo Beans_110 oz,Canned Goods,can110,27.7,0.254
 W22,042563011062,Woodstock,Organic Frozen Tri Peppers,Frozen Vegetables,fveg10,10.4,0.267
-W220,042563011055,Woodstock,Organic Sugar Snap Peas_10 oz,Baking,bagChip8,6.4,0.27
 W221,042563017668,Woodstock,Organic Black Beans_110 oz,Canned Goods,can110,15.5,0.28
-W222,042563011079,Woodstock,Organic Baby French Beans_10 oz,Canned Goods,can12std,30.2,0.287
 W223,042563017675,Woodstock,Organic Red Kidney Beans_111 oz,Canned Goods,can110,19.1,0.272
 W226,042563013660,Woodstock,Woodstock Organic Whole Dill Pickles,Condiments,cartonSoup,12.0,0.365
 W227,042563019006,Woodstock,Organic Fire Roasted Red Peppers_16 oz,Grocery,bag16,7.1,0.279
 W229,042563019013,Woodstock,Organic Non Pareil Capers_3.5 oz,Condiments,jar4,7.6,0.333
-W23,042563200237,Woodstock,Organic Frozen Sugar Snap Peas,Frozen Vegetables,fveg10,12.0,0.311
+W23,042563011055,Woodstock,Organic Frozen Sugar Snap Peas,Frozen Vegetables,fveg10,12.0,0.311
 W230,042563017378,Woodstock,Organic Jalapeño Relish_16 oz,Condiments,jar16,5.2,0.356
 W231,042563019037,Woodstock,Organic Red Pepper Stuffed Green Olives_8.5 oz,Condiments,jar8,11.2,0.363
 W232,042563019044,Woodstock,Organic Garlic Stuffed Green Olives_8.5 oz,Condiments,jar8,6.3,0.31
@@ -1962,11 +1942,8 @@ W236,042563001643,Woodstock,Frozen Organic Cut Spinach_10 oz,Frozen,fveg10,11.6,
 W237,042563018986,Woodstock,"Wild Yellowfin Tuna, Unsalted, Chunk Light _66.3 oz",Canned Goods,can66,24.2,0.285
 W238,042563007522,Woodstock,Frozen Organic Spinach_3 lb,Frozen,fbag32,15.2,0.26
 W239,042563018993,Woodstock,"Wild Albacore Tuna, Unsalted, Solid White_66.3 oz",Canned Goods,can66,16.2,0.296
-W24,042563200244,Woodstock,Organic Frozen Baby French Beans,Frozen Vegetables,fveg10,7.6,0.307
-W240,042563015923,Woodstock,Frozen Chopped Kale_10 oz,Frozen,fveg10,12.4,0.266
+W24,042563011079,Woodstock,Organic Frozen Baby French Beans,Frozen Vegetables,fveg10,7.6,0.307
 W241,042563015930,Woodstock,Frozen Sliced Okra_10 oz,Frozen,fveg10,7.3,0.292
-W242,042563015947,Woodstock,Frozen Broccoli Rabe_10 oz,Frozen,fveg10,9.2,0.308
-W243,042563015954,Woodstock,Frozen Petite Brussels Sprouts_10 oz,Frozen,fveg10,12.2,0.305
 W244,042563015961,Woodstock,Frozen Chopped Collard Greens_10 oz,Frozen,fbag8,13.9,0.275
 W245,042563009731,Woodstock,Organic Raw Granulated Cane Sugar_24 oz,Baking,bag24,6.6,0.272
 W246,042563018955,Woodstock,Organic Banana Water-16.9fl oz_ 12 pack,Beverages,bottle17,42.6,0.287
@@ -1976,14 +1953,11 @@ W25,042563012427,Woodstock,Organic Frozen Shelled Edamame,Frozen Vegetables,fveg
 W250,042563019181,Woodstock,Slightly Dipped Dark Chocolate Salted Caramel Almonds _3.5 oz,Nuts & Seeds,pouch4,6.9,0.335
 W251,042563019167,Woodstock,Slightly Dipped Dark Chocolate Almonds with Sea Salt_3.5 oz,Nuts & Seeds,pouch4,11.8,0.274
 W252,042563019174,Woodstock,Slightly Dipped Milk Chocolate Almonds_3.5 oz,Nuts & Seeds,pouch4,10.5,0.268
-W253,042563007942,Woodstock,Organic Frozen Peas &amp; Carrots_10 oz,Frozen,fveg10,11.2,0.255
-W254,042563015206,Woodstock,Frozen Diced Butternut Squash_10 oz,Frozen,fveg10,8.8,0.295
 W255,042563019099,Woodstock,Organic Refrigerated Garlic Dill Sauerkraut_16 oz,Condiments,jar16,8.2,0.307
 W256,042563019105,Woodstock,Organic Refrigerated Kim Chi Sauerkraut_16 oz,Condiments,jar16,10.4,0.329
 W257,042563019112,Woodstock,Organic Refrigerated Original Sauerkraut_16 oz,Condiments,jar16,9.6,0.326
 W258,042563019150,Woodstock,"Frozen Organic Mango Berry Blend(Strawberries, Blueberries)_32 oz",Frozen,fbag32,13.8,0.254
-W26,042563200268,Woodstock,Organic Frozen Whole Pod Edamame,Frozen Vegetables,fveg10,8.3,0.296
-W260,042563007638,Woodstock,Frozen Organic Diced Mango_10 oz,Frozen,fbag8,8.2,0.259
+W26,042563001568,Woodstock,Organic Frozen Whole Pod Edamame,Frozen Vegetables,fveg10,8.3,0.296
 W262,042563015787,Woodstock,All Natural Hardwood Lump Charcoal_8.8 lbs,Grills,charcoal,9.7,0.297
 W264,042563007614,Woodstock,Frozen Organic Mangoes -(4-5lb bags) _20 lbs,Frozen,fbag32,11.6,0.293
 W265,042563016265,Woodstock,Organic Jellied Cranberry Sauce_14 oz,Condiments,bottle12,6.5,0.339
@@ -1991,13 +1965,12 @@ W269,042563016272,Woodstock,Organic Whole Cranberry Sauce_14 oz,Condiments,bottl
 W27,042563007492,Woodstock,Organic Frozen Asparagus Spears,Frozen Vegetables,fveg10,9.0,0.262
 W272,042599000030,Woodstock,Organic Kosher Whole Dill Pickles_24 oz,Condiments,jar24,5.9,0.301
 W273,042563013653,Woodstock,Organic Kosher Baby Dill Pickles_24 oz,Condiments,jar24,11.0,0.31
-W274,042563013646,Woodstock,Organic Sweet Bread &amp; Butter Pickles_24 oz,Condiments,jar24,5.4,0.311
 W278,042563013677,Woodstock,Organic Kosher Sliced Dill Pickles_24 oz,Condiments,jar24,8.3,0.312
 W28,042563007478,Woodstock,Organic Frozen Shiitake Mushrooms,Frozen Vegetables,fveg10,9.3,0.308
-W29,042563200299,Woodstock,Organic Frozen Mixed Mushrooms,Frozen Vegetables,fveg10,10.2,0.261
+W29,042563007485,Woodstock,Organic Frozen Mixed Mushrooms,Frozen Vegetables,fveg10,10.2,0.261
 W30,042563018504,Woodstock,Organic Frozen Diced Avocado,Frozen Vegetables,fbag12,7.3,0.303
 W304,042563018849,Woodstock,ORGANIC FROZEN BLUEBERRIES (4-5lb Bags)_20 LB,Frozen,fbag32,6.7,0.284
-W31,042563200312,Woodstock,Organic Frozen Diced Butternut Squash,Frozen Vegetables,fveg10,13.4,0.255
+W31,042563015206,Woodstock,Organic Frozen Diced Butternut Squash,Frozen Vegetables,fveg10,13.4,0.255
 W32,042563018900,Woodstock,Organic Frozen Root Medley Blend,Frozen Vegetables,fveg10,14.5,0.286
 W33,042563018894,Woodstock,Organic Frozen Mediterranean Vegetable Blend,Frozen Vegetables,fveg10,10.7,0.287
 W335,042563008192,Woodstock,Dried Sliced Ginger Unsulphured_8.5 oz,Dried Fruit,bag8,13.5,0.314
@@ -2007,7 +1980,6 @@ W348,042563019068,Woodstock,Frozen Organic Romanesco_10 oz,Frozen,fveg10,7.8,0.2
 W35,042563019075,Woodstock,Organic Frozen Rainbow Cauliflower,Frozen Vegetables,fveg10,15.3,0.292
 W351,042563007515,Woodstock,Frozen Organic Cut Corn (6 x 5lb)_30 lb,Frozen,fbag32,8.0,0.253
 W354,042563007607,Woodstock,Frozen Organic Green Peas (6 x5lb)_30 lb,Frozen,fbag32,13.2,0.31
-W355,042563009199,Woodstock,Organic Almond Butter Crunchy NS_16 oz,Nut Butters,jar16,6.2,0.304
 W36,042563001384,Woodstock,Organic Frozen Whole Strawberries,Frozen Fruit,fbag12,12.2,0.303
 W360,042563019143,Woodstock,Organic Spicy Dill Pickle Chips_24 oz,Condiments,jar24,12.4,0.377
 W37,042563001308,Woodstock,Organic Frozen Mixed Berries,Frozen Fruit,fbag12,11.9,0.273
@@ -2023,7 +1995,6 @@ W40,042563007928,Woodstock,Organic Frozen Blackberries,Frozen Fruit,fbag12,13.2,
 W401,042563019228,Woodstock,Freeze Dried Strawberry &amp; Banana Slices_1 oz,Dried Fruit,bagPop3,8.5,0.315
 W403,042563019327,Woodstock,Organic Banana /Blueberry Water -11.2 oz _12 pack,Beverages,bottle12,28.9,0.275
 W405,042563019341,Woodstock,Organic Banana /Strawberry Water -11.2 oz _12 pack,Beverages,bottle12,32.9,0.279
-W406,042563019259,Woodstock,"Organic Peanuts, Roasted &amp; Salted_8 oz",Nuts & Seeds,pouch8,7.5,0.323
 W407,042563019266,Woodstock,"Woodstock Organic Mixed Nuts, Roasted &amp; Salted_8 oz",Nuts & Seeds,cartonSoup,10.7,0.307
 W408,042563019280,Woodstock,Organic Apple Rings_6 oz,Grocery,bagPop3,5.0,0.317
 W409,042563019129,Woodstock,Berry Merry Medley Fruit Bars -4 ct_11.48 fl oz,Grocery,bag12,8.7,0.292
@@ -2042,7 +2013,7 @@ W426,042563019402,Woodstock,Frozen Dark &amp; White Chocolate Dipped Fruit Bites
 W427,042563019419,Woodstock,Organic Dark Chocolate Peanut Butter Cups_3.68 oz,Nut Butters,jar4,8.9,0.294
 W428,042563019426,Woodstock,Organic Dark Chocolate Almond Butter Cups_3.68 oz,Nut Butters,jar4,12.2,0.296
 W429,042563019440,Woodstock,Organic Banana Water 11.2 oz_ 12 pack,Beverages,bottle17,47.7,0.315
-W43,042563200435,Woodstock,Organic Frozen Mango Chunks,Frozen Fruit,fbag12,9.7,0.307
+W43,042563007638,Woodstock,Organic Frozen Mango Chunks,Frozen Fruit,fbag12,9.7,0.307
 W430,042563019457,Woodstock,Organic Banana Water - Individual Can_ 11.2 oz,Beverages,bottle12,46.1,0.321
 W431,042563019433,Woodstock,Organic Dark Chocolate Cashew Butter Cups_3.68 oz,Nut Butters,jar4,5.8,0.268
 W44,042563018252,Woodstock,Organic Frozen Pineapple Chunks,Frozen Fruit,fbag12,14.9,0.298
@@ -2061,36 +2032,35 @@ W451,042563018566,Woodstock,Woodstock Smooth Peanut Butter 16 oz,Nut Butters,car
 W452,042563018559,Woodstock,Woodstock Smooth Unsalted Peanut Butter 16 oz,Nut Butters,cartonSoup,10.9,0.33
 W453,042563017187,Woodstock,"Organic Rice Bites, Milk Chocolate - 8 ct _16.8 oz",Confectionery,bag20,6.7,0.275
 W454,042563017194,Woodstock,"Organic Rice Bites, Strawberry Yogurt- 8 ct_16.8 oz",Confectionery,bag20,12.2,0.275
-W455,042563009175,Woodstock,Woodstock Smooth &amp; Unsalted Dry Roasted Organic Almond Butter 16 oz,Nut Butters,cartonSoup,11.8,0.274
 W46,042563200466,Woodstock,Organic Frozen Antioxidant Fruit Blend,Frozen Fruit,fbag32,10.9,0.26
 W47,042563016289,Woodstock,Organic Frozen Pomegranate Kernels,Frozen Fruit,fbag8,15.3,0.285
-W48,042563200480,Woodstock,Organic Frozen Dragon Fruit Cubes,Frozen Fruit,fbag12,13.3,0.277
-W49,042563200497,Woodstock,Organic Frozen Passion Fruit Cubes,Frozen Fruit,fbag12,9.5,0.312
-W51,042563200510,Woodstock,Organic Dry Roasted & Salted Almonds,Nuts & Seeds,pouch8,11.8,0.321
-W52,042563200527,Woodstock,Organic Tamari Roasted Almonds,Nuts & Seeds,pouch8,11.9,0.285
+W48,042563018917,Woodstock,Organic Frozen Dragon Fruit Cubes,Frozen Fruit,fbag12,13.3,0.277
+W49,042563018931,Woodstock,Organic Frozen Passion Fruit Cubes,Frozen Fruit,fbag12,9.5,0.312
+W51,042563008413,Woodstock,Organic Dry Roasted & Salted Almonds,Nuts & Seeds,pouch8,11.8,0.321
+W52,042563008390,Woodstock,Organic Tamari Roasted Almonds,Nuts & Seeds,pouch8,11.9,0.285
 W53,042563008277,Woodstock,Organic Unsalted Whole Cashews,Nuts & Seeds,pouch8,11.9,0.269
-W54,042563200541,Woodstock,Organic Dry Roasted & Salted Cashews,Nuts & Seeds,pouch8,11.2,0.325
+W54,042563008284,Woodstock,Organic Dry Roasted & Salted Cashews,Nuts & Seeds,pouch8,11.2,0.325
 W55,042563012519,Woodstock,Organic Brazil Nuts,Nuts & Seeds,pouch8,12.6,0.333
-W57,042563200572,Woodstock,Raw Walnuts Halves & Pieces,Nuts & Seeds,pouch8,10.8,0.317
-W58,042563200589,Woodstock,Organic Dry Roasted & Salted Pistachios,Nuts & Seeds,pouch8,5.9,0.301
-W59,042563200596,Woodstock,Organic Shelled & Unsalted Pumpkin Seeds,Nuts & Seeds,pouch10,9.6,0.29
+W57,042563008604,Woodstock,Raw Walnuts Halves & Pieces,Nuts & Seeds,pouch8,10.8,0.317
+W58,042563008314,Woodstock,Organic Dry Roasted & Salted Pistachios,Nuts & Seeds,pouch8,5.9,0.301
+W59,042563008338,Woodstock,Organic Shelled & Unsalted Pumpkin Seeds,Nuts & Seeds,pouch10,9.6,0.29
 W60,042563003548,Woodstock,Organic Tamari Pumpkin Seeds,Nuts & Seeds,pouch8,13.0,0.332
-W61,042563200619,Woodstock,Organic Hulled & Unsalted Sunflower Seeds,Nuts & Seeds,pouch10,9.8,0.33
-W62,042563200626,Woodstock,Organic Black Chia Seeds,Nuts & Seeds,pouch8,9.5,0.312
+W61,042563016005,Woodstock,Organic Hulled & Unsalted Sunflower Seeds,Nuts & Seeds,pouch10,9.8,0.33
+W62,042563016159,Woodstock,Organic Black Chia Seeds,Nuts & Seeds,pouch8,9.5,0.312
 W63,042563008291,Woodstock,Organic Flax Seed,Nuts & Seeds,pouch10,6.2,0.278
-W64,042563200640,Woodstock,Organic Peanuts Roasted & Salted,Nuts & Seeds,pouch8,6.1,0.328
+W64,042563019259,Woodstock,Organic Peanuts Roasted & Salted,Nuts & Seeds,pouch8,6.1,0.328
 W66,042563009120,Woodstock,Organic Crunchy Peanut Butter,Nut Butters,jar24,6.4,0.282
-W67,042563200671,Woodstock,Organic Smooth Peanut Butter No Salt,Nut Butters,jar24,12.1,0.29
-W68,042563200688,Woodstock,Organic Crunchy Peanut Butter No Salt,Nut Butters,jar24,12.6,0.322
-W69,042563200695,Woodstock,Organic Almond Butter Smooth,Nut Butters,jar24,11.0,0.286
-W70,042563200701,Woodstock,Organic Almond Butter Crunchy,Nut Butters,jar24,9.4,0.308
-W71,042563200718,Woodstock,Organic Cashew Butter,Nut Butters,jar24,5.9,0.306
-W72,042563200725,Woodstock,Organic Sesame Tahini,Nut Butters,jar24,9.1,0.329
+W67,042563009137,Woodstock,Organic Smooth Peanut Butter No Salt,Nut Butters,jar16,12.1,0.29
+W68,042563009144,Woodstock,Organic Crunchy Peanut Butter No Salt,Nut Butters,jar16,12.6,0.322
+W69,042563009175,Woodstock,Organic Almond Butter Smooth,Nut Butters,jar24,11.0,0.286
+W70,042563009199,Woodstock,Organic Almond Butter Crunchy,Nut Butters,jar16,9.4,0.308
+W71,026938736439,Woodstock,Organic Cashew Butter,Nut Butters,jar16,5.9,0.306
+W72,042563009151,Woodstock,Organic Sesame Tahini,Nut Butters,jar16,9.1,0.329
 W74,042563007447,Woodstock,Organic Tomato Ketchup 15 oz,Condiments,bottle17,8.2,0.362
 W79,042563016562,Woodstock,Organic Original BBQ Sauce,Condiments,bottle17,6.6,0.312
 W80,042563016579,Woodstock,Organic Hickory BBQ Sauce,Condiments,bottle17,6.1,0.314
 W83,042563016548,Woodstock,Organic Kosher Dill Pickle Spears,Condiments,jar32,11.8,0.363
-W84,042563200848,Woodstock,Organic Bread & Butter Pickles,Condiments,jar32,11.3,0.321
+W84,042563013646,Woodstock,Organic Bread & Butter Pickles,Condiments,jar24,11.3,0.321
 W85,042563019020,Woodstock,Organic Pitted Kalamata Olives,Condiments,jar8,8.2,0.336
 W86,042563018511,Woodstock,Ghost Pepper Naga Jolokia Hot Sauce,Condiments,bottle5,9.4,0.306
 W88,042563017712,Woodstock,Organic Instant Oats,Cereal,bag24,21.8,0.318

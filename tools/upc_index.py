@@ -51,10 +51,10 @@ def get(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         body = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+        key.write_text(body)
     except Exception as exc:  # noqa: BLE001
         print(f"  fetch failed {url}: {exc}")
-        body = ""
-    key.write_text(body)
+        return ""
     return body
 
 
@@ -63,6 +63,8 @@ def main() -> int:
     ap.add_argument("--slug", required=True)
     ap.add_argument("--brand", required=True)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--fabricated", action="store_true",
+                    help="also replace the invented 0425632xxxx codes")
     ap.add_argument("--set", action="append", default=[],
                     help="CODE=UPC to force a value")
     args = ap.parse_args()
@@ -73,7 +75,9 @@ def main() -> int:
     extra = set(SUBPAGE.findall(base))
     for suffix in ("cookies", "crackers", "wheat", "cheezy", "cheddar", "granola",
                    "bars", "nuts", "seeds", "pasta", "soup", "candy", "snacks",
-                   "chips", "rice", "flatbread", "saltine", "graham", "mixes"):
+                   "chips", "rice", "flatbread", "saltine", "graham", "mixes",
+                   "frozen", "vegetables", "fruit", "nuts", "seeds", "butters",
+                   "pickles", "water", "beverage", "condiments", "canned"):
         extra.add(f"{args.slug}_{suffix}")
     for name in sorted(extra):
         pages.append(f"https://upcitemdb.com/info-{name}")
@@ -91,9 +95,14 @@ def main() -> int:
         return 1
 
     db = sqlite3.connect(ROOT / "planogram.db")
+    clause = "upc = '' or upc like ?"
+    params = [args.brand, PLACEHOLDER + "%"]
+    if args.fabricated:
+        clause += " or upc like ?"
+        params.append(FABRICATED + "%")
     rows = db.execute(
-        "select id, code, description from product where brand = ? "
-        "and (upc = '' or upc like ?) order by code", (args.brand, PLACEHOLDER + "%")
+        f"select id, code, description from product where brand = ? and ({clause}) "
+        "order by code", params
     ).fetchall()
     print(f"{len(rows)} rows of that brand without a real barcode")
 
