@@ -54,8 +54,8 @@ AM010,000015786401,Amy's,Thai Green Curry,Frozen Meals,fbox10,16.3,0.309
 AM011,000025214901,Amy's,Broccoli & Cheeze Bake Vegan,Frozen Meals,fbox10,17.2,0.259
 AM012,000009339293,Amy's,Cream Of Tomato Soup Organic,Frozen Meals,fbox12,13.6,0.298
 AM013,000026917986,Amy's,Soups Sweet Potato Lentil Thai Curry,Frozen Meals,fbox12,8.1,0.302
-AM014,000009712348,Amy's,Chili Organic Medium,Frozen Meals,fbox16,13.1,0.306
-AM015,000002135953,Amy's,Baked Beans Traditional Organic Vegetarian,Frozen Meals,fbox16,10.8,0.256
+AM014,000009712348,Amy's,Chili Organic Medium,Frozen Meals,can15,13.1,0.306
+AM015,000002135953,Amy's,Baked Beans Traditional Organic Vegetarian,Frozen Meals,can15,10.8,0.256
 AM016,000010735688,Amy's,Breakfast Wrap Gluten Free Tofu Scramble,Frozen Meals,fbox8,9.2,0.254
 AM017,000024897976,Amy's,Veggie Burger Organic California,Frozen Meals,fbox10,17.1,0.309
 AM018,000009737358,Amy's,Soup Organic Black Bean Vegetable,Frozen Meals,fbox12,10.2,0.257
@@ -63,7 +63,7 @@ AM019,000022835475,Amy's,Spinach & Cheeze Ravioli Vegan,Frozen Meals,fbox8,10.8,
 AM02,042563700027,Amy's,Organic Bean & Rice Burrito,Frozen Entrees,fbox10,16.9,0.283
 AM020,000005545018,Amy's,Samosa Wrap Indian,Frozen Meals,fbox8,9.3,0.283
 AM021,000028672326,Amy's,Rice Mac & Cheeze Vegan,Frozen Meals,fbox8,8.8,0.298
-AM022,000003196731,Amy's,Refried Beans Organic Mild,Frozen Meals,fbox16,16.8,0.255
+AM022,000003196731,Amy's,Refried Beans Organic Mild,Frozen Meals,can15,16.8,0.255
 AM023,000004494058,Amy's,Pot Pie Broccoli,Frozen Meals,fbox8,16.3,0.278
 AM024,000017371131,Amy's,Bowls Chili Mac,Frozen Meals,fbox10,9.0,0.279
 AM025,000005699964,Amy's,Soups Organic Low Fat Chunky Vegetable,Frozen Meals,fbox12,11.3,0.305
@@ -72,10 +72,10 @@ AM027,000002459691,Amy's,Mattar Paneer Indian,Frozen Meals,fbox10,12.3,0.293
 AM028,000007289729,Amy's,Soups Organic Chunky Tomato Bisque,Frozen Meals,fbox12,14.0,0.298
 AM029,000002462981,Amy's,Soup Organic Chunky Tomato Bisque,Frozen Meals,fbox12,10.4,0.265
 AM03,042563700034,Amy's,Organic Cheese Enchilada,Frozen Entrees,fbox10,11.3,0.275
-AM030,000007934551,Amy's,Refried Beans Organic Traditional,Frozen Meals,fbox16,17.1,0.294
-AM031,000001583526,Amy's,Black Bean Organic Chili Medium,Frozen Meals,fbox16,7.9,0.263
+AM030,000007934551,Amy's,Refried Beans Organic Traditional,Frozen Meals,can15,17.1,0.294
+AM031,000001583526,Amy's,Black Bean Organic Chili Medium,Frozen Meals,can15,7.9,0.263
 AM032,000007289644,Amy's,Soups Organic Minestrone,Frozen Meals,fbox12,11.2,0.313
-AM033,000009712423,Amy's,Chili Organic Spicy,Frozen Meals,fbox16,13.8,0.255
+AM033,000009712423,Amy's,Chili Organic Spicy,Frozen Meals,can15,13.8,0.255
 AM034,000009339521,Amy's,No Chicken Noodle Soup Organic,Frozen Meals,fbox12,15.0,0.282
 AM035,000003788691,Amy's,Enchilada,Frozen Meals,fbox10,16.8,0.294
 AM036,000007185366,Amy's,Burrito Jack Cheese Southwestern,Frozen Meals,fbox8,14.4,0.272
@@ -97,7 +97,7 @@ AM05,042563700058,Amy's,Organic Cheese Lasagna,Frozen Entrees,fbox12,8.2,0.312
 AM050,000003983881,Amy's,Burrito Black Bean,Frozen Meals,fbox8,10.2,0.281
 AM051,000017220576,Amy's,Soup Organic Quinoa Kale & Red Lentil,Frozen Meals,fbox12,17.1,0.247
 AM052,000005751594,Amy's,Soup Indian Dal Golden Lentil,Frozen Meals,fbox12,16.7,0.311
-AM053,000003196991,Amy's,Black Beans Organic Refried,Frozen Meals,fbox16,10.9,0.282
+AM053,000003196991,Amy's,Black Beans Organic Refried,Frozen Meals,can15,10.9,0.282
 AM054,000008080974,Amy's,Soups Thai Coconut,Frozen Meals,fbox12,12.0,0.272
 AM055,000019891361,Amy's,Enchilada Roasted Poblano,Frozen Meals,fbox10,14.2,0.294
 AM056,000021782183,Amy's,Pizza Vegan Margherita,Frozen Meals,fbox12,13.3,0.312

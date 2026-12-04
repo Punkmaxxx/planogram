@@ -106,6 +106,11 @@ def family(cat: str, desc: str, brand: str, fmt: str, oz: float) -> str | None:
         return "pt"
     if "spice" in c or c == "spices": return "spice"
     if "frozen" in c or "frozen" in d or "iqf" in d:
+        # cans get filed under frozen categories by some importers; a can is a can
+        if "bowl" not in d and any(
+            w in d for w in ("chili", "baked beans", "refried", "chili beans")
+        ):
+            return "can"
         if "frozen meal" in c or "frozen entree" in c: return "fbox"
         if any(w in d for w in FROZEN_MEAL): return "fbox"
         if any(w in d for w in FROZEN_VEG): return "fveg"
@@ -123,6 +128,7 @@ def family(cat: str, desc: str, brand: str, fmt: str, oz: float) -> str | None:
     if "popcorn" in d: return "bagChip"
     if "cookie" in c or "cookie" in d: return "boxCookie"
     if "cracker" in c or "cracker" in d: return "boxCracker"
+    if "rice" in c or "grain" in c: return "bag"
     if "pasta" in c and "sauce" not in c: return "box"
     if "salsa" in c or "preserve" in c or "sauce" in c or "nut butter" in c:
         return "bottle" if any(w in d for w in POURABLE) else "jar"
