@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from site_gtin import PRODUCT, fetch, open_db, resolve  # noqa: E402
+from site_gtin import PRODUCT, fetch, open_db, resolve, score  # noqa: E402
 from planogram.upc import parse  # noqa: E402
 
 UA = "planogram-sprite-audit/1.0"
@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--db")
     ap.add_argument("--brand", required=True)
     ap.add_argument("--index-url", required=True)
+    ap.add_argument("--base", required=True, help="site root, e.g. https://example.com")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
@@ -72,15 +73,16 @@ def main():
     index = fetch(args.index_url)
     if not index:
         return
-    urls = {}
+    urls, slugs = {}, []
     for href in re.findall(r'href="([^"#]+)"', index):
         m = PRODUCT.search(href)
         if not m:
             continue
         u = href.split("?")[0]
         if u.startswith("/"):
-            u = "https://woodstock-foods.com" + u
+            u = args.base + u
         urls.setdefault(m.group(2), u)
+        slugs.append((u, m.group(1).replace("-", " ")))
         parsed = parse(m.group(2))
         if parsed and parsed.valid:
             urls.setdefault(parsed.value, u)
@@ -89,6 +91,9 @@ def main():
     got = miss = 0
     for code, name, upc in rows:
         page = urls.get(upc) if upc else None
+        if not page:
+            best = sorted(((score(name, slug), u) for u, slug in slugs), key=lambda t: -t[0])
+            page = best[0][1] if best and best[0][0] >= 0.62 else None
         if not page:
             print(f"{code}  {name}\n   not on the index")
             miss += 1
