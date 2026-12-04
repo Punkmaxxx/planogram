@@ -136,7 +136,7 @@ def propose(
             continue
 
         used_pct = brand_used.get(c.brand, 0) / shelf_width_mm * 100 if shelf_width_mm else 0
-        if used_pct >= share_cap:
+        if len(groups) > 1 and used_pct >= share_cap:
             rejected.append(Rejection(c.id, f"{c.brand} at {share_cap}% cap"))
             continue
 
