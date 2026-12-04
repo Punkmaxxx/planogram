@@ -20,5 +20,5 @@ htmlcov/
 index.html.bak*
 
 # patch-script scratch copies
-*.pre
+*.pre*
 *.pre2
