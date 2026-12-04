@@ -21,7 +21,7 @@ class FixtureOut(BaseModel):
 
 class ShelfIn(BaseModel):
     elevation_mm: int = Field(ge=0)
-    depth_mm: int = Field(default=600, ge=80, le=900)
+    depth_mm: int = Field(default=450, ge=80, le=900)
     load_g: int = Field(default=150_000, ge=5_000, le=200_000)
 
 
@@ -34,14 +34,14 @@ class ShelfPatch(BaseModel):
 class PlacementIn(BaseModel):
     product_id: int
     x_mm: int = Field(default=0, ge=0)
-    facings: int = Field(default=1, ge=1, le=12)
+    facings: int = Field(default=1, ge=1, le=6)
     stack: int = Field(default=1, ge=1, le=6)
     orientation: Literal["front", "side", "top_stack"] = "front"
 
 
 class PlacementPatch(BaseModel):
     x_mm: int | None = Field(default=None, ge=0)
-    facings: int | None = Field(default=None, ge=1, le=12)
+    facings: int | None = Field(default=None, ge=1, le=6)
     stack: int | None = Field(default=None, ge=1, le=6)
     orientation: Literal["front", "side", "top_stack"] | None = None
     locked: bool | None = None
@@ -71,6 +71,7 @@ class ProductOut(BaseModel):
     brand: str
     description: str
     category: str
+    format: str
     width_mm: int
     height_mm: int
     depth_mm: int
