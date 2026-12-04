@@ -58,7 +58,7 @@ def parse(raw: str) -> Parsed | None:
     indicator = False
     ok14 = None
     if len(s) == GTIN14_LEN:
-        if s[0] not in "01":
+        if s[0] not in "012345678":
             return None
         # Verified before the indicator is stripped: the 14-digit check covers
         # the indicator, so it is not the same digit as the unit's own check.

@@ -50,8 +50,14 @@ def test_ean8_is_kept():
     assert parse("96385075").corrected is True
 
 
-def test_indicator_outside_zero_one_is_rejected():
-    assert parse("22425630187712") is None
+def test_indicator_nine_is_rejected():
+    assert parse("92425630187712") is None
+
+
+def test_case_indicator_two_is_accepted():
+    parsed = parse("20042563016269")
+    assert parsed is not None
+    assert parsed.indicator is True and parsed.valid is True
 
 
 def test_indicator_zero_is_stripped_too():
