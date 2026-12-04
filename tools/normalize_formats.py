@@ -187,6 +187,8 @@ def main() -> int:
         oz = r["weight_g"] / 28.35
         fam = family(r["category"] or "", r["description"] or "", r["brand"], r["format"] or "", oz)
         if fam is None:
+            unresolved.append(f"{r['code']:8} {r['category'][:14]:14} {oz:6.1f}oz  "
+                              f"no container family (was {r['format']})")
             continue
         key = preset(fam, oz)
         if key is None:

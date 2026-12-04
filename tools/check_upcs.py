@@ -41,6 +41,9 @@ def main() -> int:
         for row in csv.DictReader(path.open(newline="")):
             raw = upc_of(name, row)
             label = label_of(row)
+            if not raw:
+                counts["blank"] += 1
+                continue
             parsed = parse(raw)
             if parsed is None:
                 counts["unusable"] += 1
