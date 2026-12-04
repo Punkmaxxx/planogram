@@ -22,3 +22,6 @@ index.html.bak*
 # patch-script scratch copies
 *.pre*
 *.pre2
+*.db.bulk*
+*.db.prenorm*
+*.db.before-rebuild-*

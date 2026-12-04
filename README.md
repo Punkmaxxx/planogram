@@ -32,6 +32,26 @@ Auto-fill never mutates. `POST /shelves/{id}/autofill` returns a proposal with
 per-item reasons and rejections; `POST /proposals/{id}/apply` commits the
 accepted subset.
 
+## Data status
+
+The catalogue is a scaffold, not a measurement.
+
+- Dimensions come from `data/formats.csv` presets, never from the product. Every
+  row is `verified = 0` until someone measures it, so plausible-looking numbers
+  are still estimates.
+- 49 products have no barcode. `upc` is optional and stores an empty string.
+- 28 products carry a `042599xxxxx` placeholder, invented for the 24 AHM/BTN
+  pairs and 4 genuine conflicts that shared a barcode. Replace a placeholder in
+  place when a real GTIN turns up; never add a second row for the same item.
+- 376 products have no sprite. `data/sprites/missing.txt` lists most of them and
+  a missing sprite falls back to a labelled rectangle by design.
+- `velocity` and `margin` are seeded deterministically from category and brand
+  shape by `tools/seed_velocity.py`, not from sales.
+
+`tools/check_upcs.py` reports barcode problems and `tools/export_catalogue.py`
+refuses to export a catalogue that would not reseed. `data/sprites/` holds
+provenance only; the served art is `web/sprites/`.
+
 ## Errors
 
 RFC 9457 problem+json with a stable `code`. Register a code in `errors.py` and
