@@ -3,8 +3,7 @@ AHM001,28509981,Arrowhead Mills,Pancake & Waffle Mix Organic Oat Flour,Baking,ba
 AHM002,12587896,Arrowhead Mills,Yellow Popcorn Organic Gluten Free,Baking,bag32,6.0,0.271
 AHM003,02664033,Arrowhead Mills,Puffed Rice Cereal Organic,Baking,bagChip8,4.8,0.33
 AHM004,28678441,Arrowhead Mills,Pancake & Waffle Mix Organic Buttermilk,Baking,box20,5.3,0.299
-AHM005,02247663,Arrowhead Mills,Cereal Organic Puffed Kamut,Baking,bagChip8,5.9,0.284
-AHM006,042590000008,Arrowhead Mills,Organic puffed kamut cereal,Baking,bag32,3.3,0.274
+AHM005,02247663,Arrowhead Mills,Cereal Organic Puffed Kamut,Cereal,box16,5.9,0.284
 AHM007,042590000015,Arrowhead Mills,Organic rye flour,Baking,bag32,5.9,0.272
 AHM008,042590000022,Arrowhead Mills,Organic yellow popcorn,Baking,bag32,2.9,0.304
 AHM009,042590000039,Arrowhead Mills,Flour organic bulgur wheat,Baking,bag32,7.4,0.284
@@ -54,7 +53,7 @@ AM010,15786401,Amy's,Thai Green Curry,Frozen Meals,fbox10,16.3,0.309
 AM011,25214901,Amy's,Broccoli & Cheeze Bake Vegan,Frozen Meals,fbox10,17.2,0.259
 AM012,09339293,Amy's,Cream Of Tomato Soup Organic,Frozen Meals,fbox12,13.6,0.298
 AM013,26917986,Amy's,Soups Sweet Potato Lentil Thai Curry,Frozen Meals,fbox12,8.1,0.302
-AM014,09712348,Amy's,Chili Organic Medium,Frozen Meals,can15,13.1,0.306
+AM014,09712348,Amy's,Chili Organic Medium,Canned Goods,can15,13.1,0.306
 AM015,02135953,Amy's,Baked Beans Traditional Organic Vegetarian,Frozen Meals,can15,10.8,0.256
 AM016,10735688,Amy's,Breakfast Wrap Gluten Free Tofu Scramble,Frozen Meals,fbox8,9.2,0.254
 AM017,24897976,Amy's,Veggie Burger Organic California,Frozen Meals,fbox10,17.1,0.309
@@ -135,7 +134,6 @@ AM17,042563700171,Amy's,Organic Minestrone Soup,Canned Goods,cartonSoup,17.3,0.2
 AM18,042563700188,Amy's,Organic Tomato Bisque,Canned Goods,can15,31.6,0.263
 AM19,042563700195,Amy's,Organic Chunky Tomato Bisque,Canned Goods,can15,29.6,0.313
 AM20,042563700201,Amy's,Organic Black Bean Chili,Canned Goods,can15,15.2,0.274
-AM21,042563700218,Amy's,Organic Medium Chili,Canned Goods,can15,25.1,0.278
 AM22,042563700225,Amy's,Organic Vegetable Barley Soup,Canned Goods,cartonSoup,18.9,0.279
 AM23,042563700232,Amy's,Organic Split Pea Soup,Canned Goods,cartonSoup,15.9,0.268
 AM24,042563700249,Amy's,Organic Cream of Tomato Soup,Canned Goods,cartonSoup,25.7,0.251
@@ -234,7 +232,6 @@ AN079,06450854,Annie's,Homegrown Macaroni & Cheese Organic Shells & White Chedda
 AN08,042563500085,Annie's,Organic Shells & Cheese Family Size,Pasta,box14,13.5,0.272
 AN080,02203195,Annie's,Homegrown Macaroni & Cheese Organic Shells & Real Aged Cheddar,Grocery,bagPop3,4.3,0.311
 AN081,27829776,Annie's,Homegrown Bunny Fruit Snacks Organic Summer Strawberry,Grocery,bagChip5,10.0,0.308
-AN082,23371453,Annie's,Homegrown Crackers Cheddar Squares Baked Original,Grocery,boxCracker,9.8,0.281
 AN083,16309043,Annie's,Homegrown Pizza Bagels Three Cheese Mini,Grocery,bag7,7.3,0.269
 AN084,09585126,Annie's,Homegrown Macaroni & Classic Cheddar Organic,Grocery,bagPop3,8.4,0.321
 AN085,27829448,Annie's,Homegrown Fruit Flavored Snacks Organic Berry Patch Bunny,Grocery,bag7,9.8,0.308
@@ -289,7 +286,6 @@ BDC015,15904621,Boulder Canyon,Potato Chips Kettle Style Malt Vinegar & Sea Salt
 BDC016,26278599,Boulder Canyon,Potato Chips Cheddar Sour Cream Thin & Crispy,Snacks,bagChip5,23.8,0.346
 BDC017,13096991,Boulder Canyon,Potato Chips Olive Oil Classic Sea Salt Kettle Style,Snacks,bagChip5,19.2,0.313
 BDC018,26278421,Boulder Canyon,Potato Chips Classic Sea Salt Thin & Crispy,Snacks,bagChip5,30.2,0.332
-BDC019,12401345,Boulder Canyon,Potato Chips Classic Sea Salt Avocado Oil Kettle Style,Snacks,bagChip5,20.3,0.293
 BDC020,081631270147,Boulder Canyon,Sharp White Cheddar Kettle Cooked Chips,Snacks,bagChip5,26.3,0.323
 BDC021,081631081811,Boulder Canyon,Hickory Barbeque Kettle Cooked Potato Chips,Snacks,bagChip5,28.6,0.339
 BDC022,081631184017,Boulder Canyon,Lightly Salted 60% Less Sodium Kettle Style Potato Chips,Snacks,bagChip5,21.1,0.298
@@ -323,7 +319,6 @@ BRM012,31666671,Bob's Red Mill,Vanilla Almond Overnight Protein Oats,Baking,pouc
 BRM013,32539523,Bob's Red Mill,Brown Sugar Blondie,Baking,bagChip8,4.9,0.303
 BRM014,31861458,Bob's Red Mill,Baking Mix Coffee Cake,Baking,box20,7.6,0.3
 BRM015,30808843,Bob's Red Mill,Pancake & Waffle Mix Buttermilk Homestyle,Baking,box20,4.5,0.279
-BRM016,22702210,Bob's Red Mill,Rolled Oats Old Fashioned Whole Grain,Baking,flour2,5.9,0.284
 BRM017,30412095,Bob's Red Mill,Cake Mix Decadent Chocolate,Baking,box16,7.7,0.321
 BRM018,30412170,Bob's Red Mill,Baking Mix Golden Cornbread,Baking,box12,7.1,0.279
 BRM019,30411913,Bob's Red Mill,Cake Mix Classic Yellow,Baking,box16,3.2,0.265
@@ -336,7 +331,6 @@ BRM024,25971101,Bob's Red Mill,Lentils Brown,Baking,bag24,9.3,0.264
 BRM025,25327113,Bob's Red Mill,Hot Cereal Creamy Wheat,Baking,bag24,4.1,0.327
 BRM026,25332483,Bob's Red Mill,Lentils Green Petite French Style,Baking,bag24,3.8,0.268
 BRM027,24196468,Bob's Red Mill,Pancake & Waffle Mix Buckwheat,Baking,box20,3.1,0.311
-BRM028,31482028,Bob's Red Mill,Hot Cereal 10 Grain,Baking,bag24,4.3,0.283
 BRM029,25328516,Bob's Red Mill,Hot Cereal Mighty Tasty,Baking,bag24,6.1,0.332
 BRM03,042563400033,Bob's Red Mill,Steel Cut Oats,Cereal,bag24,15.7,0.284
 BRM030,24864541,Bob's Red Mill,Teff Whole Grain,Baking,bag24,5.5,0.276
@@ -376,12 +370,10 @@ BRM060,21882418,Bob's Red Mill,Oatmeal Organic Classic,Baking,bagPop3,3.4,0.31
 BRM061,25323986,Bob's Red Mill,Wheat Germ Premium Quality,Baking,bagChip8,5.9,0.328
 BRM062,22151506,Bob's Red Mill,Coconut Flakes Unsweetened Unsulfured,Baking,bagChip8,8.7,0.297
 BRM063,22761866,Bob's Red Mill,Hot Cereal Oat Bran High Fiber,Baking,bag16,4.5,0.266
-BRM064,25971286,Bob's Red Mill,Lentils Red,Baking,bag24,5.4,0.309
 BRM065,23430020,Bob's Red Mill,Cassava Flour Grain Free,Baking,bag16,4.0,0.334
 BRM066,22757661,Bob's Red Mill,Rolled Oats Organic Whole Grain Old Fashioned,Baking,bag16,7.1,0.289
 BRM067,25841008,Bob's Red Mill,Bob&apos;S Bar Peanut Butter Chocolate & Oats,Baking,jar8,7.3,0.31
 BRM068,23193901,Bob's Red Mill,Popcorn Yellow,Baking,bag32,8.4,0.272
-BRM069,22704528,Bob's Red Mill,Oats Steel Cut,Baking,bag24,3.8,0.295
 BRM07,042563400071,Bob's Red Mill,5 Grain Rolled Cereal,Cereal,bag24,12.6,0.278
 BRM070,22701060,Bob's Red Mill,Rolled Oats Whole Grain Extra Thick,Baking,bag32,7.0,0.336
 BRM071,25331721,Bob's Red Mill,Soup Mix 13 Bean,Baking,cartonSoup,3.0,0.299
@@ -417,7 +409,6 @@ BRM098,24864138,Bob's Red Mill,Milk Powder Nonfat Dry Premium Quality,Baking,bag
 BRM099,24864961,Bob's Red Mill,Couscous Tri-Color Pearl,Baking,bag16,4.3,0.301
 BRM10,042563400101,Bob's Red Mill,All Purpose Baking Flour,Baking,flour5,8.7,0.315
 BRM100,22701893,Bob's Red Mill,Steel Cut Oats Whole Grain,Baking,bag24,6.9,0.332
-BRM101,22756428,Bob's Red Mill,Oats Organic Steel Cut,Baking,bag24,4.0,0.328
 BRM102,,Bob's Red Mill,Bob&apos;S Bar Peanut Butter Coconut & Oats [UNFI-CARLISLE #2369486],Baking,jar4,9.4,0.332
 BRM103,25973266,Bob's Red Mill,Semolina Flour,Baking,bag24,8.4,0.32
 BRM104,22152183,Bob's Red Mill,Potato Starch Premium Quality Unmodified,Baking,bag24,5.3,0.28
@@ -439,7 +430,6 @@ BRM118,,Bob's Red Mill,Bob&apos;S Better Bar Peanut Butter Chocolate & Oats [UNF
 BRM119,22153098,Bob's Red Mill,Tapioca Flour Finely Ground,Baking,bag16,5.9,0.306
 BRM12,042563400125,Bob's Red Mill,Whole Wheat Flour,Baking,flour5,5.7,0.308
 BRM120,24426060,Bob's Red Mill,Granola Lemon Blueberry Homestyle,Baking,bagChip8,8.3,0.323
-BRM121,22762023,Bob's Red Mill,Oats Steel Cut Organic,Baking,bag24,9.4,0.269
 BRM122,22761453,Bob's Red Mill,Rolled Oats Organic Quick Cooking,Baking,bag32,4.9,0.269
 BRM123,22702395,Bob's Red Mill,Rolled Oats Whole Grain,Baking,bag24,4.4,0.286
 BRM124,22151278,Bob's Red Mill,Starch/Flour Premium Quality Arrowroot,Baking,bag16,5.5,0.27
@@ -458,10 +448,7 @@ BRM135,22997586,Bob's Red Mill,Muesli European Style,Baking,bag16,6.9,0.286
 BRM136,24425988,Bob's Red Mill,Granola Maple Sea Salt Homestyle,Baking,bagChip8,3.7,0.288
 BRM138,22702050,Bob's Red Mill,Rolled Oats Whole Grain Old Fashioned,Baking,bag32,4.0,0.303
 BRM139,21639708,Bob's Red Mill,Almond Flour Super-Fine,Baking,bag32,3.6,0.297
-BRM14,042563400149,Bob's Red Mill,Gluten Free 1-to-1 Baking Flour,Baking,bag32,9.3,0.313
-BRM140,22859143,Bob's Red Mill,Baking Flour Gluten Free 1 To 1,Baking,flour2,9.0,0.273
 BRM141,22756831,Bob's Red Mill,Rolled Oats Organic Old Fashioned,Baking,bag32,8.7,0.265
-BRM15,042563400156,Bob's Red Mill,Gluten Free All Purpose Baking Flour,Baking,bag32,4.6,0.312
 BRM16,042563400163,Bob's Red Mill,Almond Flour,Baking,bag16,5.4,0.308
 BRM17,042563400170,Bob's Red Mill,Coconut Flour,Baking,bag16,8.4,0.3
 BRM18,042563400187,Bob's Red Mill,Tapioca Flour,Baking,bag16,5.8,0.299
@@ -472,8 +459,6 @@ BRM22,042563400224,Bob's Red Mill,Polenta,Baking,bag24,3.6,0.318
 BRM23,042563400231,Bob's Red Mill,Buckwheat Flour,Baking,bag16,4.9,0.269
 BRM24,042563400248,Bob's Red Mill,Spelt Flour,Baking,bag16,4.7,0.285
 BRM25,042563400255,Bob's Red Mill,Rye Flour,Baking,bag16,7.6,0.324
-BRM26,042563400262,Bob's Red Mill,Gluten Free Cornbread Mix,Baking,box16,6.1,0.285
-BRM27,042563400279,Bob's Red Mill,Gluten Free Brownie Mix,Baking,box16,9.4,0.305
 BRM28,042563400286,Bob's Red Mill,Gluten Free Pizza Crust Mix,Baking,box16,8.7,0.306
 BRM29,042563400293,Bob's Red Mill,Gluten Free Pancake Mix,Baking,box16,9.4,0.286
 BRM30,042563400309,Bob's Red Mill,Golden Flaxseed Meal,Baking,bag16,7.8,0.301
@@ -536,7 +521,6 @@ CAS002,32551556,Cascadian Farm,Chocolate Chip Granola,Frozen,fbag12,11.8,0.285
 CAS003,32554038,Cascadian Farm,Chocolatey Sprinkles Cky Crnch,Frozen,fbag12,9.9,0.306
 CAS004,32551488,Cascadian Farm,Cookies N Creme Granola,Frozen,fbag12,6.9,0.296
 CAS005,31858656,Cascadian Farm,Cinnamon Apple Cereal,Frozen,fbag12,6.9,0.29
-CAS006,31400848,Cascadian Farm,Cereal No Added Sugar Mixed Berry,Frozen,fbag12,9.4,0.256
 CAS007,31399791,Cascadian Farm,Cereal Organic Vanilla Crisp,Frozen,fbag12,8.5,0.256
 CAS008,26586564,Cascadian Farm,Cereal Organic Cinnamon Crunch Family Size,Frozen,fbag16,8.1,0.278
 CAS009,30683013,Cascadian Farm,Cereal Organic Gluten Free Cookies &apos;N&apos; Creme Mini,Frozen,fbag12,8.5,0.293
@@ -550,15 +534,12 @@ CAS016,01517040,Cascadian Farm,Gardener&apos;S Blend Organic,Frozen,fveg10,6.3,0
 CAS017,29419876,Cascadian Farm,Granola Dark Chocolate Almond,Frozen,fbag12,12.1,0.28
 CAS018,24080781,Cascadian Farm,Cereal Gluten Free Honey Vanilla Crunch,Frozen,fbag8,7.3,0.248
 CAS019,29418053,Cascadian Farm,Granola Cinnamon Apple Organic,Frozen,fbag12,9.8,0.261
-CAS020,29419388,Cascadian Farm,Granola Organic Fruit And Nut,Frozen,fbag12,7.2,0.31
-CAS021,29417636,Cascadian Farm,Granola No Added Sugar Blueberry Vanilla,Frozen,fbag12,7.8,0.281
 CAS022,14999383,Cascadian Farm,Cereal Graham Crunch,Frozen,fbag8,7.6,0.256
 CAS023,29419531,Cascadian Farm,Granola Organic French Vanilla Almond,Frozen,fbag12,10.0,0.255
 CAS024,03412060,Cascadian Farm,Green Beans Organic Cut,Frozen,fveg10,7.6,0.287
 CAS025,05234806,Cascadian Farm,Blackberries Premium Organic,Frozen,fbag8,11.7,0.283
-CAS026,29417483,Cascadian Farm,Granola No Added Sugar Coconut Cashew,Frozen,fbag12,7.5,0.258
 CAS027,19124926,Cascadian Farm,Harvest Berries Organic,Frozen,fbag32,12.9,0.284
-CAS028,04323853,Cascadian Farm,Peas & Carrots Organic,Frozen,fveg10,6.7,0.312
+CAS028,219085041550,Cascadian Farm,Peas & Carrots Organic,Frozen,fveg10,6.7,0.312
 CAS029,19125183,Cascadian Farm,Mango & Strawberry Blend Organic,Frozen,fbag32,8.5,0.29
 CAS030,02828480,Cascadian Farm,French Fries Crinkle Cut,Frozen,fveg16,8.4,0.257
 CAS031,03443095,Cascadian Farm,Strawberries Organic,Frozen,fbag8,12.0,0.274
@@ -566,10 +547,10 @@ CAS032,19124841,Cascadian Farm,Cherry Berry Blend,Frozen,fbag32,7.0,0.31
 CAS033,29566709,Cascadian Farm,Cereal Gluten Free Brownie Crunch,Frozen,fbag12,12.9,0.285
 CAS034,03309025,Cascadian Farm,Sweet Corn,Frozen,fveg10,9.8,0.309
 CAS035,01905953,Cascadian Farm,Mixed Vegetables Premium Organic,Frozen,fveg16,11.6,0.248
-CAS036,04323693,Cascadian Farm,California-Style Blend Organic,Frozen,fveg10,9.8,0.312
+CAS036,219085041000,Cascadian Farm,California-Style Blend Organic,Frozen,fveg10,9.8,0.312
 CAS037,12360741,Cascadian Farm,Cereal Hearty Morning Fiber,Frozen,fbag16,10.8,0.314
 CAS038,09080959,Cascadian Farm,Blueberries Organic,Frozen,fbag8,10.4,0.293
-CAS039,20855208,Cascadian Farm,Hash Browns Root Vegetable,Frozen,fveg10,13.0,0.311
+CAS039,219084927664,Cascadian Farm,Hash Browns Root Vegetable,Frozen,fveg10,13.0,0.311
 CAS040,18461619,Cascadian Farm,Red Raspberries,Frozen,fbag8,10.1,0.285
 CAS041,01906110,Cascadian Farm,Broccoli Cuts,Frozen,fveg16,7.2,0.279
 CAS042,02426518,Cascadian Farm,Peaches Sliced Premium,Frozen,fveg10,8.5,0.288
@@ -590,32 +571,30 @@ CAS056,12361328,Cascadian Farm,Cereal Raisin Bran,Frozen,fbag12,8.7,0.269
 CAS057,06263096,Cascadian Farm,Sweet Peas Organic,Frozen,fveg10,11.5,0.298
 CAS058,12361403,Cascadian Farm,Cereal Organic Honey Nut O&apos;S,Frozen,fbag8,12.4,0.278
 CAS059,12361571,Cascadian Farm,Cereal Organic Purely O&apos;S,Frozen,fbag8,8.1,0.304
-CAS060,12361083,Cascadian Farm,Cereal Cinnamon Crunch,Frozen,fbag8,11.3,0.292
+CAS060,219081364486,Cascadian Farm,Cereal Cinnamon Crunch,Cereal,cereal10,11.3,0.292
 CAS061,05633203,Cascadian Farm,Spud Puppies Organic,Frozen,fbag16,10.5,0.266
 CAS062,05365814,Cascadian Farm,Hash Browns Organic,Frozen,fveg16,10.6,0.296
 CAS063,219081238138,Cascadian Farm,Whole Grain & Kernza Wheat Flakes With Honey Oat Clusters,Frozen,fbag8,13.2,0.301
 CAS064,219084903286,Cascadian Farm,Organic Riced Cauliflower,Beverages,can12std,34.4,0.315
-CAS065,219081304390,Cascadian Farm,No Added Sugar Mixed Berry Cereal,Cereal,cereal10,24.0,0.312
+CAS065,31400848,Cascadian Farm,No Added Sugar Mixed Berry Cereal,Cereal,cereal10,24.0,0.312
 CAS066,219081240940,Cascadian Farm,Cocoa Crispy Rice Cereal,Cereal,cereal10,24.6,0.276
 CAS067,219084501482,Cascadian Farm,Organic Berry Vanilla Puffs,Beverages,can12std,34.4,0.302
 CAS068,219081073944,Cascadian Farm,Organic Vanilla Chip Chewy Granola Bars,Snacks,bagChip12,33.8,0.321
 CAS069,219081233324,Cascadian Farm,Cinnamon Apple Chewy Bars - No added Sugar,Snacks,bagChip12,26.7,0.328
 CAS070,781397106888,Cascadian Farm,Chicken Gyoza Potstickers,Frozen,fbag24,5.7,0.309
 CAS071,219084077536,Cascadian Farm,Organic Sweet & Salty Peanut Pretzel Chewy Granola Bars,Snacks,pouch8,18.5,0.33
-CAS072,219081364486,Cascadian Farm,Cinnamon Crunch Cereal,Frozen,fbag8,7.9,0.267
-CAS073,219084077390,Cascadian Farm,Organic Fruit And Nut Granola,Cereal,cereal10,27.9,0.273
+CAS073,29419388,Cascadian Farm,Organic Fruit And Nut Granola,Cereal,cereal10,27.9,0.273
 CAS074,219081281530,Cascadian Farm,No Added Sugar Cherry Cashew Chewy Bars Flavored With Other Natural Flavors,Snacks,pouch6,26.9,0.293
 CAS075,219081266544,Cascadian Farm,Fruity Crispy Rice Cereal,Cereal,cereal10,37.6,0.289
 CAS076,219081266162,Cascadian Farm,Honey Cashew Protein Granola,Cereal,cereal14,34.1,0.264
 CAS077,219084077222,Cascadian Farm,Organic Dark Chocolate Almond Granola,Cereal,cereal10,27.5,0.301
-CAS078,219085041550,Cascadian Farm,Organic Peas & Carrots,Frozen,fveg10,10.8,0.271
 CAS079,219084779614,Cascadian Farm,Harvest Berries,Beverages,can12std,35.5,0.273
 CAS080,219081156340,Cascadian Farm,No Sugar Added Cinnamon Apple Granola,Cereal,cereal12,25.8,0.32
 CAS081,219085019702,Cascadian Farm,Organic Crinkle Cut French Fries,Frozen,fveg10,9.0,0.25
-CAS082,219081199606,Cascadian Farm,No Added Sugar Blueberry Vanilla Granola,Cereal,cereal10,21.3,0.284
+CAS082,29417636,Cascadian Farm,No Added Sugar Blueberry Vanilla Granola,Cereal,cereal10,21.3,0.284
 CAS083,219082500456,Cascadian Farm,Cocoa Almond Protein Granola,Cereal,cereal10,37.0,0.292
 CAS084,219085040188,Cascadian Farm,"Premium organic gardener's blend corn, carrots, peas and green beans",Beverages,can12std,21.2,0.267
-CAS085,219081156272,Cascadian Farm,No Sugar Added Coconut Cashew Granola,Cereal,cereal12,38.1,0.278
+CAS085,29417483,Cascadian Farm,No Sugar Added Coconut Cashew Granola,Cereal,cereal12,38.1,0.278
 CAS086,219084779546,Cascadian Farm,Organic Mango Chunks,Beverages,can12std,27.4,0.329
 CAS087,219084779782,Cascadian Farm,Organic cherry berry blend,Beverages,can12std,33.2,0.312
 CAS088,219081217416,Cascadian Farm,Organic Honey Oat Crunch Cereal,Cereal,cereal10,35.6,0.297
@@ -623,9 +602,7 @@ CAS089,219082467896,Cascadian Farm,Cinnamon Apple Chewy Bar,Snacks,bagChip12,35.
 CAS090,000128097906,Cascadian Farm,Oats and Honey,Beverages,bagChip8,24.1,0.33
 CAS091,845553001995,Cascadian Farm,Gluten-free fruitful o’s,Beverages,can12std,33.4,0.27
 CAS092,425630184744,Cascadian Farm,california style blend,Frozen,fveg10,8.7,0.289
-CAS093,219085041000,Cascadian Farm,Organic California-Style Blend,Beverages,can12std,32.0,0.295
 CAS094,219084933504,Cascadian Farm,Organic Blackberries,Beverages,can12std,39.5,0.327
-CAS095,219084927664,Cascadian Farm,Root Vegetable Hash Browns,Beverages,can12std,42.1,0.305
 CAS096,219081297852,Cascadian Farm,Cinnamon Raisin Granola,Frozen,fbag8,8.4,0.313
 CAS097,219085300176,Cascadian Farm,Frozen organic raspberries,Frozen,fbag8,11.8,0.298
 CAS098,219084555560,Cascadian Farm,Cascadian Farm Organic Cinnamon Crunch Cereal,Frozen,fbag8,6.8,0.26
@@ -684,11 +661,11 @@ FD047,32044768,Field Day,Raw Almonds,Canned Goods,pouch8,26.3,0.276
 FD048,32045918,Field Day,Pumpkin Seeds Unsalted,Canned Goods,pouch12,16.0,0.262
 FD049,32044843,Field Day,Roasted & Unsalted Almonds,Canned Goods,pouch10,30.7,0.301
 FD05,042563600051,Field Day,Organic Canned Cannellini Beans,Canned Goods,can15,30.0,0.302
-FD050,32044928,Field Day,Roasted & Salted Almonds,Canned Goods,pouch10,26.0,0.283
+FD050,042563601041,Field Day,Roasted & Salted Almonds,Nuts & Seeds,pouch10,26.0,0.283
 FD051,32045598,Field Day,Raw Cashews,Canned Goods,pouch8,35.1,0.302
 FD052,32045833,Field Day,Roasted & Unsalted Sunflower Seeds,Canned Goods,pouch10,31.9,0.309
 FD053,32045673,Field Day,Roasted & Unsalted Cashews,Canned Goods,pouch8,29.3,0.288
-FD054,32045758,Field Day,Roasted & Salted Cashews,Canned Goods,pouch8,22.2,0.259
+FD054,042563601065,Field Day,Roasted & Salted Cashews,Nuts & Seeds,pouch8,22.2,0.259
 FD055,32045345,Field Day,Roasted & Unsalted Pistachio Kernels,Canned Goods,pouch8,20.2,0.251
 FD056,31635653,Field Day,Chicken Broth,Canned Goods,cartonSoup,28.2,0.264
 FD057,31635813,Field Day,Chicken Broth Low Sodium,Canned Goods,cartonSoup,28.5,0.266
@@ -743,9 +720,7 @@ FD100,042563601003,Field Day,Organic Indian Basmati White Rice,Rice & Grains,bag
 FD101,042563601010,Field Day,Organic Red Lentils,Rice & Grains,bag16,6.7,0.322
 FD102,042563601027,Field Day,Organic Green Split Peas,Rice & Grains,bag16,11.6,0.295
 FD103,042563601034,Field Day,Organic Raw Almonds,Nuts & Seeds,pouch10,12.9,0.281
-FD104,042563601041,Field Day,Almonds Roasted & Salted,Nuts & Seeds,pouch12,15.2,0.311
 FD105,042563601058,Field Day,Organic Raw Cashews,Nuts & Seeds,pouch8,15.3,0.264
-FD106,042563601065,Field Day,Cashews Roasted & Salted,Nuts & Seeds,pouch8,6.9,0.286
 FD107,042563601072,Field Day,Organic Pistachios Roasted & Salted,Nuts & Seeds,pouch8,13.1,0.28
 FD108,042563601089,Field Day,Organic Raw Pecan Halves,Nuts & Seeds,pouch8,8.4,0.301
 FD109,042563601096,Field Day,Organic Sunflower Seeds Roasted & Unsalted,Nuts & Seeds,pouch12,13.8,0.267
@@ -809,7 +784,7 @@ FD160,042563601607,Field Day,Organic Cinnamon,Spices,spice,4.7,0.45
 FD161,042563601614,Field Day,Organic Smoked Paprika,Spices,spice,5.9,0.471
 FD162,042563601621,Field Day,Organic Garlic Powder,Spices,spice,4.0,0.398
 FD163,042563601638,Field Day,Organic Cumin,Spices,spice,9.0,0.488
-FD164,042563601645,Field Day,Mediterranean Sea Salt Fine,Spices,spice,4.7,0.484
+FD164,06423063,Field Day,Mediterranean Sea Salt Fine,Spices,spice,4.7,0.484
 FD165,042563601652,Field Day,Himalayan Pink Salt,Spices,spice,10.9,0.427
 FD166,042563601669,Field Day,Paper Towels 1 Roll,Household,pt1,15.5,0.416
 FD167,042563601676,Field Day,Bath Tissue 4 Roll,Household,pt1,7.4,0.382
@@ -871,7 +846,6 @@ FD219,05888061,Field Day,Black Refried Vegetarian,Canned Goods,can15,24.3,0.276
 FD22,042563600228,Field Day,Canned Tuna Wild Caught Albacore No Salt,Canned Goods,can5,23.5,0.261
 FD220,30287501,Field Day,Crinkle Cut Fries,Canned Goods,can28,28.3,0.276
 FD221,12348305,Field Day,Butter 12/,Canned Goods,can5,17.6,0.295
-FD222,06423063,Field Day,Sea Salt Mediterranean Fine,Canned Goods,bag24,31.9,0.253
 FD223,16303911,Field Day,Mixed Berry,Canned Goods,can15,29.8,0.3
 FD224,10531150,Field Day,Brown Rice Fusilli,Canned Goods,bagChip8,28.8,0.296
 FD225,25801323,Field Day,Sugar Coconut,Canned Goods,bag16,19.0,0.304
@@ -1059,16 +1033,14 @@ HUM007,,Humble Chips,Brands Mountain Lavender [UNFI-CARLISLE #2926293],Snacks,ba
 KA001,30680203,King Arthur,Pretzel Bites Mix Kit Soft & Chewy,Baking,box16,5.8,0.273
 KA002,29521661,King Arthur,Pizza Flour Gluten Free,Baking,bag32,8.9,0.273
 KA003,26247328,King Arthur,Rye Flour Organic Classic Medium,Baking,flour2,2.7,0.323
-KA004,04874546,King Arthur,All-Purpose Flour Unbleached,Baking,flour10,7.2,0.322
+KA004,02724430,King Arthur,All-Purpose Flour Unbleached,Baking,flour10,7.2,0.322
 KA005,05016273,King Arthur,Flour Whole Wheat Golden Wheat,Baking,flour5,3.8,0.327
 KA006,27087589,King Arthur,Pancake Mix Buttermilk,Baking,box16,4.0,0.296
 KA007,11268468,King Arthur,Cake Mix Gluten Free Classic Yellow,Baking,box20,7.7,0.305
 KA008,03396148,King Arthur,Muffin Mix Gluten Free,Baking,box16,3.2,0.33
-KA009,03393666,King Arthur,Cake Mix Gluten Free Chocolate,Baking,box20,6.5,0.271
 KA01,042563300012,King Arthur,All-Purpose Flour,Baking,flour5,7.8,0.319
 KA010,03392188,King Arthur,Cookie Mix Gluten Free,Baking,box16,6.5,0.297
 KA011,08642646,King Arthur,Cake Flour Unbleached & Unenriched,Baking,bag32,7.3,0.324
-KA012,02724430,King Arthur,Flour Unbleached All-Purpose,Baking,bag32,2.9,0.291
 KA013,25964684,King Arthur,Flour 00 Pizza Neapolitan-Style,Baking,flour2,7.8,0.27
 KA014,05016433,King Arthur,Whole Wheat Flour 100% Whole Grain,Baking,flour5,8.1,0.285
 KA015,18295894,King Arthur,Flour Gluten-Free Measure For Measure,Baking,flour2,4.5,0.307
@@ -1076,7 +1048,6 @@ KA016,05460519,King Arthur,All-Purpose Flour Organic Unbleached,Baking,bag32,3.4
 KA017,03397473,King Arthur,Pancake Mix Gluten Free Classic,Baking,box14,8.8,0.265
 KA018,03395981,King Arthur,Brownie Mix Gluten Free Ultimate Fudge,Baking,box16,3.6,0.268
 KA019,09596191,King Arthur,Bread Flour Unbleached Organic,Baking,flour5,3.8,0.287
-KA02,042563300029,King Arthur,Unbleached Bread Flour,Baking,flour5,3.3,0.272
 KA020,05015443,King Arthur,Bread Flour Unbleached,Baking,flour5,3.1,0.268
 KA03,042563300036,King Arthur,Whole Wheat Flour,Baking,flour5,6.8,0.304
 KA04,042563300043,King Arthur,White Whole Wheat Flour,Baking,flour5,5.1,0.326
@@ -1089,7 +1060,6 @@ KA10,042563300104,King Arthur,Pumpernickel Flour,Baking,bag32,4.0,0.279
 KA11,042563300111,King Arthur,Rye Flour,Baking,bag32,8.9,0.329
 KA12,042563300128,King Arthur,Potato Flour,Baking,bag32,6.0,0.265
 KA13,042563300135,King Arthur,Gluten Free All-Purpose Flour,Baking,bag32,6.6,0.311
-KA14,042563300142,King Arthur,Gluten Free Measure for Measure Flour,Baking,bag32,5.8,0.278
 KA15,042563300159,King Arthur,Almond Flour,Baking,bag16,8.2,0.278
 KA16,042563300166,King Arthur,Coconut Flour,Baking,bag16,6.0,0.294
 KA17,042563300173,King Arthur,Bread Crumbs,Baking,bag16,8.4,0.299
@@ -1103,7 +1073,7 @@ KA24,042563300241,King Arthur,Fudge Brownie Mix,Baking,box16,8.5,0.32
 KA25,042563300258,King Arthur,Blondie Mix,Baking,box16,4.1,0.279
 KA26,042563300265,King Arthur,Lemon Bar Mix,Baking,box16,7.9,0.279
 KA27,042563300272,King Arthur,Scone Mix,Baking,box14,3.2,0.267
-KA28,042563300289,King Arthur,Gluten Free Chocolate Cake Mix,Baking,box16,5.7,0.334
+KA28,03393666,King Arthur,Gluten Free Chocolate Cake Mix,Baking,box16,5.7,0.334
 KA29,042563300296,King Arthur,Gluten Free Vanilla Cake Mix,Baking,box16,8.4,0.309
 KA30,042563300302,King Arthur,Gluten Free Pie Crust Mix,Baking,box14,4.3,0.329
 KA31,042563300319,King Arthur,Bread & Pizza Flour Blend,Baking,flour5,8.4,0.322
@@ -1181,7 +1151,6 @@ LAC005,129934410980,La Croix,La Croix sparkling water,Beverages,bottle12,39.7,0.
 LAC006,129932213316,La Croix,Pure Sparkling Water,Beverages,bottle12,21.5,0.278
 LAC007,129932210582,La Croix,"Naturally tangerine essenced sparkling water, tangerine",Beverages,bottle12,27.9,0.298
 LAC008,129934411802,La Croix,Sparkling water,Beverages,bottle12,26.6,0.292
-LAC009,129931120660,La Croix,Naturally Essenced Tangerine Sparkling Water,Beverages,bottle12,21.5,0.277
 LAC010,129932211336,La Croix,Naturally Essenced Guava São Paulo Sparkling Water,Beverages,bottle12,41.0,0.288
 LAC011,129931110456,La Croix,Naturally Essenced Apricot Sparkling Water,Beverages,bottle12,36.3,0.32
 LAC012,129932210278,La Croix,"Natural peach-pear flavored sparkling water, peach-pear",Beverages,bottle12,24.3,0.295
@@ -1191,7 +1160,6 @@ LAC015,733603734118,La Croix,Naturally Essenced Lemon Sparkling Water,Beverages,
 LAC016,129931033236,La Croix,La Croix Razz-Cranberry,Beverages,can12std,22.1,0.326
 LAC017,129932211572,La Croix,Cherry Blossom,Beverages,can12std,36.1,0.288
 LAC018,129932211886,La Croix,Strawberry Peach Sparkling Water,Beverages,bottle12,40.3,0.331
-LAC019,115834410748,La Croix,Tangerine Naturally Essenced Sparkling Water,Beverages,bottle12,40.8,0.28
 LAC020,000174461355,La Croix,Sparkling Water Key Lime,Beverages,bottle12,26.8,0.289
 LD001,31677158,Liquid Death,Mountain 4/,Beverages,can12std,30.2,0.27
 LD002,31675093,Liquid Death,Tea Sweet Reaper,Beverages,can16,42.6,0.284
@@ -1238,14 +1206,13 @@ LD042,404422012656,Liquid Death,Raspberry Rage,Beverages,can16,40.4,0.264
 LEV001,31860956,Lesser Evil,Cowboy Cheddar,Snacks,bagChip5,17.8,0.315
 LEV002,31861038,Lesser Evil,Blazin Hot Cheddar,Snacks,bagChip5,15.4,0.327
 LEV003,31459686,Lesser Evil,Popcorn Real Organic Cheddar,Snacks,bagChip5,14.6,0.283
-LEV004,30054448,Lesser Evil,Himalayan Pink Salt Popcorn,Snacks,bagChip8,12.7,0.326
 LEV005,28463849,Lesser Evil,Popcorn Avocado-Licious Organic,Snacks,bagChip5,21.5,0.356
 LEV006,27788844,Lesser Evil,Popcorn Fiery Hot!,Snacks,bagChip5,12.1,0.354
 LEV007,28463764,Lesser Evil,Popcorn Himalayan Sweetness,Snacks,bagChip5,13.7,0.304
 LEV008,28464006,Lesser Evil,Popcorn Oh My Ghee!,Snacks,bagChip5,12.3,0.292
 LEV009,28464181,Lesser Evil,Popcorn Organic No Cheese Cheesiness,Snacks,bagChip5,16.0,0.342
 LEV010,28463924,Lesser Evil,Popcorn Himalayan Gold,Snacks,bagChip5,24.0,0.318
-LEV011,28463689,Lesser Evil,Popcorn Himalayan Pink Salt,Snacks,bagChip5,14.8,0.349
+LEV011,30054448,Lesser Evil,Popcorn Himalayan Pink Salt,Snacks,bagChip5,14.8,0.349
 LEV012,500380907918,Lesser Evil,"Space Balls, Interstellar Cheddar",Snacks,bagChip5,14.0,0.352
 LEV013,500459475386,Lesser Evil,Organic Popcorn Himalayan Gold,Snacks,bagChip5,24.5,0.322
 LEV014,567620072034,Lesser Evil,Organic Popcorn (Oh My Ghee!),Snacks,bagChip5,18.5,0.357
@@ -1267,17 +1234,13 @@ LEV029,500215221554,Lesser Evil,Sweetheart pop organic popcorn,Snacks,bagChip5,2
 LEV030,589060049018,Lesser Evil,Lil' Puffs Star-Berry Beet,Snacks,bagChip5,19.6,0.282
 LEV031,000309909998,Lesser Evil,Popcorn Sugar Cookie,Snacks,bagChip5,20.4,0.318
 LEV032,500450479628,Lesser Evil,Spaceballs,Snacks,bagChip5,17.0,0.312
-LEV033,500673740536,Lesser Evil,Popcorn - Real Organic Cheddar,Snacks,bagChip5,18.7,0.311
 LEV034,450459479894,Lesser Evil,Space Balls Cheddar,Snacks,bagChip5,18.6,0.297
-LEV035,589060048332,Lesser Evil,Real organic cheddar popcorn,Snacks,bagChip5,17.4,0.294
-LEV036,637070073643,Lesser Evil,Himalayan Gold Popcorn,Snacks,bagChip5,15.9,0.351
 LEV037,000161100830,Lesser Evil,White Cheddar Popcorn,Snacks,bagChip5,22.0,0.304
 LEV038,244673744667,Lesser Evil,Crunchy Cheezmos,Snacks,bagChip5,19.5,0.285
 LEV039,500673745036,Lesser Evil,Popcorn Sweet + Salty With Organic Coconut Oil + Himalayan Pink Salt,Snacks,bagChip5,17.0,0.333
 LEV040,589060000408,Lesser Evil,Lesser Evil Space Balls,Snacks,bagChip5,14.0,0.288
 LEV041,500219473546,Lesser Evil,Homers Blend Popcorn,Snacks,bagChip5,13.5,0.327
 LEV042,244673745039,Lesser Evil,Sweet And Salty Popcorn,Snacks,bagChip5,13.7,0.338
-LEV043,951000047277,Lesser Evil,White Chocolate Marshmallow Popcorn,Snacks,bagChip5,20.5,0.303
 LEV044,500673745104,Lesser Evil,Popcorn Sweetheart Pop,Snacks,bagChip5,15.3,0.304
 LEV045,000790600596,Lesser Evil,Space Balls Real Organic Cheddar,Snacks,bagChip5,24.0,0.285
 LEV046,500673745272,Lesser Evil,Sweetheart Pop,Snacks,bagChip5,16.1,0.343
@@ -1325,7 +1288,6 @@ LJ16,042563100162,Late July,Mexican Street Corn Tortilla Chips,Snacks,bagChip12,
 LJ17,042563100179,Late July,Multigrain Sea Salt Tortilla Chips,Snacks,bagChip8,29.9,0.338
 LJ18,042563100186,Late July,Multigrain Sea Salt & Lime Tortilla Chips,Snacks,bagChip8,20.4,0.31
 LJ19,042563100193,Late July,Multigrain Sweet Potato Tortilla Chips,Snacks,bagChip8,16.5,0.295
-LJ20,042563100209,Late July,Restaurant Style Sea Salt & Lime Party Size Tortilla Chips,Snacks,bag20,23.2,0.338
 LJ21,042563100216,Late July,Medium Salsa,Salsa,jar24,11.5,0.302
 LJ22,042563100223,Late July,Mild Salsa,Salsa,jar24,15.7,0.308
 MN001,32197143,Mi Nina,Tort Chip Thin Crisp,Salsas,jar8,12.5,0.366
@@ -1351,12 +1313,11 @@ MN020,28638766,Mi Nina,Spicy Chipotle Lime,Salsas,jar13,9.2,0.329
 MN021,20964696,Mi Nina,Mina Red Pepper Sauce Moroccan Mild,Salsas,bottle8,13.7,0.333
 MN022,20964283,Mi Nina,Mina Red Pepper Sauce Moroccan Spicy,Salsas,bottle8,8.4,0.364
 MN023,23403055,Mi Nina,Tortilla Chips White Corn Jalapeno Agave,Salsas,jar13,13.7,0.332
-MN024,23403215,Mi Nina,Tortilla Chips White Corn Pico De Gallo,Salsas,jar13,6.6,0.352
+MN024,23403215,Mi Nina,Tortilla Chips White Corn Pico De Gallo,Salsas,bagChip12,6.6,0.352
 MN025,23402973,Mi Nina,Tortilla Chips White Corn Sea Salt,Salsas,jar13,12.0,0.312
 MN026,544010042006,Mi Nina,White Corn Tortilla Chips,Salsas,jar13,8.8,0.342
 MN027,544010043300,Mi Nina,Mi Niña Black Bean Salsa: Spicy,Salsas,jar13,12.7,0.375
 MN028,544010043232,Mi Nina,Spicy Roasted Tomato Salsa,Salsas,jar13,12.4,0.375
-MN029,544010042242,Mi Nina,Pico de Gallo White Corn Tortilla Chips,Salsas,jar13,12.8,0.318
 MN030,544030000260,Mi Nina,Spicy Chipotle Lime White Corn Tortilla Chips,Salsas,jar13,6.1,0.318
 MN031,544010004004,Mi Nina,Pico de Gallo Tortilla Chips,Salsas,jar13,13.4,0.299
 MN032,544010042624,Mi Nina,Cinnamon Churro Chips,Salsas,jar13,10.7,0.372
@@ -1380,7 +1341,6 @@ NFR017,,Native Forest,Pineapple Chunks 100% Organic [UNFI-CARLISLE #0771733],Can
 NFR018,,Native Forest,Artichoke Hearts Quartered [UNFI-CARLISLE #0187278],Canned Goods,can15,12.7,0.26
 NFR019,09679849,Native Forest,Hearts Of Palm Organic,Canned Goods,can15,10.9,0.289
 NFR020,01771138,Native Forest,Coconut Milk Organic Unsweetened Classic,Canned Goods,can15,17.7,0.265
-NFR021,431820020808,Native Forest,Organic Coconut Milk Classic Unsweetened,Beverages,can12slim,28.7,0.306
 NIX001,32662856,Nixie,Strawberry Cream Soda,Beverages,can12std,17.2,0.311
 NIX002,32662931,Nixie,Cherry Cola Soda,Beverages,can12std,21.3,0.271
 NIX003,32663013,Nixie,Cola Classic Soda 6/,Beverages,can12std,29.2,0.278
@@ -1455,7 +1415,6 @@ PCF022,27584569,Pacific Foods,Oceans Halo Pacific Kombu Organic,Soups,cartonSoup
 PCF023,29975679,Pacific Foods,Chicken Broth Organic Low Sodium Value Size,Soups,cartonSoup,12.7,0.301
 PCF024,29838158,Pacific Foods,Bone Broth Organic Chicken,Soups,cartonSoup,8.9,0.297
 PCF025,,Pacific Foods,Emerald Cove Arame Pacific [UNFI-CARLISLE #1140706],Soups,cartonSoup,7.9,0.281
-PCF026,23993501,Pacific Foods,Safe Catch Salmon Pacific Pink Wild Skinless & Boneless,Soups,cartonSoup,12.6,0.248
 PCF027,28865704,Pacific Foods,Soup Organic Wheat Bean Verde Chili,Soups,cartonSoup,6.4,0.262
 PCF028,02749693,Pacific Foods,Ultra Soy Milk Original Plant-Based,Soups,cartonSoup,10.8,0.274
 PCF029,,Pacific Foods,Emerald Cove Seaweed Dried Pacific Kombu [UNFI-CARLISLE #0939082],Soups,cartonSoup,5.9,0.292
@@ -1466,7 +1425,7 @@ PCF033,23993686,Pacific Foods,Safe Catch Salmon No Salt Added Pacific Pink Skinl
 PCF034,16701083,Pacific Foods,Coconut Milk Original Organic Plant-Based,Soups,cartonSoup,9.2,0.271
 PCF035,28543701,Pacific Foods,Soup Organic Hearty Vegetable,Soups,cartonSoup,10.7,0.305
 PCF036,18580839,Pacific Foods,Turkey Broth Organic,Soups,cartonSoup,8.5,0.293
-PCF037,22574671,Pacific Foods,Safe Catch Pink Salmon Wild Pacific Skinless & Boneless,Soups,cartonSoup,10.6,0.31
+PCF037,23993501,Pacific Foods,Safe Catch Pink Salmon Wild Pacific Skinless & Boneless,Soups,cartonSoup,10.6,0.31
 PCF038,04217503,Pacific Foods,Plant-Based Beverage Hemp Vanilla Unsweetened,Soups,cartonSoup,9.8,0.26
 PCF039,05182824,Pacific Foods,Almond Milk Original Organic Plant-Based,Soups,cartonSoup,9.5,0.301
 PCF040,28544203,Pacific Foods,Chowder Organic Poblano Pepper & Corn,Soups,cartonSoup,11.0,0.254
@@ -1483,7 +1442,6 @@ PCF050,23228405,Pacific Foods,Bone Broth Beef Organic,Soups,cartonSoup,8.2,0.299
 PCF051,25894141,Pacific Foods,Condensed Soup Organic Cream Of Mushroom,Soups,cartonSoup,9.2,0.288
 PCF052,04226918,Pacific Foods,Beef Broth Organic,Soups,cartonSoup,8.2,0.294
 PCF053,28543213,Pacific Foods,Soup Organic Chicken Noodle,Soups,cartonSoup,5.9,0.3
-PCF054,24264921,Pacific Foods,Bone Broth Chicken Organic,Soups,cartonSoup,11.1,0.282
 PCF055,28543473,Pacific Foods,Soup Organic Chicken & Wild Rice,Soups,cartonSoup,7.6,0.258
 PCF056,02874418,Pacific Foods,Talenti Gelato Pacific Coast Pistachio,Soups,cartonSoup,7.4,0.254
 PCF057,05727278,Pacific Foods,Vegetable Broth Organic,Soups,cartonSoup,11.3,0.299
@@ -1495,7 +1453,6 @@ PCF062,526030650096,Pacific Foods,Organic Almond Milk Original,Beverages,bottle3
 PCF063,526030675150,Pacific Foods,Organic Unsweetened Coconut Milk Original,Beverages,bottle32,34.8,0.311
 PCF064,526032921156,Pacific Foods,Organic Greek-Style Chicken Orzo Soup,Soups,cartonSoup,5.5,0.309
 PCF065,526030542704,Pacific Foods,Chicken broth,Soups,cartonSoup,6.7,0.266
-PCF066,526030543794,Pacific Foods,Low Sodium Organic Vegetable Broth,Beverages,cartonSoup,33.8,0.326
 PCF067,526030672562,Pacific Foods,Bouille de boeuf,Soups,cartonSoup,9.9,0.286
 PCF068,526032831202,Pacific Foods,Chicken Bone Broth Black Garlic & Shiitake Mushroom,Soups,cartonSoup,5.7,0.303
 PCF069,551390051948,Pacific Foods,Fresh asparagus hand selected & trimmed,Beverages,bottle32,18.9,0.297
@@ -1524,16 +1481,13 @@ PCF092,526032950170,Pacific Foods,Pistachio Beverage Barista Series,Soups,carton
 PCF093,005603292104,Pacific Foods,Curry Potato & Vegetable Soup,Soups,cartonSoup,8.0,0.308
 PCF094,052603292528,Pacific Foods,Barista Series Pistachio Milk,Soups,cartonSoup,11.3,0.295
 PCF095,80261315,Pacific Foods,Organic Creamy Tomato Soup,Soups,cartonSoup,6.7,0.293
-PCF096,212000061879,Pacific Foods,Organic Beef Bone Broth,Soups,cartonSoup,6.3,0.298
 RA001,31858816,Rao's,Eggplant Parmesan,Sauces,jar8,7.1,0.275
 RA002,31421898,Rao's,Creamy Marinara Sauce,Sauces,bottle24,8.4,0.285
 RA003,31476751,Rao's,Italian Sausage Arrabbiata,Sauces,jar24,5.4,0.297
 RA004,31421713,Rao's,Lemon Paresan Sauce,Sauces,bottle24,6.7,0.301
 RA005,30349643,Rao's,Spicy Marinara Arrabbiata,Sauces,jar16,7.7,0.334
 RA006,30349568,Rao's,Sauce Tomato Basil,Sauces,bottle17,8.3,0.301
-RA007,30349728,Rao's,Sauce Vodka,Sauces,bottle17,4.8,0.31
 RA008,30756373,Rao's,Soup Slow Simmered Tuscan-Style Beef,Sauces,cartonSoup,8.8,0.335
-RA009,27238646,Rao's,Sauce Marinara,Sauces,bottle32,4.0,0.295
 RA01,042563800017,Rao's,Homemade Marinara Sauce,Pasta Sauce,bottle24,10.5,0.351
 RA010,30933668,Rao's,Sauce Bacon Alfredo,Sauces,bottle17,4.8,0.286
 RA011,30029873,Rao's,Casarecce,Sauces,jar16,7.0,0.304
@@ -1550,7 +1504,6 @@ RA020,25828078,Rao's,Farfalle,Sauces,jar16,5.6,0.299
 RA021,29534128,Rao's,Sauce Caramelized Onion,Sauces,bottle24,5.3,0.289
 RA022,25635676,Rao's,Meat Lasagna,Sauces,jar32,7.1,0.306
 RA023,25827996,Rao's,Rigatoni Bronze Die Cut,Sauces,jar16,3.7,0.273
-RA024,25750096,Rao's,Pasta Penne Rigate,Sauces,jar16,7.5,0.321
 RA025,25749601,Rao's,Fusilli Bronze Die Cut,Sauces,jar16,6.8,0.296
 RA026,25635591,Rao's,Meatballs & Sauce,Sauces,bottle24,4.2,0.311
 RA027,29607716,Rao's,Pizza Brick Oven Crust Fire Roasted Vegetable,Sauces,jar24,8.9,0.332
@@ -1563,13 +1516,13 @@ RA032,22993601,Rao's,Sauce Alfredo,Sauces,bottle12,5.9,0.322
 RA033,29693016,Rao's,Sauce Pizza,Sauces,bottle12,6.7,0.328
 RA034,28682066,Rao's,Pizza Brick Oven Crust Meat Trio,Sauces,jar24,7.3,0.319
 RA035,10044070,Rao's,Marinara Sauce Sensitive,Sauces,bottle24,5.2,0.327
-RA036,03153741,Rao's,Vodka Sauce,Sauces,bottle24,9.3,0.28
+RA036,30349728,Rao's,Vodka Sauce,Sauces,bottle24,9.3,0.28
 RA037,12719310,Rao's,Roasted Garlic Sauce,Sauces,bottle24,3.8,0.303
 RA038,03152911,Rao's,Sauce Arrabbiata,Sauces,bottle24,5.1,0.311
 RA039,28681809,Rao's,Pizza Brick Oven Crust Five Cheese,Sauces,jar24,8.3,0.269
 RA04,042563800048,Rao's,Homemade Roasted Garlic Sauce,Pasta Sauce,bottle24,9.8,0.338
 RA040,28681984,Rao's,Pizza Brick Oven Crust Uncured Pepperoni,Sauces,jar16,6.8,0.316
-RA041,24748490,Rao's,Marinara Sauce,Sauces,bottle32,6.2,0.296
+RA041,27238646,Rao's,Marinara Sauce,Sauces,bottle32,6.2,0.296
 RA042,03153178,Rao's,Marinara,Sauces,jar24,6.5,0.271
 RA05,042563800055,Rao's,Homemade Bolognese Sauce,Pasta Sauce,bottle24,6.0,0.287
 RA06,042563800062,Rao's,Homemade Vodka Sauce,Pasta Sauce,bottle24,9.2,0.284
@@ -1578,7 +1531,7 @@ RA08,042563800086,Rao's,Homemade Pizza Sauce,Pasta Sauce,bottle17,11.5,0.301
 RA09,042563800093,Rao's,Homemade Sensitive Marinara,Pasta Sauce,jar32,6.8,0.307
 RA10,042563800109,Rao's,Homemade Caramelized Onion Sauce,Pasta Sauce,bottle24,9.6,0.305
 RA11,042563800116,Rao's,Spaghetti Pasta,Pasta,box16,6.8,0.304
-RA12,042563800123,Rao's,Penne Rigate Pasta,Pasta,box16,7.9,0.318
+RA12,25750096,Rao's,Penne Rigate Pasta,Pasta,box16,7.9,0.318
 RA13,042563800130,Rao's,Fusilli Pasta,Pasta,box16,9.5,0.272
 RA14,042563800147,Rao's,Rigatoni Pasta,Pasta,box16,8.8,0.306
 RA15,042563800154,Rao's,Angel Hair Pasta,Pasta,box16,6.1,0.308
@@ -1594,7 +1547,7 @@ SML002,22582836,Simple Mills,Dsp Muffin Mix Pumpkin,Crackers,boxCracker,9.6,0.33
 SML003,27286326,Simple Mills,Dsp Panck Wffl Mix Pmkn,Crackers,boxCracker,8.5,0.39
 SML004,28472421,Simple Mills,Dsp Sweet Thins 2 Flvr,Crackers,boxCracker,10.5,0.317
 SML005,28472599,Simple Mills,Almond Flour Crackers 2 Flavors,Crackers,boxCracker,14.9,0.337
-SML006,31720793,Simple Mills,Sweet Thins Honey Cinnamon Seed & Nut Flour,Crackers,boxCracker,8.0,0.383
+SML006,27365366,Simple Mills,Sweet Thins Honey Cinnamon Seed & Nut Flour,Crackers,boxCracker,8.0,0.383
 SML007,32113075,Simple Mills,Crunchy Choc Chip Cookies 8 Pk,Crackers,boxCookie,11.0,0.319
 SML008,31558501,Simple Mills,Cheddar Snack Pack 8Ct,Crackers,boxCracker,14.0,0.354
 SML009,31652896,Simple Mills,Cheddar Pop Mmms,Crackers,boxCracker,9.8,0.372
@@ -1622,12 +1575,11 @@ SML030,17096416,Simple Mills,Baking Mix Almond Flour Banana Muffin & Bread,Crack
 SML031,27023891,Simple Mills,Crackers Seed Flour Garlic & Herb,Crackers,boxCracker,10.4,0.379
 SML032,20592028,Simple Mills,Cookies Toasted Pecan Almond Flour Crunchy,Crackers,boxCookie,11.2,0.389
 SML033,28424901,Simple Mills,Sandwich Cookies Cocoa Cashew Creme,Crackers,boxCookie,14.6,0.359
-SML034,17214308,Simple Mills,Pancake & Waffle Mix Original Almond Flour,Crackers,boxCracker,11.3,0.359
+SML034,000151281204,Simple Mills,Pancake & Waffle Mix Original Almond Flour,Crackers,boxCracker,11.3,0.359
 SML035,25372564,Simple Mills,Pita Crackers Veggie Flour Mediterranean Herb,Crackers,boxCracker,12.6,0.337
 SML036,18272789,Simple Mills,Crackers Almond Flour Sun-Dried Tomato & Basil,Crackers,boxCracker,13.5,0.355
 SML037,27023716,Simple Mills,Crackers Seed Flour Everything,Crackers,boxCracker,14.6,0.339
 SML038,25372496,Simple Mills,Pita Crackers Veggie Flour Himalayan Salt,Crackers,boxCracker,6.7,0.346
-SML039,27365366,Simple Mills,Seed & Nut Flour Sweet Thins Honey Cinnamon,Crackers,spice,7.1,0.344
 SML040,27023976,Simple Mills,Crackers Seed Flour Original,Crackers,boxCracker,11.1,0.363
 SML041,20591861,Simple Mills,Cookies Almond Flour Chocolate Chip Crunchy,Crackers,boxCookie,14.6,0.382
 SML042,18273441,Simple Mills,Crackers Almond Flour Farmhouse Cheddar,Crackers,boxCracker,8.4,0.376
@@ -1636,13 +1588,11 @@ SML044,18273281,Simple Mills,Crackers Fine Ground Sea Salt,Crackers,boxCracker,1
 SML045,100216717416,Simple Mills,Pop Mmmms Baked Snack Crackers Cheddar,Crackers,boxCracker,7.2,0.321
 SML046,560690053606,Simple Mills,Fine Ground Sea Salt Almond Flour Crackers,Snacks,boxCracker,18.7,0.284
 SML047,100216718710,Simple Mills,Chocolate Brownie,Snacks,bagChip5,22.4,0.34
-SML048,560690054078,Simple Mills,Farmhouse cheddar almond flour crackers,Snacks,boxCracker,19.0,0.315
 SML049,560690057048,Simple Mills,Apple Cinnamon Muffin & Bread,Crackers,boxCracker,7.7,0.362
 SML050,560690050704,Simple Mills,Organic vanilla frosting with coconut oil,Crackers,boxCracker,7.7,0.382
 SML051,100216711858,Simple Mills,Sweet Thins Honey Cinnamon,Crackers,boxCracker,13.3,0.341
 SML052,560600051302,Simple Mills,Almond Flour Crackers Fine Ground Sea Salt,Crackers,boxCracker,7.9,0.332
 SML053,540013717347,Simple Mills,Pop Mmms Baked Snack Crackers Cheddar,Crackers,boxCracker,15.0,0.33
-SML054,000151281204,Simple Mills,Almond Flour Pancake & Waffle Mix Original,Crackers,boxCracker,9.6,0.387
 SML055,100216728306,Simple Mills,Soft Bakes Almond Flour Dark Chocolate Almond Bars,Crackers,boxCracker,12.5,0.383
 SML056,000229932502,Simple Mills,Pop Mms Baked Snack Crackers Cheddar,Crackers,boxCracker,14.3,0.338
 SML057,19682556,Simple Mills,Sweet Mmms Cocoa Blast Baked Sweet Snacks,Crackers,boxCracker,14.5,0.308
@@ -1662,7 +1612,6 @@ TGC003,31643320,The Good Crisp Company,Cheddar Cheese Balls,Snacks,bagChip5,15.3
 TGC004,30431225,The Good Crisp Company,Potato Chips Cheddar & Sour Cream Crinkle Cut,Snacks,bagChip5,19.9,0.346
 TGC005,21326455,The Good Crisp Company,Potato Crisps Sour Cream & Onion,Snacks,bagPop3,18.0,0.331
 TGC006,20844165,The Good Crisp Company,Made Good Crispy Squares Vanilla,Snacks,bagChip5,19.4,0.299
-TGC007,21326370,The Good Crisp Company,Potato Crisps Classic Original,Snacks,bagPop3,16.2,0.358
 TGC008,30094383,The Good Crisp Company,Potato Chips Sea Salt & Vinegar Crinkle Cut,Snacks,bagChip5,10.8,0.334
 TGC009,30094468,The Good Crisp Company,Potato Chips Outback Bbq Crinkle Cut,Snacks,bagChip5,15.9,0.286
 TGC010,28727293,The Good Crisp Company,Spicy Jalapeno,Snacks,bagChip5,19.4,0.329
@@ -1672,7 +1621,6 @@ TGC013,25203028,The Good Crisp Company,Potato Crisps Outback Bbq,Snacks,bagChip5
 TGC014,25202946,The Good Crisp Company,Potato Crisps Gluten Free Sea Salt & Vinegar,Snacks,bagChip5,15.6,0.357
 TGC015,515620070406,The Good Crisp Company,Classic Original Potato Crisps,Snacks,bagChip5,18.2,0.354
 TGC016,515620078280,The Good Crisp Company,Sea Salt & Vinegar Potato Chips,Snacks,bagChip5,18.9,0.344
-TGC017,515620078112,The Good Crisp Company,Outback BBQ Potato Chips Crinkle Cut,Snacks,bagChip5,16.9,0.341
 W001,09631656,Woodstock,Charcoal Lump Hardwood,Grocery,charcoal,4.6,0.282
 W002,31260671,Woodstock,Romanesco Florets,Grocery,bag9,7.9,0.31
 W003,31260756,Woodstock,Cauliflower Rainbow Florets,Grocery,bag9,6.9,0.316
