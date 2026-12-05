@@ -40,11 +40,18 @@ The catalogue is a scaffold, not a measurement.
   row is `verified = 0` until someone measures it, so plausible-looking numbers
   are still estimates.
 - 49 products have no barcode. `upc` is optional and stores an empty string.
-- 28 products carry a `042599xxxxx` placeholder, invented for the 24 AHM/BTN
-  pairs and 4 genuine conflicts that shared a barcode. Replace a placeholder in
-  place when a real GTIN turns up; never add a second row for the same item.
-- 376 products have no sprite. `data/sprites/missing.txt` lists most of them and
-  a missing sprite falls back to a labelled rectangle by design.
+- 13 products carry a fabricated placeholder: 12 in `042599xxxxx` and one
+  (`W46`) in `0425632xxxxx`. Replace a placeholder in place when a real GTIN
+  turns up; never add a second row for the same item.
+- 1116 products store an 8-digit EAN-8 rather than a 12-digit UPC-A. That is the
+  real symbology, not zero padding, so do not re-pad them.
+- 216 products have no sprite. `data/sprites/missing.txt` lists most of them and
+  a missing sprite falls back to a labelled rectangle by design. Woodstock,
+  Annie's, Field Day, Back to Nature and Kettle & Fire art came from the brand
+  storefronts through `tools/fetch_*_sprites.py`; several brands publish no
+  usable art at all.
+- `W14` holds a unit code derived from a case-level GTIN, with the case listing
+  recorded in `source_url`.
 - `velocity` and `margin` are seeded deterministically from category and brand
   shape by `tools/seed_velocity.py`, not from sales.
 
