@@ -66,9 +66,9 @@ def main():
     sm = fetch(args.sitemap) or ""
     urls = []
     for loc in expand(sm):
-        if "/products/" in loc:
-            slug = urllib.parse.urlsplit(loc).path.rstrip("/").split("/")[-1]
-            urls.append((loc, slug.replace("-", " ")))
+        parts = [x for x in urllib.parse.urlsplit(loc).path.split("/") if x]
+        if len(parts) >= 2:
+            urls.append((loc, parts[-1].replace("-", " ")))
     print(f"{len(urls)} product URL(s) in the sitemap")
 
     used, picks = set(), []
