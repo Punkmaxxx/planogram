@@ -51,7 +51,6 @@ AM009,03539873,Amy's,Tamale Verde Black Bean,Frozen Meals,fbox10,11.7,0.295
 AM01,042563700010,Amy's,Organic Bean & Cheese Burrito,Frozen Entrees,fbox10,13.0,0.293
 AM010,15786401,Amy's,Thai Green Curry,Frozen Meals,fbox10,16.3,0.309
 AM011,25214901,Amy's,Broccoli & Cheeze Bake Vegan,Frozen Meals,fbox10,17.2,0.259
-AM012,09339293,Amy's,Cream Of Tomato Soup Organic,Frozen Meals,fbox12,13.6,0.298
 AM013,26917986,Amy's,Soups Sweet Potato Lentil Thai Curry,Frozen Meals,fbox12,8.1,0.302
 AM014,09712348,Amy's,Chili Organic Medium,Canned Goods,can15,13.1,0.306
 AM015,02135953,Amy's,Baked Beans Traditional Organic Vegetarian,Frozen Meals,can15,10.8,0.256
@@ -136,7 +135,7 @@ AM19,042563700195,Amy's,Organic Chunky Tomato Bisque,Canned Goods,can15,29.6,0.3
 AM20,042563700201,Amy's,Organic Black Bean Chili,Canned Goods,can15,15.2,0.274
 AM22,042563700225,Amy's,Organic Vegetable Barley Soup,Canned Goods,cartonSoup,18.9,0.279
 AM23,042563700232,Amy's,Organic Split Pea Soup,Canned Goods,cartonSoup,15.9,0.268
-AM24,042563700249,Amy's,Organic Cream of Tomato Soup,Canned Goods,cartonSoup,25.7,0.251
+AM24,09339293,Amy's,Organic Cream of Tomato Soup,Canned Goods,cartonSoup,25.7,0.251
 AM25,042563700256,Amy's,Organic Quinoa & Black Bean Bowl,Frozen Entrees,fbox10,10.7,0.28
 AM26,042563700263,Amy's,Organic Brown Rice & Vegetables Bowl,Frozen Entrees,fbox10,8.9,0.249
 AM27,042563700270,Amy's,Organic Pad Thai,Frozen Entrees,fbox10,13.4,0.309
@@ -414,7 +413,6 @@ BRM103,25973266,Bob's Red Mill,Semolina Flour,Baking,bag24,8.4,0.32
 BRM104,22152183,Bob's Red Mill,Potato Starch Premium Quality Unmodified,Baking,bag24,5.3,0.28
 BRM105,26890081,Bob's Red Mill,Yeast Nutritional Large Flakes,Baking,bagPop3,3.0,0.302
 BRM106,21531873,Bob's Red Mill,Flaxseed Meal Premium Whole Ground,Baking,bag16,7.7,0.329
-BRM107,22700070,Bob's Red Mill,Hot Cereal High Fiber Oat Bran,Baking,bag16,7.7,0.286
 BRM108,17706353,Bob's Red Mill,Oatmeal Gluten Free Brown Sugar And Maple,Baking,bagPop3,5.2,0.331
 BRM109,21639968,Bob's Red Mill,Coconut Flour Organic,Baking,bag16,4.2,0.313
 BRM11,042563400118,Bob's Red Mill,Organic All Purpose Flour,Baking,flour5,7.6,0.266
@@ -1114,7 +1112,6 @@ KET035,27118283,Kettle Chips,Kettle Truffle Oil & Sea Salt Krinkle Cut Chips,Sna
 KET036,29169719,Kettle Chips,Kettle Air Fried Himalayan Salt Chips,Snacks,bagChip5,23.7,0.356
 KET038,27815656,Jackson's,Jacksons Sweet Potato Chips Carolina Bbq Kettle Cooked,Snacks,bagChip5,35.7,0.339
 KET039,27472774,Cape Cod,Cape Cod Potato Chips Kettle Cooked Original Party Size,Snacks,bagChip12,30.0,0.293
-KET040,27472699,Cape Cod,Cape Cod Potato Chips Original Kettle Cooked Party Size,Snacks,bagChip12,22.9,0.325
 KET041,22886521,Kettle & Fire,Kettle & Fire Bone Broth Lemongrass Ginger Beef,Soups,cartonSoup,32.2,0.33
 KET042,26420073,Barnana,Barnana Plantain Chips Organic Acapulco Lime Kettle Cooked,Snacks,bagChip5,32.1,0.328
 KET043,31152761,Kettle & Fire,Kettle & Fire Bone Broth Organic Turmeric Ginger,Soups,cartonSoup,24.8,0.333
@@ -1586,12 +1583,11 @@ SML042,18273441,Simple Mills,Crackers Almond Flour Farmhouse Cheddar,Crackers,bo
 SML043,18272604,Simple Mills,Crackers Almond Flour Rosemary & Sea Salt,Crackers,boxCracker,7.8,0.389
 SML044,18273281,Simple Mills,Crackers Fine Ground Sea Salt,Crackers,boxCracker,11.4,0.392
 SML045,100216717416,Simple Mills,Pop Mmmms Baked Snack Crackers Cheddar,Crackers,boxCracker,7.2,0.321
-SML046,560690053606,Simple Mills,Fine Ground Sea Salt Almond Flour Crackers,Snacks,boxCracker,18.7,0.284
+SML046,560690053606,Simple Mills,Fine Ground Sea Salt Almond Flour Crackers,Crackers,boxCracker,18.7,0.284
 SML047,100216718710,Simple Mills,Chocolate Brownie,Snacks,bagChip5,22.4,0.34
 SML049,560690057048,Simple Mills,Apple Cinnamon Muffin & Bread,Crackers,boxCracker,7.7,0.362
 SML050,560690050704,Simple Mills,Organic vanilla frosting with coconut oil,Crackers,boxCracker,7.7,0.382
 SML051,100216711858,Simple Mills,Sweet Thins Honey Cinnamon,Crackers,boxCracker,13.3,0.341
-SML052,560600051302,Simple Mills,Almond Flour Crackers Fine Ground Sea Salt,Crackers,boxCracker,7.9,0.332
 SML053,540013717347,Simple Mills,Pop Mmms Baked Snack Crackers Cheddar,Crackers,boxCracker,15.0,0.33
 SML055,100216728306,Simple Mills,Soft Bakes Almond Flour Dark Chocolate Almond Bars,Crackers,boxCracker,12.5,0.383
 SML056,000229932502,Simple Mills,Pop Mms Baked Snack Crackers Cheddar,Crackers,boxCracker,14.3,0.338
