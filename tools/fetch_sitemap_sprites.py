@@ -52,9 +52,20 @@ def main():
     if not rows:
         return
 
+    def expand(xml, depth=1):
+        locs = re.findall(r"<loc>([^<]+)</loc>", xml)
+        if depth and locs and all(".xml" in l for l in locs):
+            out = []
+            for l in locs:
+                sub = fetch(l)
+                if sub:
+                    out += expand(sub, depth - 1)
+            return out
+        return locs
+
     sm = fetch(args.sitemap) or ""
     urls = []
-    for loc in re.findall(r"<loc>([^<]+)</loc>", sm):
+    for loc in expand(sm):
         if "/products/" in loc:
             slug = urllib.parse.urlsplit(loc).path.rstrip("/").split("/")[-1]
             urls.append((loc, slug.replace("-", " ")))
