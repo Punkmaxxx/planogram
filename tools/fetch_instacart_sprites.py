@@ -68,6 +68,22 @@ MAP = {
     "AN036": ("29807251", "annie-s-fruit-flavored-snacks-organic-variety-pack-0-7-oz"),
     "AN059": ("481644", "annie-s-homegrown-classic-mild-cheddar-macaroni-cheese-micro-cup-mac-cheese-2-01-oz"),
     "AN063": ("2751641", "annie-s-macaroni-cheese-penne-four-cheese-5-5-oz"),
+    "W05": ("166460", "woodstock-organic-super-sweet-cut-corn-10-oz"),
+    "W019": ("3317644", "woodstock-organic-pistachios-dry-roasted-and-unsalted-7-oz"),
+    "W025": ("16665436", "woodstock-organic-kosher-sliced-dill-pickles-24-fl-oz"),
+    "W035": ("84006", "woodstock-diced-mangoes-organic-10-oz"),
+    "W067": ("260390", "woodstock-organic-unsalted-smooth-peanut-butter-16-oz"),
+    "W69": ("260299", "woodstock-unsalted-non-gmo-smooth-dry-roasted-almond-butter-16-oz"),
+    "W077": ("284352", "woodstock-unsalted-organic-smooth-lightly-toasted-almond-butter-16-oz"),
+    "W078": ("168570", "woodstock-organic-unsweetened-raisins-13-oz"),
+    "W081": ("84012", "woodstock-organic-whole-blackberries-10-oz"),
+    "W082": ("168551", "woodstock-organic-unsweetened-black-mission-figs-10-oz"),
+    "W88": ("17725950", "woodstock-non-gmo-instant-oatmeal-16-oz"),
+    "W096": ("260380", "woodstock-organic-whole-cashews-unsalted-7-oz"),
+    "W113": ("168568", "woodstock-medjool-dates-organic-unsweetened-12-oz"),
+    "W131": ("168542", "woodstock-walnuts-organic-halves-and-pieces-5-5-oz"),
+    "W32": ("35919653", "woodstock-organic-vegetable-root-medley-blend-10-oz"),
+    "W33": ("36601861", "woodstock-organic-mediterranean-vegetable-blend-10-oz"),
 }
 
 
