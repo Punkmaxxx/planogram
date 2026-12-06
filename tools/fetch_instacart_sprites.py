@@ -84,6 +84,17 @@ MAP = {
     "W131": ("168542", "woodstock-walnuts-organic-halves-and-pieces-5-5-oz"),
     "W32": ("35919653", "woodstock-organic-vegetable-root-medley-blend-10-oz"),
     "W33": ("36601861", "woodstock-organic-mediterranean-vegetable-blend-10-oz"),
+    "AM001": ("48180", "amy-s-kitchen-snacks-nacho-cheese-beans-6-oz"),
+    "AM005": ("51830204", "amy-s-kitchen-dal-makhani-creamy-lentil-beans-14-2-oz"),
+    "AM006": ("48728469", "amy-s-kitchen-gumbo-soups-14-oz"),
+    "AM007": ("48728468", "amy-s-kitchen-pasta-fagioli-classic-italian-organic-soups-13-65-oz"),
+    "AM009": ("44171", "amy-s-tamale-verde-black-bean-10-3-oz"),
+    "AM018": ("24508", "amy-s-organic-soups-low-fat-black-bean-vegetable-14-5-oz"),
+    "AM044": ("56668", "amy-s-kitchen-frozen-vegan-vegetable-lasagna-with-daiya-cheeze-gluten-free-9-0-oz"),
+    "AM060": ("2570649", "amy-s-kitchen-bowls-mexican-casserole-9-5-oz"),
+    "AM11": ("287297", "amy-s-kitchen-margherita-pizza-13-oz"),
+    "AM13": ("16291638", "amy-s-kitchen-spinach-pizza-14-oz"),
+    "AM14": ("44306", "amy-s-pizza-mushroom-olive-13-oz"),
 }
 
 
