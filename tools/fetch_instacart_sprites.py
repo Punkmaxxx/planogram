@@ -101,6 +101,11 @@ MAP = {
     "PCF017": ("27471019", "pacific-organic-chicken-and-wild-rice-soup-16-3-oz"),
     "PCF068": ("32112632", "pacific-foods-organic-chicken-bone-broth-with-black-garlic-shiitake-mushroom-32-fl-oz"),
     "PCF087": ("19621595", "pacific-original-oat-plant-based-pacific-foods-barista-series-original-oat-plant-based-beverage-32-fl-oz"),
+    "LJ005": ("26162737", ""),
+    "LJ007": ("36973074", "late-july-tortilla-chips-hawaiian-habanero-7-8-oz"),
+    "LJ009": ("39801297", ""),
+    "LJ010": ("39801299", "late-july-mild-salsa-15-5-oz"),
+    "LJ011": ("17861616", "late-july-salsa-organic-medium-thick-and-chunky-15-5-oz"),
 }
 
 
