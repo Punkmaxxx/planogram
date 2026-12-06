@@ -95,6 +95,12 @@ MAP = {
     "AM11": ("287297", "amy-s-kitchen-margherita-pizza-13-oz"),
     "AM13": ("16291638", "amy-s-kitchen-spinach-pizza-14-oz"),
     "AM14": ("44306", "amy-s-pizza-mushroom-olive-13-oz"),
+    "PCF014": ("40072937", "pacific-foods-organic-chicken-tortilla-soup-16-3-oz"),
+    "PCF015": ("44102452", ""),
+    "PCF016": ("414521", "pacific-cream-of-celery-condensed-soup-12-oz"),
+    "PCF017": ("27471019", "pacific-organic-chicken-and-wild-rice-soup-16-3-oz"),
+    "PCF068": ("32112632", "pacific-foods-organic-chicken-bone-broth-with-black-garlic-shiitake-mushroom-32-fl-oz"),
+    "PCF087": ("19621595", "pacific-original-oat-plant-based-pacific-foods-barista-series-original-oat-plant-based-beverage-32-fl-oz"),
 }
 
 
