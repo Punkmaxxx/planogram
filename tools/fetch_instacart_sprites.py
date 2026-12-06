@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+# Fetch pack shots for a fixed code -> Instacart product-id map.
+#
+# Instacart product pages embed the full-size pack shot on its cloudfront
+# product-image path. Every page is checked for the brand string before its
+# image is taken, so a drifted id cannot silently attach the wrong pack.
+#
+# Report only unless --apply.
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from fetch_brand_sprites import download, shrink  # noqa: E402
+
+SPRITES = ROOT / "web" / "sprites"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+IMG = re.compile(r"https://d2lnr5mha7bycj\.cloudfront\.net/product-image/file/[a-z_]+[a-z0-9-]+\.(?:png|jpg|jpeg|webp)")
+PLACEHOLDER_BYTES = 3124
+
+MAP = {
+    "FD16": ("16375250", "field-day-organic-diced-tomatoes-14-5-oz"),
+    "FD17": ("16375249", "field-day-organic-crushed-tomatoes-with-basil-in-tomato-puree-28-oz"),
+    "FD19": ("16375257", "field-day-organic-tomato-paste-6-oz"),
+    "FD037": ("69398049", "sparkling-soda-cola"),
+    "FD039": ("66375733", "root-beer"),
+    "FD55": ("2876813", "field-day-organic-black-bean-corn-salsa-16-oz"),
+    "FD80": ("2359101", "field-day-cereal-organic-whole-grain-raisin-bran-14-oz"),
+    "FD82": ("20849815", "field-day-cereal-corn-flakes-frosted-organic-15-oz"),
+    "FD87": ("3146899", "field-day-maple-brown-sugar-instant-oatmeal-1-41-oz"),
+    "FD88": ("3146742", "field-day-oatmeal-instant-apple-cinnamon-1-41-oz"),
+    "FD99": ("21212713", "field-day-rice-organic-white-long-grain-thai-jasmine-32-oz"),
+    "FD100": ("21219375", "field-day-white-rice-organic-indian-basmati-32-oz"),
+    "FD137": ("69398049", "sparkling-soda-cola"),
+    "FD153": ("106384911", "field-day-yellow-popping-corn"),
+    "FD175": ("21426337", "field-day-ginger-organic-ground-1-6-oz"),
+    "FD184": ("21430332", "field-day-saigon-cinnamon-organic-1-5-oz"),
+    "FD186": ("27102588", "field-day-black-pepper-ground-1-9-oz"),
+    "FD235": ("43661036", "field-day-organic-smooth-unsalted-tahini-16-oz"),
+    "FD273": ("29494157", "field-day-organic-frozen-cheese-pizza-12-2-oz"),
+    "FD300": ("80400", "field-day-organic-traditional-water-crackers-4-4-oz"),
+    "FD318": ("187855", "field-day-black-beans-organic-15-oz"),
+}
+
+
+def page(url: str) -> str | None:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read().decode("utf-8", "replace")
+    except Exception as e:
+        print("   page failed: " + str(e))
+        return None
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apply", action="store_true")
+    args = ap.parse_args()
+
+    got = miss = 0
+    have = {f.stem for f in SPRITES.glob("*.webp")}
+    for code in sorted(MAP):
+        if code in have:
+            continue
+        pid, slug = MAP[code]
+        url = "https://www.instacart.com/products/" + pid + "-" + slug
+        html = page(url)
+        if not html:
+            miss += 1
+            continue
+        if "field day" not in html.lower():
+            print(code + "  brand not on page")
+            miss += 1
+            continue
+        m = IMG.search(html)
+        if not m:
+            print(code + "  no product image")
+            miss += 1
+            continue
+        img = m.group(0)
+        print(code + "  " + img)
+        if not args.apply:
+            continue
+        try:
+            blob, ctype = download(img)
+        except Exception as e:
+            print("   fetch failed: " + str(e))
+            miss += 1
+            continue
+        if not ctype.startswith("image/") or len(blob) < 2000 or len(blob) == PLACEHOLDER_BYTES:
+            print("   unusable (%s, %d bytes)" % (ctype, len(blob)))
+            miss += 1
+            continue
+        small = shrink(blob)
+        (SPRITES / (code + ".webp")).write_bytes(small)
+        print("   %d -> %d bytes webp" % (len(blob), len(small)))
+        got += 1
+
+    print("\n%d written, %d failed" % (got, miss))
+    if not args.apply:
+        print("rerun with --apply")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
