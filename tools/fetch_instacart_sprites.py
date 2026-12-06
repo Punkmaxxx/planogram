@@ -46,6 +46,28 @@ MAP = {
     "FD273": ("29494157", "field-day-organic-frozen-cheese-pizza-12-2-oz"),
     "FD300": ("80400", "field-day-organic-traditional-water-crackers-4-4-oz"),
     "FD318": ("187855", "field-day-black-beans-organic-15-oz"),
+    "AN003": ("157008", "annie-s-homegrown-organic-bunny-fruit-snacks-variety-pack-0-8-oz"),
+    "AN004": ("17095730", "annie-s-cheesy-baked-corn-puffs-certified-organic-4-000-oz"),
+    "AN07": ("18394192", "annie-s-star-pasta-chicken-soup-certified-organic-non-gmo-14-000-oz"),
+    "AN08": ("24326", "annie-s-shells-white-cheddar-macaroni-and-cheese-family-size-10-500-oz"),
+    "AN10": ("17105211", "annie-s-organic-cheddar-bunnies-baked-snack-crackers-11-250-oz"),
+    "AN11": ("26890", "annie-s-organic-cinnamon-whole-grain-bunny-graham-snacks-7-500-oz"),
+    "AN013": ("2690145", "annie-s-organic-bunny-fruit-snacks-variety-pack-gluten-free-12-count-9-600-oz"),
+    "AN018": ("16552", "annie-s-homegrown-bunny-grahams-friends-organic-chocolate-chip-chocolate-honey-7-oz"),
+    "AN010": ("28965017", ""),
+    "AN23": ("3247237", "annie-s-organic-frosted-oat-flakes-whole-grain-cereal-10-800-oz"),
+    "AN24": ("17988184", "annie-s-gluten-free-organic-cinnabunnies-cinnamon-cereal-10-000-oz"),
+    "AN25": ("2787895", "annie-s-cookies-chocolate-chip-8-4-oz"),
+    "AN26": ("2790213", "annie-s-homegrown-oatmeal-raisin-cookies-8-4-oz"),
+    "AN27": ("26804", "annie-s-snickerdoodle-bunny-grahams-gluten-free-6-750-oz"),
+    "AN28": ("19519928", "annie-s-homegrown-bunny-grahams-organic-birthday-cake-7-5-oz"),
+    "AN29": ("71355", "annie-s-cowgirl-ranch-salad-dressing-non-gmo-8-000-fl-oz"),
+    "AN30": ("17691684", "annie-s-cowgirl-ranch-salad-dressing-non-gmo-8-000-fl-oz"),
+    "AN31": ("16292575", "annie-s-homegrown-dressing-organic-goddess-8-fl-oz"),
+    "AN32": ("79964", "annie-s-homegrown-natural-woodstock-dressing-8-fl-oz"),
+    "AN036": ("29807251", "annie-s-fruit-flavored-snacks-organic-variety-pack-0-7-oz"),
+    "AN059": ("481644", "annie-s-homegrown-classic-mild-cheddar-macaroni-cheese-micro-cup-mac-cheese-2-01-oz"),
+    "AN063": ("2751641", "annie-s-macaroni-cheese-penne-four-cheese-5-5-oz"),
 }
 
 
@@ -61,6 +83,7 @@ def page(url: str) -> str | None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--must", default="field day")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
 
@@ -70,12 +93,12 @@ def main() -> int:
         if code in have:
             continue
         pid, slug = MAP[code]
-        url = "https://www.instacart.com/products/" + pid + "-" + slug
+        url = "https://www.instacart.com/products/" + pid + ("-" + slug if slug else "")
         html = page(url)
         if not html:
             miss += 1
             continue
-        if "field day" not in html.lower():
+        if args.must.lower() not in html.lower():
             print(code + "  brand not on page")
             miss += 1
             continue
