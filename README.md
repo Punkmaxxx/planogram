@@ -4,9 +4,8 @@
 placement stores facings and stack, and total units derive as
 `facings × floor(usable_depth / product_depth) × stack`.
 
-Seed catalogue covers nine UNFI-carried brands. Dimensions are format
-estimates and every product row is `verified = 0` until measured.
-
+Seed catalogue covers 39 brands drawn from UNFI-carried and direct-import sources;
+dimensions are format estimates and every product row is `verified = 0` until measured.
 ## Run
 
     python -m venv .venv && source .venv/bin/activate
