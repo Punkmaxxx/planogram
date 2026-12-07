@@ -4,6 +4,7 @@ No per-item search calls, so no 503 storms. Read-only."""
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import re
 import sqlite3
 import sys
@@ -68,7 +69,7 @@ print(f"{len(rows)} rows in scope\n", flush=True)
 
 by_brand: dict[str, list[dict]] = {}
 for r in rows:
-    by_brand.setdefault(SLUGS.get(r["brand"], ""), []).append(r)
+    by_brand.setdefault(r["brand"], []).append(r)
 
 for brand, items in sorted(by_brand.items()):
     slug = SLUGS.get(brand, "")
