@@ -49,9 +49,9 @@ from ..repo import (
 from ..rules import evaluate
 from ..schemas import (
     ApplyIn,
+    FindingOut,
     FixtureIn,
     FixtureOut,
-    FindingOut,
     LayoutOut,
     PlacementIn,
     PlacementOut,

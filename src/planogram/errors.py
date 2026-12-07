@@ -61,9 +61,5 @@ class HardRuleViolation(PlanogramError):
     code, status = "HARD_RULE_VIOLATION", 409
 
 
-class OptimisationInfeasible(PlanogramError):
-    code, status = "OPTIMISATION_INFEASIBLE", 422
-
-
 class CatalogueError(PlanogramError):
     code, status = "CATALOGUE_INVALID", 422
