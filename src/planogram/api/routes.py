@@ -675,10 +675,10 @@ def move_placement(
             r.x_mm = cascade_end
             cascade_end = r.x_mm + widths[r.id]
 
-    # reject moves that push any item past the shelf edge
-    max_right = max(r.x_mm + widths[r.id] for r in rows)
-    if max_right > fixture.width_mm:
-        raise InsufficientWidth(fixture.width_mm, max_right)
+    # reject moves whose cascade pushes the run past the shelf edge; rows
+    # that were already off-edge elsewhere do not block unrelated moves
+    if cascade_end > fixture.width_mm:
+        raise InsufficientWidth(fixture.width_mm, cascade_end)
 
     _invalidate(fixture, db)
     db.commit()
