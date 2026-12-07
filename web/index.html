@@ -75,6 +75,7 @@
   <button id="delShelf" class="danger" disabled>Delete shelf</button>
   <span class="sep"></span>
   <button id="addGap" disabled>Add gap</button>
+  <button id="autoSpace" disabled>Auto space</button>
   <button id="autofill" class="primary" disabled>Auto-fill</button>
   <select id="rnd" title="Randomness">
     <option value="0">steady</option>
@@ -301,6 +302,7 @@ function render() {
   $('delShelf').disabled = !S.shelf;
   $('addGap').disabled = !S.shelf;
   $('autofill').disabled = !S.shelf;
+  $('autoSpace').disabled = !S.shelf;
   $('selInfo').textContent = S.shelf ? `Shelf #${S.shelf} selected` : 'No shelf selected';
   paintInspector();
 }
@@ -413,7 +415,13 @@ $('stage').addEventListener('pointermove', e => {
     drag.moved = true;
     document.body.classList.add('dragging');
   }
-  if (drag.moved) drawGhost(e.clientX);
+  if (drag.moved) {
+    drawGhost(e.clientX);
+    const sh = S.layout && S.layout.shelves.find(s => s.id === S.shelf);
+    const hx = stageX(e.clientX);
+    const hit = sh && hx !== null ? spanAt(sh, hx, drag.id) : null;
+    setSwapHighlight(hit ? hit.id : null);
+  }
 });
 
 $('stage').addEventListener('pointerup', async e => {
@@ -425,15 +433,44 @@ $('stage').addEventListener('pointerup', async e => {
   if (!d.moved) return;
   const x = stageX(e.clientX);
   if (x === null) return;
-  const over = placementAt(e.clientX);
-  if (over && over.id !== d.id) {
-    try { await api(`/placements/${d.id}/move`, json('POST', {before_id: over.id})); await refresh(); }
-    catch (err) { alert(`${err.code}: ${err.detail}`); }
-    return;
-  }
-  try { await api(`/placements/${d.id}`, json('PATCH', {x_mm:x})); await refresh(); }
-  catch (err) { /* drop had nowhere to snap */ }
+  clearSwapHighlight();
+  const sh = S.layout && S.layout.shelves.find(s => s.id === S.shelf);
+  const hit = sh ? spanAt(sh, x, d.id) : null;
+  try {
+    if (hit) {
+      await api(`/placements/${d.id}/swap`, json('POST', {other_id: hit.id}));
+    } else {
+      const next = sh.placements.filter(p => p.id !== d.id && p.x_mm >= x)
+        .sort((a, b) => a.x_mm - b.x_mm)[0];
+      if (next) await api(`/placements/${d.id}/move`, json('POST', {before_id: next.id}));
+      else await api(`/placements/${d.id}/move`, json('POST', {delta: 999}));
+    }
+    await refresh();
+  } catch (err) { alert(`${err.code}: ${err.detail}`); }
 });
+
+function spanAt(sh, x, excludeId) {
+  for (const p of sh.placements) {
+    if (p.id === excludeId) continue;
+    if (x >= p.x_mm && x < p.x_mm + p.extent_mm) return p;
+  }
+  return null;
+}
+
+let swapHi = null;
+function setSwapHighlight(pid) {
+  const svg = $('stage').querySelector('svg');
+  if (swapHi !== null && svg) {
+    const el = svg.querySelector(`[data-pid="${swapHi}"]`);
+    if (el) { el.setAttribute('stroke', ''); el.removeAttribute('stroke-width'); }
+    swapHi = null;
+  }
+  if (pid !== null && svg) {
+    const el = svg.querySelector(`[data-pid="${pid}"]`);
+    if (el) { el.setAttribute('stroke', '#f59e0b'); el.setAttribute('stroke-width', '3'); }
+    swapHi = pid;
+  }
+}
 
 $('canvasWrap').addEventListener('dragover', e => e.preventDefault());
 $('canvasWrap').addEventListener('drop', e => {
@@ -505,6 +542,11 @@ $('autofill').onclick = async () => {
   if (!confirm(`${prop.items.length} proposed for ${scope}, ${prop.rejected.length} rejected. Apply?`)) return;
   await api(`/proposals/${prop.proposal_id}/apply`, json('POST', {accept:null}));
   await refresh();
+};
+$('autoSpace').onclick = async () => {
+  if (!S.shelf) return;
+  try { await api(`/shelves/${S.shelf}/auto-space`, {method:'POST'}); await refresh(); }
+  catch (e) { alert(`${e.code}: ${e.detail}`); }
 };
 $('approve').onclick = async () => {
   try { await api(`/fixtures/${S.fixtureId}/approve`, {method:'POST'}); alert('Approved'); }
