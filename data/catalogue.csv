@@ -600,74 +600,74 @@ CAS096,219081297852,Cascadian Farm,Cinnamon Raisin Granola,Frozen,fbag8,8.4,0.31
 CAS097,219085300176,Cascadian Farm,Frozen organic raspberries,Frozen,fbag8,11.8,0.298
 CAS098,219084555560,Cascadian Farm,Cascadian Farm Organic Cinnamon Crunch Cereal,Frozen,fbag8,6.8,0.26
 CAS099,219081199538,Cascadian Farm,"Chocolate Coconut Macaroon Granola, Chocolate Coconut Macaroon",Cereal,cereal10,34.6,0.322
-FD001,24760676,Field Day,Shampoo Honey Almond,Personal Care,bottle12,25.4,0.31
+FD001,042563604400,Field Day,Shampoo Honey Almond,Personal Care,bottle12,25.4,0.31
 FD002,18247398,Field Day,Dishwashing Detergent Sngl Pks,Household,pouch4,36.0,0.264
-FD003,24761413,Field Day,Shampoo Fragrance Free,Personal Care,bottle12,26.9,0.265
+FD003,042563604486,Field Day,Shampoo Fragrance Free,Personal Care,bottle12,26.9,0.265
 FD004,07524028,Field Day,Baby Wipes Refill,Canned Goods,wipeStack,25.0,0.248
-FD005,18243666,Field Day,Dish Detergent Lavender Liquid,Household,bottle24,25.6,0.264
-FD006,18243826,Field Day,Laundry Detergent Lavender,Household,jug100,31.9,0.263
-FD007,18246148,Field Day,Cleaner All-Purpose Free & Clear,Household,bottle32,22.6,0.254
-FD008,18243901,Field Day,Laundry Detergent Free & Clear,Household,jug100,22.9,0.255
-FD009,18246063,Field Day,Tall Kitchen Trash Bags 13Gal,Household,tp4,25.7,0.294
-FD01,042563600013,Field Day,Organic Canned Black Beans,Canned Goods,can15,17.3,0.278
-FD010,18243741,Field Day,Dish Detergent Free & Clear Liquid,Household,bottle24,22.8,0.248
+FD005,042563603779,Field Day,Dish Detergent Lavender Liquid,Household,bottle24,25.6,0.264
+FD006,042563603793,Field Day,Laundry Detergent Lavender,Household,jug100,31.9,0.263
+FD007,042563603939,Field Day,Cleaner All-Purpose Free & Clear,Household,bottle32,22.6,0.254
+FD008,042563603809,Field Day,Laundry Detergent Free & Clear,Household,jug100,22.9,0.255
+FD009,042563603946,Field Day,Tall Kitchen Trash Bags 13Gal,Household,tp4,25.7,0.294
+FD01,042563600006,Field Day,Organic Canned Black Beans,Canned Goods,can15,17.3,0.278
+FD010,042563603786,Field Day,Dish Detergent Free & Clear Liquid,Household,bottle24,22.8,0.248
 FD011,29704163,Field Day,Dishwashing Detergent Gel Fragrance Free,Household,bottle32,20.4,0.249
-FD012,32150193,Field Day,Sea Salt Pita Chips,Snacks,bagChip8,31.9,0.278
+FD012,042563606664,Field Day,Sea Salt Pita Chips,Snacks,bagChip8,31.9,0.278
 FD013,32409260,Field Day,Corn Starch,Canned Goods,bag16,15.7,0.279
-FD014,32489453,Field Day,Indian Basmati Brown Rice Org,Canned Goods,bag32,36.0,0.281
-FD015,32489941,Field Day,Diced Fire Roasted Tomatoes,Canned Goods,can15,29.0,0.269
+FD014,042563607098,Field Day,Indian Basmati Brown Rice Org,Canned Goods,bag32,36.0,0.281
+FD015,042563607111,Field Day,Diced Fire Roasted Tomatoes,Canned Goods,can15,29.0,0.269
 FD016,32490008,Field Day,Diced Petite Tomatoes,Canned Goods,can15,23.3,0.274
-FD017,32490183,Field Day,Diced Green Chilies Tomatoes,Canned Goods,can12std,19.9,0.253
+FD017,042563607135,Field Day,Diced Green Chilies Tomatoes,Canned Goods,can12std,19.9,0.253
 FD018,32493726,Field Day,Yellow Cling Peach Slices,Canned Goods,can15,22.7,0.294
 FD019,32493801,Field Day,Bartlett Pear Slices,Canned Goods,can15,24.3,0.277
-FD02,042563600020,Field Day,Organic Canned Pinto Beans,Canned Goods,can15,30.1,0.248
+FD02,042563605711,Field Day,Organic Canned Pinto Beans,Canned Goods,can15,30.1,0.248
 FD020,32495478,Field Day,Panko Bread Crumbs,Baking,crumb8,32.0,0.268
-FD021,32495546,Field Day,Italian Style Bread Crumbs,Baking,crumb15,16.2,0.297
+FD021,042563606916,Field Day,Italian Style Bread Crumbs,Baking,crumb15,16.2,0.297
 FD022,32495621,Field Day,Original Bread Crumbs,Baking,crumb15,20.7,0.264
-FD023,32520040,Field Day,Chicken Noodle Soup,Soups,cartonSoup,36.1,0.256
-FD024,32520125,Field Day,Chicken Wild Rice Soup,Soups,cartonSoup,23.4,0.258
+FD023,042563607142,Field Day,Chicken Noodle Soup,Soups,cartonSoup,36.1,0.256
+FD024,042563607159,Field Day,Chicken Wild Rice Soup,Soups,cartonSoup,23.4,0.258
 FD025,32520200,Field Day,Tomato Basil Soup,Soups,cartonSoup,23.7,0.303
 FD026,32520385,Field Day,Lentil Soup,Soups,cartonSoup,27.4,0.31
 FD027,32520460,Field Day,Cream Of Mushroom Soup,Soups,cartonSoup,23.1,0.272
 FD028,32686463,Field Day,Paper Napkn White 100% Recyc,Canned Goods,can12std,23.4,0.273
 FD029,042563606459,Field Day,Crushed Red Pepper [UNFI-CARLISLE #3084944],Canned Goods,spice,21.5,0.294
-FD03,042563600037,Field Day,Organic Canned Dark Red Kidney Beans,Canned Goods,can15,24.3,0.273
+FD03,042563605728,Field Day,Organic Canned Dark Red Kidney Beans,Canned Goods,can15,24.3,0.273
 FD030,042563606466,Field Day,Ground Nutmeg [UNFI-CARLISLE #3084951],Canned Goods,spice,33.2,0.268
 FD031,042563606473,Field Day,Smoked Paprika [UNFI-CARLISLE #3089257],Canned Goods,spice,36.3,0.293
 FD032,32135435,Field Day,Sweet Potato Fries,Canned Goods,can15,16.5,0.251
 FD033,30797048,Field Day,Gravy Turkey Heat N Serve,Canned Goods,can12std,33.6,0.251
 FD034,30797123,Field Day,Gravy Mushroom Heat N Serve,Canned Goods,can12std,23.5,0.264
-FD035,31636315,Field Day,Chicken Bone Broth,Soups,cartonSoup,31.6,0.278
+FD035,042563606640,Field Day,Chicken Bone Broth,Soups,cartonSoup,31.6,0.278
 FD036,31363976,Field Day,Pizza Sauce,Pasta Sauce,bottle12,29.7,0.267
 FD037,31410663,Field Day,Cola Sparkling Soda 6/,Beverages,can12std,17.3,0.31
 FD038,31410823,Field Day,Cherry Vanilla Sparkling Soda 6/,Beverages,can12std,25.4,0.297
 FD039,31410908,Field Day,Root Beer Sparkling Soda 6/,Beverages,can12std,35.7,0.31
-FD04,042563600044,Field Day,Organic Canned Garbanzo Beans,Canned Goods,can15,19.3,0.283
-FD040,31449045,Field Day,Tomato Ketchup,Canned Goods,bottle17,20.2,0.312
+FD04,042563605735,Field Day,Organic Canned Garbanzo Beans,Canned Goods,can15,19.3,0.283
+FD040,042563606558,Field Day,Tomato Ketchup,Canned Goods,bottle17,20.2,0.312
 FD041,32144833,Field Day,Sesame Oil Toasted Unrefined,Canned Goods,bottle8,28.9,0.266
 FD042,32144918,Field Day,Sesame Oil Unrefined,Canned Goods,bottle8,32.5,0.269
-FD043,31730105,Field Day,Pineapple Chunks,Canned Goods,can15,35.1,0.292
-FD044,32045420,Field Day,Raw Pecan Halves,Canned Goods,pouch8,23.1,0.281
-FD045,32045185,Field Day,Roasted & Unsalted Pistachios,Canned Goods,pouch8,23.0,0.298
-FD046,32045260,Field Day,Roasted & Salted Pistachios,Canned Goods,pouch8,18.2,0.298
-FD047,32044768,Field Day,Raw Almonds,Canned Goods,pouch8,26.3,0.276
-FD048,32045918,Field Day,Pumpkin Seeds Unsalted,Canned Goods,pouch12,16.0,0.262
-FD049,32044843,Field Day,Roasted & Unsalted Almonds,Canned Goods,pouch10,30.7,0.301
-FD05,042563600051,Field Day,Organic Canned Cannellini Beans,Canned Goods,can15,30.0,0.302
-FD050,042563601041,Field Day,Roasted & Salted Almonds,Nuts & Seeds,pouch10,26.0,0.283
-FD051,32045598,Field Day,Raw Cashews,Canned Goods,pouch8,35.1,0.302
-FD052,32045833,Field Day,Roasted & Unsalted Sunflower Seeds,Canned Goods,pouch10,31.9,0.309
-FD053,32045673,Field Day,Roasted & Unsalted Cashews,Canned Goods,pouch8,29.3,0.288
-FD054,042563601065,Field Day,Roasted & Salted Cashews,Nuts & Seeds,pouch8,22.2,0.259
-FD055,32045345,Field Day,Roasted & Unsalted Pistachio Kernels,Canned Goods,pouch8,20.2,0.251
+FD043,042563606541,Field Day,Pineapple Chunks,Canned Goods,can15,35.1,0.292
+FD044,042563606848,Field Day,Raw Pecan Halves,Canned Goods,pouch8,23.1,0.281
+FD045,042563606817,Field Day,Roasted & Unsalted Pistachios,Canned Goods,pouch8,23.0,0.298
+FD046,042563606824,Field Day,Roasted & Salted Pistachios,Canned Goods,pouch8,18.2,0.298
+FD047,042563606770,Field Day,Raw Almonds,Canned Goods,pouch8,26.3,0.276
+FD048,042563606893,Field Day,Pumpkin Seeds Unsalted,Canned Goods,pouch12,16.0,0.262
+FD049,042563606787,Field Day,Roasted & Unsalted Almonds,Canned Goods,pouch10,30.7,0.301
+FD05,042563605759,Field Day,Organic Canned Cannellini Beans,Canned Goods,can15,30.0,0.302
+FD050,042563606794,Field Day,Roasted & Salted Almonds,Nuts & Seeds,pouch10,26.0,0.283
+FD051,042563606855,Field Day,Raw Cashews,Canned Goods,pouch8,35.1,0.302
+FD052,042563606886,Field Day,Roasted & Unsalted Sunflower Seeds,Canned Goods,pouch10,31.9,0.309
+FD053,042563606862,Field Day,Roasted & Unsalted Cashews,Canned Goods,pouch8,29.3,0.288
+FD054,042563606879,Field Day,Roasted & Salted Cashews,Nuts & Seeds,pouch8,22.2,0.259
+FD055,042563606831,Field Day,Roasted & Unsalted Pistachio Kernels,Canned Goods,pouch8,20.2,0.251
 FD056,31635653,Field Day,Chicken Broth,Soups,cartonSoup,28.2,0.264
-FD057,31635813,Field Day,Chicken Broth Low Sodium,Soups,cartonSoup,28.5,0.266
+FD057,042563606596,Field Day,Chicken Broth Low Sodium,Soups,cartonSoup,28.5,0.266
 FD058,31635998,Field Day,Beef Broth,Soups,cartonSoup,32.0,0.266
 FD059,31636070,Field Day,Vegetable Broth,Soups,cartonSoup,23.0,0.31
-FD06,042563600068,Field Day,Organic Canned Great Northern Beans,Canned Goods,can15,34.0,0.298
-FD060,31636155,Field Day,Vegetable Broth Low Sodium,Soups,cartonSoup,29.1,0.309
-FD061,32045000,Field Day,Walnuts Halves & Pieces,Canned Goods,pouch6,27.4,0.285
-FD062,32145175,Field Day,Vegetable Oil,Canned Goods,bottle32,24.5,0.284
+FD06,042563605742,Field Day,Organic Canned Great Northern Beans,Canned Goods,can15,34.0,0.298
+FD060,042563606626,Field Day,Vegetable Broth Low Sodium,Soups,cartonSoup,29.1,0.309
+FD061,042563606800,Field Day,Walnuts Halves & Pieces,Canned Goods,pouch6,27.4,0.285
+FD062,042563606749,Field Day,Vegetable Oil,Canned Goods,bottle32,24.5,0.284
 FD063,30855038,Field Day,Chocolate Vanilla Sandwich Creme,Cookies,boxCookie,16.4,0.274
 FD064,30855113,Field Day,Vanilla Sandwich Creme,Cookies,boxCookie,22.3,0.289
 FD065,32145090,Field Day,Sunflower Oil,Canned Goods,bag16,33.9,0.29
@@ -675,157 +675,157 @@ FD066,31636230,Field Day,Chicken Stock,Soups,cartonSoup,18.9,0.269
 FD067,32150353,Field Day,Corn Chips Dippers,Snacks,can12std,16.7,0.309
 FD068,30788626,Field Day,Distilled White Vinegar,Canned Goods,bottle32,16.1,0.299
 FD069,24759861,Field Day,Hand Soap Liq Lavender,Personal Care,bottle12,34.8,0.302
-FD07,042563600075,Field Day,Organic Canned Ranchero Chili Beans,Canned Goods,can15,35.6,0.277
+FD07,042563603632,Field Day,Organic Canned Ranchero Chili Beans,Canned Goods,can15,35.6,0.277
 FD070,24759946,Field Day,Hand Soap Liq Citrus Thy,Personal Care,bottle12,16.5,0.298
 FD071,24761178,Field Day,Conditioner Lavender,Personal Care,bottle12,27.9,0.302
 FD072,24760003,Field Day,Hand Soap Liq Lemgrs Ccn,Personal Care,bottle12,15.9,0.262
-FD073,21072338,Field Day,Stone Ground Mustard,Canned Goods,bottle8,26.5,0.255
+FD073,042563604097,Field Day,Stone Ground Mustard,Canned Goods,bottle8,26.5,0.255
 FD074,24756143,Field Day,Coconut Almonds,Canned Goods,pouch10,26.2,0.301
-FD075,24761093,Field Day,Shampoo Lavender,Personal Care,bottle12,17.1,0.277
-FD076,29704811,Field Day,Mustard Dijon,Canned Goods,bottle8,21.8,0.304
-FD077,10531808,Field Day,Brown Rice Kids Mix Pasta,Pasta,box8,21.0,0.287
+FD075,042563604448,Field Day,Shampoo Lavender,Personal Care,bottle12,17.1,0.277
+FD076,042563606152,Field Day,Mustard Dijon,Canned Goods,bottle8,21.8,0.304
+FD077,042563601201,Field Day,Brown Rice Kids Mix Pasta,Pasta,box8,21.0,0.287
 FD078,10531723,Field Day,Brown Rice Fetuccine,Canned Goods,bagChip8,31.2,0.301
 FD079,24921978,Field Day,Clsc Mild Cheddar Mac & Chs,Pasta,pt1,35.1,0.26
-FD08,042563600082,Field Day,Canned Organic Three Bean Blend,Canned Goods,can15,15.7,0.261
+FD08,042563606169,Field Day,Canned Organic Three Bean Blend,Canned Goods,can15,15.7,0.261
 FD080,28911098,Field Day,Portobello Mushroom Pasta Sauce,Pasta Sauce,bottle24,30.0,0.268
 FD081,30300873,Field Day,Black Chia Seeds,Canned Goods,pouch10,30.9,0.274
 FD082,17951036,Field Day,Sparkling Water Lemon,Beverages,water33,35.7,0.273
-FD083,17089166,Field Day,Double Fire Roasted,Canned Goods,can15,21.3,0.277
+FD083,042563603250,Field Day,Double Fire Roasted,Canned Goods,can15,21.3,0.277
 FD084,28302711,Field Day,Spicy Arrabbiata Pasta Sauce,Pasta Sauce,bottle24,29.1,0.271
 FD085,17950381,Field Day,Sparkling Water Lime,Beverages,water33,35.0,0.275
 FD086,27387559,Field Day,Baked Classic,Canned Goods,can15,22.7,0.295
-FD087,28001188,Field Day,Red Lentils,Canned Goods,bag16,23.9,0.309
+FD087,042563605841,Field Day,Red Lentils,Canned Goods,bag16,23.9,0.309
 FD088,17950206,Field Day,Sparkling Water,Beverages,water33,31.9,0.301
 FD089,18167191,Field Day,Cinnamon Apple Sauce,Canned Goods,jar24,20.9,0.273
-FD09,042563600099,Field Day,Organic Fat Free Refried Pinto Beans,Canned Goods,can15,21.4,0.264
-FD090,28302308,Field Day,Italian Herb Pasta Sauce,Pasta Sauce,bottle24,32.2,0.278
-FD091,27301098,Field Day,Crunchy Almond Butter,Canned Goods,jar16,15.6,0.263
-FD092,26078106,Field Day,Jumbo Red Seedless Raisins,Canned Goods,pouch12,33.4,0.253
+FD09,042563601102,Field Day,Organic Fat Free Refried Pinto Beans,Canned Goods,can15,21.4,0.264
+FD090,042563605919,Field Day,Italian Herb Pasta Sauce,Pasta Sauce,bottle24,32.2,0.278
+FD091,042563605704,Field Day,Crunchy Almond Butter,Canned Goods,jar16,15.6,0.263
+FD092,042563605131,Field Day,Jumbo Red Seedless Raisins,Canned Goods,pouch12,33.4,0.253
 FD093,27387634,Field Day,Great Northern,Canned Goods,can15,20.9,0.252
 FD094,11048190,Field Day,Grade A Maple,Canned Goods,can15,27.9,0.247
 FD095,27387306,Field Day,Red Kidney,Canned Goods,can15,29.3,0.301
-FD096,27300916,Field Day,Creamy Almond Butter,Canned Goods,jar16,28.2,0.311
-FD097,25883411,Field Day,All Purpose Flour,Canned Goods,flour5,16.4,0.304
-FD098,30209145,Field Day,Vinegar White Wine,Canned Goods,bottle17,22.6,0.309
+FD096,042563605698,Field Day,Creamy Almond Butter,Canned Goods,jar16,28.2,0.311
+FD097,042563605100,Field Day,All Purpose Flour,Canned Goods,flour5,16.4,0.304
+FD098,042563606237,Field Day,Vinegar White Wine,Canned Goods,bottle17,22.6,0.309
 FD099,042563604486,Field Day,Shampoo Frangrance Free,Personal Care,bottle12,30.0,0.275
-FD10,042563600105,Field Day,Organic Fat Free Refried Black Beans,Canned Goods,can15,29.4,0.254
-FD100,042563601003,Field Day,Organic Indian Basmati White Rice,Rice & Grains,bag32,7.2,0.271
-FD101,042563601010,Field Day,Organic Red Lentils,Rice & Grains,bag16,6.7,0.322
-FD102,042563601027,Field Day,Organic Green Split Peas,Rice & Grains,bag16,11.6,0.295
-FD103,042563601034,Field Day,Organic Raw Almonds,Nuts & Seeds,pouch10,12.9,0.281
-FD105,042563601058,Field Day,Organic Raw Cashews,Nuts & Seeds,pouch8,15.3,0.264
-FD107,042563601072,Field Day,Organic Pistachios Roasted & Salted,Nuts & Seeds,pouch8,13.1,0.28
-FD108,042563601089,Field Day,Organic Raw Pecan Halves,Nuts & Seeds,pouch8,8.4,0.301
-FD109,042563601096,Field Day,Organic Sunflower Seeds Roasted & Unsalted,Nuts & Seeds,pouch12,13.8,0.267
-FD11,042563600112,Field Day,Organic Classic Baked Beans,Canned Goods,can15,26.5,0.298
-FD110,042563601102,Field Day,Organic Chia Seeds,Nuts & Seeds,pouch12,12.2,0.321
-FD111,042563601119,Field Day,Organic Hemp Hearts,Nuts & Seeds,pouch12,14.8,0.272
+FD10,042563601119,Field Day,Organic Fat Free Refried Black Beans,Canned Goods,can15,29.4,0.254
+FD100,042563604691,Field Day,Organic Indian Basmati White Rice,Rice & Grains,bag32,7.2,0.271
+FD101,042563605841,Field Day,Organic Red Lentils,Rice & Grains,bag16,6.7,0.322
+FD102,042563604738,Field Day,Organic Green Split Peas,Rice & Grains,bag16,11.6,0.295
+FD103,042563606770,Field Day,Organic Raw Almonds,Nuts & Seeds,pouch10,12.9,0.281
+FD105,042563606855,Field Day,Organic Raw Cashews,Nuts & Seeds,pouch8,15.3,0.264
+FD107,042563606824,Field Day,Organic Pistachios Roasted & Salted,Nuts & Seeds,pouch8,13.1,0.28
+FD108,042563606848,Field Day,Organic Raw Pecan Halves,Nuts & Seeds,pouch8,8.4,0.301
+FD109,042563606886,Field Day,Organic Sunflower Seeds Roasted & Unsalted,Nuts & Seeds,pouch12,13.8,0.267
+FD11,042563605780,Field Day,Organic Classic Baked Beans,Canned Goods,can15,26.5,0.298
+FD110,042563606190,Field Day,Organic Chia Seeds,Nuts & Seeds,pouch12,12.2,0.321
+FD111,042563606206,Field Day,Organic Hemp Hearts,Nuts & Seeds,pouch12,14.8,0.272
 FD112,042563601126,Field Day,Organic Creamy Almond Butter,Nut Butters,jar24,14.9,0.279
-FD113,042563601133,Field Day,Organic Crunchy Almond Butter,Nut Butters,jar24,8.6,0.275
-FD114,042563601140,Field Day,Organic Smooth Peanut Butter,Nut Butters,jar24,13.8,0.331
-FD115,042563601157,Field Day,Organic Crunchy Peanut Butter,Nut Butters,jar24,14.2,0.276
+FD113,042563602208,Field Day,Organic Crunchy Almond Butter,Nut Butters,jar24,8.6,0.275
+FD114,042563602192,Field Day,Organic Smooth Peanut Butter,Nut Butters,jar24,13.8,0.331
+FD115,042563602208,Field Day,Organic Crunchy Peanut Butter,Nut Butters,jar24,14.2,0.276
 FD116,042563601164,Field Day,Organic Tahini,Nut Butters,jar24,10.4,0.312
-FD117,042563601171,Field Day,Organic Strawberry Fruit Spread,Preserves,jar13,10.8,0.279
-FD118,042563601188,Field Day,Organic Raspberry Fruit Spread,Preserves,jar13,12.7,0.3
-FD119,042563601195,Field Day,Organic Blueberry Fruit Spread,Preserves,jar13,11.0,0.305
-FD12,042563600129,Field Day,Organic Canned Super Sweet Corn,Canned Goods,can15,30.4,0.314
-FD120,042563601201,Field Day,Organic Tomato Ketchup,Condiments,bottle32,9.3,0.353
-FD121,042563601218,Field Day,Organic Yellow Mustard,Condiments,bottle8,8.4,0.365
-FD122,042563601225,Field Day,Organic Dijon Mustard,Condiments,bottle8,11.3,0.369
-FD123,042563601232,Field Day,Organic Mayonnaise,Condiments,bottle17,13.2,0.304
-FD124,042563601249,Field Day,Organic Ranch Style Dressing,Condiments,bottle12,9.0,0.358
-FD125,042563601256,Field Day,Organic Balsamic Vinaigrette Dressing,Condiments,bottle12,8.9,0.364
-FD126,042563601263,Field Day,Organic Caesar Dressing,Condiments,bottle12,12.3,0.345
-FD127,042563601270,Field Day,Organic Apple Cider Vinegar,Condiments,bottle32,15.3,0.348
+FD117,042563602062,Field Day,Organic Strawberry Fruit Spread,Preserves,jar13,10.8,0.279
+FD118,042563602055,Field Day,Organic Raspberry Fruit Spread,Preserves,jar13,12.7,0.3
+FD119,042563602079,Field Day,Organic Blueberry Fruit Spread,Preserves,jar13,11.0,0.305
+FD12,042563605209,Field Day,Organic Canned Super Sweet Corn,Canned Goods,can15,30.4,0.314
+FD120,042563606558,Field Day,Organic Tomato Ketchup,Condiments,bottle32,9.3,0.353
+FD121,042563604080,Field Day,Organic Yellow Mustard,Condiments,bottle8,8.4,0.365
+FD122,042563606152,Field Day,Organic Dijon Mustard,Condiments,bottle8,11.3,0.369
+FD123,042563607487,Field Day,Organic Mayonnaise,Condiments,bottle17,13.2,0.304
+FD124,042563607234,Field Day,Organic Ranch Style Dressing,Condiments,bottle12,9.0,0.358
+FD125,042563607265,Field Day,Organic Balsamic Vinaigrette Dressing,Condiments,bottle12,8.9,0.364
+FD126,042563607258,Field Day,Organic Caesar Dressing,Condiments,bottle12,12.3,0.345
+FD127,042563601096,Field Day,Organic Apple Cider Vinegar,Condiments,bottle32,15.3,0.348
 FD128,042563602635,Field Day,Organic Grade A Maple Syrup,Condiments,bottle12,13.3,0.339
-FD129,042563601294,Field Day,Organic Raw Wildflower Honey,Condiments,jar24,10.1,0.324
-FD13,042563600136,Field Day,Organic Canned Fancy Peas,Canned Goods,can15,35.0,0.268
+FD129,042563603755,Field Day,Organic Raw Wildflower Honey,Condiments,jar24,10.1,0.324
+FD13,042563600907,Field Day,Organic Canned Fancy Peas,Canned Goods,can15,35.0,0.268
 FD130,042563601300,Field Day,Organic Extra Virgin Olive Oil,Condiments,bottle17,14.3,0.361
-FD131,042563601317,Field Day,Organic Refined Coconut Oil,Condiments,bottle17,7.8,0.35
-FD132,042563601324,Field Day,Organic Apple Juice,Beverages,bottle64,51.4,0.272
-FD133,042563601331,Field Day,Organic Cranberry Juice,Beverages,bottle32,28.7,0.297
-FD134,042563601348,Field Day,Organic Concord Grape Juice,Beverages,bottle32,32.4,0.306
-FD135,042563601355,Field Day,Coconut Water,Beverages,bottle32,44.1,0.283
-FD136,042563601362,Field Day,Lime Flavored Sparkling Water,Beverages,bottle32,31.5,0.322
+FD131,042563603861,Field Day,Organic Refined Coconut Oil,Condiments,bottle17,7.8,0.35
+FD132,042563606008,Field Day,Organic Apple Juice,Beverages,bottle64,51.4,0.272
+FD133,042563603670,Field Day,Organic Cranberry Juice,Beverages,bottle32,28.7,0.297
+FD134,042563603694,Field Day,Organic Concord Grape Juice,Beverages,bottle32,32.4,0.306
+FD135,042563604998,Field Day,Coconut Water,Beverages,bottle32,44.1,0.283
+FD136,042563603526,Field Day,Lime Flavored Sparkling Water,Beverages,bottle32,31.5,0.322
 FD137,042563601379,Field Day,Non-GMO Cola,Beverages,can12slim,30.8,0.295
-FD138,042563601386,Field Day,Non-GMO Root Beer,Beverages,can12slim,29.4,0.291
-FD139,042563601393,Field Day,Organic Frozen Blueberries,Frozen Fruit,fbag32,8.3,0.277
-FD14,042563600143,Field Day,Organic Canned Cut Green Beans,Canned Goods,can15,24.8,0.275
-FD140,042563601409,Field Day,Organic Frozen Strawberries,Frozen Fruit,fbag32,12.0,0.282
-FD141,042563601416,Field Day,Organic Frozen Crinkle Cut Fries,Frozen Vegetables,fveg24,16.2,0.261
-FD142,042563601423,Field Day,Organic Frozen Shoestring Fries,Frozen Vegetables,fveg24,8.0,0.27
-FD143,042563601430,Field Day,Organic Frozen Shredded Hashbrown,Frozen Vegetables,fveg24,8.2,0.28
-FD144,042563601447,Field Day,Frozen Sweet Potato Fries,Frozen Vegetables,fveg16,10.9,0.255
-FD145,042563601454,Field Day,Organic Wood-Fired Three Cheese Pizza,Frozen Pizza,fbox16,8.5,0.29
-FD146,042563601461,Field Day,Organic Wood-Fired Spinach Feta & Tomato Pizza,Frozen Pizza,fbox12,12.5,0.295
-FD147,042563601478,Field Day,Organic Diced Peaches Fruit Cups,Fruit Cups,cup4,14.1,0.311
-FD148,042563601485,Field Day,Organic Original Applesauce,Fruit Cups,cup4,11.5,0.333
-FD149,042563601492,Field Day,Organic Cinnamon Applesauce,Fruit Cups,cup4,6.6,0.283
-FD15,042563600150,Field Day,Organic Canned Pumpkin,Canned Goods,can15,27.1,0.248
-FD150,042563601508,Field Day,Multi Grain Snack Bar Apple,Snacks,bagChip5,38.4,0.316
-FD151,042563601515,Field Day,Multi Grain Snack Bar Strawberry,Snacks,bagChip5,44.6,0.327
-FD152,042563601522,Field Day,Organic Microwave Popcorn Butter,Snacks,bagChip8,29.0,0.354
-FD153,042563601539,Field Day,Organic Yellow Popping Corn,Snacks,bag32,46.6,0.347
-FD154,042563601546,Field Day,Organic Italian Style Bread Crumbs,Baking,bag16,9.0,0.329
-FD155,042563601553,Field Day,Organic Panko Bread Crumbs,Baking,bagChip8,8.3,0.268
-FD156,042563601560,Field Day,Organic Buttermilk Pancake & Waffle Mix,Baking,box16,8.8,0.281
+FD138,042563606404,Field Day,Non-GMO Root Beer,Beverages,can12slim,29.4,0.291
+FD139,042563605568,Field Day,Organic Frozen Blueberries,Frozen Fruit,fbag32,8.3,0.277
+FD14,042563601744,Field Day,Organic Canned Cut Green Beans,Canned Goods,can15,24.8,0.275
+FD140,042563605575,Field Day,Organic Frozen Strawberries,Frozen Fruit,fbag32,12.0,0.282
+FD141,042563606244,Field Day,Organic Frozen Crinkle Cut Fries,Frozen Vegetables,fveg24,16.2,0.261
+FD142,042563606251,Field Day,Organic Frozen Shoestring Fries,Frozen Vegetables,fveg24,8.0,0.27
+FD143,042563606268,Field Day,Organic Frozen Shredded Hashbrown,Frozen Vegetables,fveg24,8.2,0.28
+FD144,042563606732,Field Day,Frozen Sweet Potato Fries,Frozen Vegetables,fveg16,10.9,0.255
+FD145,042563605971,Field Day,Organic Wood-Fired Three Cheese Pizza,Frozen Pizza,fbox16,8.5,0.29
+FD146,042563605995,Field Day,Organic Wood-Fired Spinach Feta & Tomato Pizza,Frozen Pizza,fbox12,12.5,0.295
+FD147,042563601942,Field Day,Organic Diced Peaches Fruit Cups,Fruit Cups,cup4,14.1,0.311
+FD148,042563603922,Field Day,Organic Original Applesauce,Fruit Cups,cup4,11.5,0.333
+FD149,042563603830,Field Day,Organic Cinnamon Applesauce,Fruit Cups,cup4,6.6,0.283
+FD15,042563605124,Field Day,Organic Canned Pumpkin,Canned Goods,can15,27.1,0.248
+FD150,042563600617,Field Day,Multi Grain Snack Bar Apple,Snacks,bagChip5,38.4,0.316
+FD151,042563600624,Field Day,Multi Grain Snack Bar Strawberry,Snacks,bagChip5,44.6,0.327
+FD152,042563602680,Field Day,Organic Microwave Popcorn Butter,Snacks,bagChip8,29.0,0.354
+FD153,042563607036,Field Day,Organic Yellow Popping Corn,Snacks,bag32,46.6,0.347
+FD154,042563606916,Field Day,Organic Italian Style Bread Crumbs,Baking,bag16,9.0,0.329
+FD155,042563606909,Field Day,Organic Panko Bread Crumbs,Baking,bagChip8,8.3,0.268
+FD156,042563607371,Field Day,Organic Buttermilk Pancake & Waffle Mix,Baking,box16,8.8,0.281
 FD157,042563601577,Field Day,Cornbread Mix,Baking,box16,6.2,0.293
-FD158,042563601584,Field Day,Organic Hazelnut Spread,Preserves,jar16,5.5,0.286
+FD158,042563605650,Field Day,Organic Hazelnut Spread,Preserves,jar16,5.5,0.286
 FD159,042563601591,Field Day,Organic Black Pepper,Spices,spice,4.4,0.436
-FD16,042563600167,Field Day,Organic Canned Diced Tomato,Canned Goods,can28,21.7,0.3
-FD160,042563601607,Field Day,Organic Cinnamon,Spices,spice,4.7,0.45
+FD16,042563604028,Field Day,Organic Canned Diced Tomato,Canned Goods,can28,21.7,0.3
+FD160,042563603731,Field Day,Organic Cinnamon,Spices,spice,4.7,0.45
 FD161,042563601614,Field Day,Organic Smoked Paprika,Spices,spice,5.9,0.471
 FD162,042563601621,Field Day,Organic Garlic Powder,Spices,spice,4.0,0.398
 FD163,042563601638,Field Day,Organic Cumin,Spices,spice,9.0,0.488
-FD164,06423063,Field Day,Mediterranean Sea Salt Fine,Spices,spice,4.7,0.484
-FD165,042563601652,Field Day,Himalayan Pink Salt,Spices,spice,10.9,0.427
-FD166,042563601669,Field Day,Paper Towels 1 Roll,Household,pt1,15.5,0.416
+FD164,042563600846,Field Day,Mediterranean Sea Salt Fine,Spices,spice,4.7,0.484
+FD165,042563606572,Field Day,Himalayan Pink Salt,Spices,spice,10.9,0.427
+FD166,042563606954,Field Day,Paper Towels 1 Roll,Household,pt1,15.5,0.416
 FD167,042563601676,Field Day,Bath Tissue 4 Roll,Household,pt1,7.4,0.382
-FD168,042563601683,Field Day,Paper Napkins 250 ct,Household,napkin,12.8,0.384
-FD169,042563601690,Field Day,Aluminum Foil 50 sq ft,Household,foil,5.4,0.366
-FD17,042563600174,Field Day,Organic Canned Crushed Tomato with Basil,Canned Goods,can28,33.2,0.293
-FD170,30209060,Field Day,Vinegar Red Wine,Canned Goods,bottle17,35.9,0.258
+FD168,042563607029,Field Day,Paper Napkins 250 ct,Household,napkin,12.8,0.384
+FD169,042563606756,Field Day,Aluminum Foil 50 sq ft,Household,foil,5.4,0.366
+FD17,042563607166,Field Day,Organic Canned Crushed Tomato with Basil,Canned Goods,can28,33.2,0.293
+FD170,042563606220,Field Day,Vinegar Red Wine,Canned Goods,bottle17,35.9,0.258
 FD171,16303751,Field Day,Blueberry,Canned Goods,can15,35.6,0.247
-FD172,25801408,Field Day,Flour Coconut,Canned Goods,bag16,20.5,0.303
+FD172,042563605117,Field Day,Flour Coconut,Canned Goods,bag16,20.5,0.303
 FD173,042563604813,Field Day,Curry Powder [UNFI-CARLISLE #2520559],Canned Goods,spice,29.6,0.267
-FD174,30209220,Field Day,Oil Avocado Cooking Spray,Canned Goods,bottle5,28.0,0.295
+FD174,042563606183,Field Day,Oil Avocado Cooking Spray,Canned Goods,bottle5,28.0,0.295
 FD175,042563604943,Field Day,Ginger Ground [UNFI-CARLISLE #2520682],Canned Goods,spice,26.7,0.252
 FD176,042563604899,Field Day,Coriander [UNFI-CARLISLE #2520633],Canned Goods,spice,26.7,0.265
 FD177,12348558,Field Day,Light Butter 12/,Canned Goods,can5,32.7,0.263
-FD178,25347746,Field Day,Light Red Kidney Beans,Canned Goods,can15,21.7,0.261
-FD18,042563600181,Field Day,Organic Canned Tomato Sauce,Canned Goods,bottle17,19.8,0.311
+FD178,042563604752,Field Day,Light Red Kidney Beans,Canned Goods,can15,21.7,0.261
+FD18,042563604035,Field Day,Organic Canned Tomato Sauce,Canned Goods,bottle17,19.8,0.311
 FD181,17920353,Field Day,Coconut Oil Cooking Spray,Canned Goods,bottle5,30.6,0.3
 FD182,042563604875,Field Day,Oregano [UNFI-CARLISLE #2520617],Canned Goods,spice,19.7,0.301
-FD183,17920018,Field Day,Canola Oil Cooking Spray,Canned Goods,bottle5,24.6,0.281
+FD183,042563603601,Field Day,Canola Oil Cooking Spray,Canned Goods,bottle5,24.6,0.281
 FD184,042563604950,Field Day,Cinnamon [UNFI-CARLISLE #2520690],Canned Goods,spice,18.2,0.282
 FD185,10199008,Field Day,Diced Pears 6/,Canned Goods,can5,26.3,0.291
 FD186,042563605896,Field Day,Pepper Black Ground [UNFI-CARLISLE #2826360],Canned Goods,spice,36.2,0.249
 FD187,042563604905,Field Day,Cayenne Pepper [UNFI-CARLISLE #2520641],Canned Goods,spice,16.5,0.259
 FD188,042563604868,Field Day,Turmeric Ground [UNFI-CARLISLE #2520609],Canned Goods,spice,17.6,0.306
-FD189,17773416,Field Day,Instant Oatmeal Variety Pack,Canned Goods,bagChip8,34.4,0.294
-FD19,042563600198,Field Day,Organic Canned Tomato Paste,Canned Goods,can5,27.0,0.253
+FD189,042563603366,Field Day,Instant Oatmeal Variety Pack,Canned Goods,bagChip8,34.4,0.294
+FD19,042563604042,Field Day,Organic Canned Tomato Paste,Canned Goods,can5,27.0,0.253
 FD190,042563604837,Field Day,Chili Powder [UNFI-CARLISLE #2520575],Canned Goods,spice,35.0,0.281
 FD191,17773744,Field Day,Instant Oatmeal Original,Canned Goods,bagChip8,24.1,0.306
 FD192,10198926,Field Day,Diced Peaches & Pears 6/,Canned Goods,can5,32.0,0.282
-FD193,25347586,Field Day,Green Split Peas,Canned Goods,can15,26.6,0.287
+FD193,042563604738,Field Day,Green Split Peas,Canned Goods,can15,26.6,0.287
 FD194,042563604936,Field Day,Cumin [UNFI-CARLISLE #2520674],Canned Goods,spice,27.1,0.285
-FD195,10531495,Field Day,Brown Rice Penne,Canned Goods,bagChip8,30.4,0.278
+FD195,042563601188,Field Day,Brown Rice Penne,Canned Goods,bagChip8,30.4,0.278
 FD196,25884401,Field Day,Ground Coffee - Sumatra,Canned Goods,can12std,18.3,0.247
-FD197,10531075,Field Day,Brown Rice Spaghetti,Canned Goods,bagChip8,33.7,0.264
-FD198,17088909,Field Day,Black Bean & Corn,Canned Goods,can15,16.3,0.249
+FD197,042563601140,Field Day,Brown Rice Spaghetti,Canned Goods,bagChip8,33.7,0.264
+FD198,042563603243,Field Day,Black Bean & Corn,Canned Goods,can15,16.3,0.249
 FD199,042563604820,Field Day,Onion Powder [UNFI-CARLISLE #2520567],Canned Goods,spice,34.4,0.254
-FD20,042563600204,Field Day,Organic Canned Diced Tomato No Salt,Canned Goods,bag16,29.8,0.264
-FD200,06421731,Field Day,Sea Salt Mediterranean Coarse,Canned Goods,bag24,18.5,0.269
+FD20,042563604004,Field Day,Organic Canned Diced Tomato No Salt,Canned Goods,bag16,29.8,0.264
+FD200,042563600839,Field Day,Sea Salt Mediterranean Coarse,Canned Goods,bag24,18.5,0.269
 FD201,25954036,Field Day,Dried Sweetened Cranberries,Canned Goods,can5,16.5,0.29
-FD202,30300958,Field Day,Hemp Hearts,Canned Goods,pouch10,22.7,0.27
+FD202,042563606206,Field Day,Hemp Hearts,Canned Goods,pouch10,22.7,0.27
 FD203,05800018,Field Day,Sweet Peas,Canned Goods,can15,31.5,0.253
-FD204,28098799,Field Day,Whole Wheat Flour,Canned Goods,flour5,18.3,0.308
+FD204,042563605834,Field Day,Whole Wheat Flour,Canned Goods,flour5,18.3,0.308
 FD205,17773829,Field Day,Instant Oatmeal Maple Brn Sugar,Canned Goods,bagChip8,24.0,0.275
 FD206,25372984,Field Day,Classic Sweet Relish,Canned Goods,can15,34.3,0.29
 FD207,10531648,Field Day,Brown Rice Elbow,Canned Goods,bagChip8,26.9,0.287
 FD208,30287761,Field Day,Shredded Has Browns,Canned Goods,can28,35.5,0.299
 FD209,26543901,Field Day,Turbinado Sugar,Canned Goods,bag24,22.7,0.268
-FD21,042563600211,Field Day,Canned Tuna Wild Caught Chunk Light Skipjack Salted,Canned Goods,can5,15.8,0.31
+FD21,042563604103,Field Day,Canned Tuna Wild Caught Chunk Light Skipjack Salted,Canned Goods,can5,15.8,0.31
 FD210,25801576,Field Day,Flakes Coconut Unsweetened,Canned Goods,can5,18.7,0.314
 FD211,25347661,Field Day,Black Beans,Canned Goods,can15,29.1,0.303
 FD212,17100526,Field Day,White Cheddar Mac & Cheese,Pasta,can5,26.0,0.282
@@ -834,30 +834,30 @@ FD214,08529053,Field Day,Jalapeno Lime Hot,Canned Goods,can15,35.2,0.265
 FD215,11912125,Field Day,Blueberry Fruit & Grain 6/,Canned Goods,bagPop3,30.4,0.283
 FD216,25884166,Field Day,Ground Coffee - Columbian,Canned Goods,can12std,33.0,0.302
 FD217,11910558,Field Day,Apple Cinnamon Fruit & Grain 6/,Canned Goods,spice,20.5,0.292
-FD218,17101448,Field Day,Mild Cheddar Shells Mac & Cheese,Pasta,can12std,20.0,0.288
+FD218,042563603007,Field Day,Mild Cheddar Shells Mac & Cheese,Pasta,can12std,20.0,0.288
 FD219,05888061,Field Day,Black Refried Vegetarian,Canned Goods,can15,24.3,0.276
-FD22,042563600228,Field Day,Canned Tuna Wild Caught Albacore No Salt,Canned Goods,can5,23.5,0.261
-FD220,30287501,Field Day,Crinkle Cut Fries,Canned Goods,can28,28.3,0.276
+FD22,042563604134,Field Day,Canned Tuna Wild Caught Albacore No Salt,Canned Goods,can5,23.5,0.261
+FD220,042563606244,Field Day,Crinkle Cut Fries,Canned Goods,can28,28.3,0.276
 FD221,12348305,Field Day,Butter 12/,Canned Goods,can5,17.6,0.295
 FD223,16303911,Field Day,Mixed Berry,Canned Goods,can15,29.8,0.3
-FD224,10531150,Field Day,Brown Rice Fusilli,Canned Goods,bagChip8,28.8,0.296
-FD225,25801323,Field Day,Sugar Coconut,Canned Goods,bag16,19.0,0.304
+FD224,042563601171,Field Day,Brown Rice Fusilli,Canned Goods,bagChip8,28.8,0.296
+FD225,042563605056,Field Day,Sugar Coconut,Canned Goods,bag16,19.0,0.304
 FD226,30287686,Field Day,Shoestring Cut Fries,Canned Goods,can28,20.5,0.307
-FD227,17870351,Field Day,Ranchero Chili Beans,Canned Goods,can15,31.3,0.295
+FD227,042563603632,Field Day,Ranchero Chili Beans,Canned Goods,can15,31.3,0.295
 FD228,29716876,Field Day,3 Bean Blend Kidny Pinto Black,Canned Goods,can15,20.1,0.283
 FD229,16299894,Field Day,Raspberry,Canned Goods,can15,23.2,0.298
-FD23,042563600235,Field Day,Wild Pink Salmon Salted,Canned Goods,can5,25.9,0.28
+FD23,042563606275,Field Day,Wild Pink Salmon Salted,Canned Goods,can5,25.9,0.28
 FD230,17951371,Field Day,Sparkling Water Berry 4/,Beverages,can12std,32.1,0.254
 FD231,17100786,Field Day,Mild Cheddar Mac & Cheese,Pasta,can5,31.6,0.286
-FD232,21072253,Field Day,Yellow Mustard,Canned Goods,bottle8,23.3,0.25
-FD233,18544701,Field Day,Granola Cinnamon Flax,Canned Goods,pouch10,16.5,0.253
+FD232,042563604080,Field Day,Yellow Mustard,Canned Goods,bottle8,23.3,0.25
+FD233,042563603731,Field Day,Granola Cinnamon Flax,Canned Goods,pouch10,16.5,0.253
 FD234,11912385,Field Day,Mixed Berry Fruit & Grain 6/,Canned Goods,bagPop3,19.1,0.283
 FD235,30298576,Field Day,Smooth & Unsalted Tahini,Canned Goods,bag16,18.7,0.269
 FD236,17951456,Field Day,Sparkling Water Orange 4/,Beverages,can12std,23.5,0.288
 FD237,03412978,Field Day,Green Beans Cut,Canned Goods,can15,18.8,0.266
-FD238,18818383,Field Day,Diced Tomatoes,Canned Goods,can28,23.2,0.28
-FD239,18818468,Field Day,Tomato Sauce,Canned Goods,bottle12,34.8,0.307
-FD24,042563600242,Field Day,Wild Pink Salmon Unsalted,Canned Goods,can5,35.5,0.286
+FD238,042563604028,Field Day,Diced Tomatoes,Canned Goods,can28,23.2,0.28
+FD239,042563604035,Field Day,Tomato Sauce,Canned Goods,bottle12,34.8,0.307
+FD24,042563606282,Field Day,Wild Pink Salmon Unsalted,Canned Goods,can5,35.5,0.286
 FD240,25347418,Field Day,Lentils,Canned Goods,bag16,36.3,0.307
 FD241,17920278,Field Day,Evoo Cooking Spray,Canned Goods,bottle5,18.1,0.288
 FD242,05887569,Field Day,Vegetarian Refried,Canned Goods,can15,34.4,0.306
@@ -866,63 +866,63 @@ FD244,16303676,Field Day,Strawberry,Canned Goods,can15,17.3,0.295
 FD245,06446093,Field Day,Linguine Traditional,Canned Goods,can15,18.7,0.308
 FD246,28491569,Field Day,Coconut Cream,Canned Goods,can15,35.8,0.263
 FD247,12788118,Field Day,Natural Baked House,Canned Goods,can15,29.4,0.258
-FD248,18818208,Field Day,Diced Tomatoes No Salt Added,Canned Goods,bagChip8,17.3,0.252
+FD248,042563604004,Field Day,Diced Tomatoes No Salt Added,Canned Goods,bagChip8,17.3,0.252
 FD249,24693103,Field Day,Cereal Honey Nut O S,Canned Goods,can15,24.1,0.262
-FD25,042563600259,Field Day,Organic Chicken Broth,Soups,cartonSoup,24.1,0.247
+FD25,042563606589,Field Day,Organic Chicken Broth,Soups,cartonSoup,24.1,0.247
 FD250,28098614,Field Day,Gf Almond Flour,Canned Goods,bag16,25.0,0.268
 FD251,17951111,Field Day,Sparkling Water Grapefruit 4/,Beverages,can12std,24.2,0.299
-FD252,20419943,Field Day,Skipjack Tuna Chunk Light Salt,Canned Goods,can5,31.2,0.288
+FD252,042563604110,Field Day,Skipjack Tuna Chunk Light Salt,Canned Goods,can5,31.2,0.288
 FD253,06451011,Field Day,Capellini Angel Hair,Canned Goods,can15,22.9,0.25
 FD254,11911968,Field Day,Strawberry Fruit & Grain 6/,Canned Goods,bagPop3,23.7,0.27
 FD255,18818123,Field Day,Crushed Tomatoes W/Basil,Canned Goods,can28,35.4,0.263
 FD256,01517538,Field Day,Stoneground Wheat,Canned Goods,can12std,29.5,0.29
-FD257,18544473,Field Day,Granola Vanilla Blueberry,Canned Goods,can12std,34.2,0.261
-FD258,26305073,Field Day,Powdered Sugar,Canned Goods,bag16,33.9,0.295
+FD257,042563603724,Field Day,Granola Vanilla Blueberry,Canned Goods,can12std,34.2,0.261
+FD258,042563605087,Field Day,Powdered Sugar,Canned Goods,bag16,33.9,0.295
 FD259,29183326,Field Day,Roasted Vegetables Pizza,Canned Goods,can15,35.9,0.312
-FD26,042563600266,Field Day,Organic Chicken Broth Low Sodium,Soups,cartonSoup,20.8,0.285
+FD26,042563606596,Field Day,Organic Chicken Broth Low Sodium,Soups,cartonSoup,20.8,0.285
 FD260,18165869,Field Day,Original Apple Sauce 18/,Canned Goods,jar4,18.4,0.283
 FD261,29183401,Field Day,Feta Tomato And Spinach Pizza,Canned Goods,can12std,24.5,0.27
 FD262,12787388,Field Day,Toasted Wheat Squares,Canned Goods,can5,31.6,0.254
-FD263,18167276,Field Day,Expeller Pressed Coconut Oil,Canned Goods,bottle12,35.6,0.251
+FD263,042563603854,Field Day,Expeller Pressed Coconut Oil,Canned Goods,bottle12,35.6,0.251
 FD264,16300781,Field Day,Toasted O S Wg,Canned Goods,can15,27.8,0.275
 FD265,06459291,Field Day,Penne Rigate Traditional,Canned Goods,can15,25.6,0.304
 FD266,25797534,Field Day,Vanilla Extract,Canned Goods,bottle2,26.7,0.269
-FD267,08528063,Field Day,Tomato Cilantro Medium,Canned Goods,can15,31.1,0.292
-FD268,25347258,Field Day,Long Grain Brown Rice,Canned Goods,bag32,24.1,0.29
-FD269,18016468,Field Day,Light Unsweetened Coconut Milk,Canned Goods,can15,34.3,0.305
-FD27,042563600273,Field Day,Organic Beef Broth,Soups,cartonSoup,21.8,0.274
-FD270,09097544,Field Day,Apple Cider Vinegar,Canned Goods,bottle32,28.1,0.254
+FD267,042563600860,Field Day,Tomato Cilantro Medium,Canned Goods,can15,31.1,0.292
+FD268,042563604707,Field Day,Long Grain Brown Rice,Canned Goods,bag32,24.1,0.29
+FD269,042563603588,Field Day,Light Unsweetened Coconut Milk,Canned Goods,can15,34.3,0.305
+FD27,042563606602,Field Day,Organic Beef Broth,Soups,cartonSoup,21.8,0.274
+FD270,042563601096,Field Day,Apple Cider Vinegar,Canned Goods,bottle32,28.1,0.254
 FD271,06437756,Field Day,Elbow Macaroni Traditional,Canned Goods,can15,18.3,0.273
 FD273,29183241,Field Day,3 Cheese Pizza,Canned Goods,can12std,23.5,0.288
-FD274,26304991,Field Day,Light Brown Sugar,Canned Goods,bag24,31.6,0.277
+FD274,042563605070,Field Day,Light Brown Sugar,Canned Goods,bag24,31.6,0.277
 FD275,23365438,Field Day,Unrefined Cnut Oil/Cold Pressd,Canned Goods,bottle12,36.2,0.262
-FD276,08532671,Field Day,Roasted Garlic,Canned Goods,can15,28.0,0.257
+FD276,042563600884,Field Day,Roasted Garlic,Canned Goods,can15,28.0,0.257
 FD277,29008353,Field Day,Mini Rod Pretzels,Canned Goods,can12std,31.0,0.285
 FD278,32594706,Field Day,Cranberry,Canned Goods,can28,24.4,0.26
-FD279,08526083,Field Day,Garlic Cilantro Mild,Canned Goods,can15,16.8,0.302
-FD28,042563600280,Field Day,Organic Vegetable Broth,Soups,cartonSoup,35.5,0.298
+FD279,042563600853,Field Day,Garlic Cilantro Mild,Canned Goods,can15,16.8,0.302
+FD28,042563606619,Field Day,Organic Vegetable Broth,Soups,cartonSoup,35.5,0.298
 FD280,10532713,Field Day,Olives Green Pitted Med Ripe,Canned Goods,jar8,31.6,0.313
 FD281,20420260,Field Day,Skipjack Tuna Chunklight No Salt,Canned Goods,can5,19.4,0.29
-FD282,18544138,Field Day,Granola Honey Oat,Canned Goods,bagChip8,28.1,0.278
-FD283,18050011,Field Day,Raw Wildflower Honey,Canned Goods,can15,18.8,0.293
+FD282,042563603717,Field Day,Granola Honey Oat,Canned Goods,bagChip8,28.1,0.278
+FD283,042563603755,Field Day,Raw Wildflower Honey,Canned Goods,can15,18.8,0.293
 FD284,28302551,Field Day,Marinara Pasta Sauce,Pasta Sauce,bottle24,16.9,0.268
 FD285,06441203,Field Day,Spaghetti Traditional,Canned Goods,can15,28.6,0.27
 FD286,20420758,Field Day,Skip White Albacore Tuna Salt,Canned Goods,can5,26.8,0.273
-FD287,18818536,Field Day,Tomato Paste,Canned Goods,can5,24.9,0.299
+FD287,042563604042,Field Day,Tomato Paste,Canned Goods,can5,24.9,0.299
 FD288,06459031,Field Day,Fusilli Traditional,Canned Goods,can15,34.9,0.292
 FD289,27387221,Field Day,Pinto,Canned Goods,can15,21.5,0.264
-FD29,042563600297,Field Day,Organic Chicken Stock,Soups,cartonSoup,33.2,0.303
-FD290,28302483,Field Day,Roasted Garlic Pasta Sauce,Pasta Sauce,bottle24,18.1,0.298
-FD291,25347173,Field Day,Indian Basmati White Rice,Canned Goods,bag32,28.2,0.296
-FD292,25347333,Field Day,Long Grain White Rice,Canned Goods,bag32,23.8,0.307
-FD293,10532898,Field Day,Black Sliced Ripe,Canned Goods,can5,28.0,0.271
+FD29,042563606633,Field Day,Organic Chicken Stock,Soups,cartonSoup,33.2,0.303
+FD290,042563605926,Field Day,Roasted Garlic Pasta Sauce,Pasta Sauce,bottle24,18.1,0.298
+FD291,042563604691,Field Day,Indian Basmati White Rice,Canned Goods,bag32,28.2,0.296
+FD292,042563604714,Field Day,Long Grain White Rice,Canned Goods,bag32,23.8,0.307
+FD293,042563601997,Field Day,Black Sliced Ripe,Canned Goods,can5,28.0,0.271
 FD294,28302223,Field Day,Tomato Basil Pasta Sauce,Pasta Sauce,bottle24,19.4,0.302
 FD295,29069231,Field Day,Avocado Oil Refined,Canned Goods,bottle17,32.3,0.284
 FD296,25908183,Field Day,Sweet Corn Whole Kernel,Canned Goods,can15,34.2,0.28
 FD297,29008278,Field Day,Skinny Stick Pretzels,Canned Goods,can12std,28.6,0.293
 FD298,10532485,Field Day,Olives Black Pitted Medium Ripe,Canned Goods,jar8,16.1,0.305
 FD299,20420918,Field Day,Skip White Albacore Tuna No Salt,Canned Goods,can5,28.8,0.299
-FD30,042563600303,Field Day,Organic Chicken Bone Broth,Soups,cartonSoup,25.2,0.287
+FD30,042563606640,Field Day,Organic Chicken Bone Broth,Soups,cartonSoup,25.2,0.287
 FD300,01829983,Field Day,Water,Canned Goods,can5,34.3,0.266
 FD301,18049398,Field Day,Raw Wildflower Honey Sqz Bottle,Canned Goods,can12std,17.0,0.306
 FD302,25193046,Field Day,Blue Corn,Canned Goods,can12std,35.8,0.263
@@ -930,86 +930,86 @@ FD304,25193121,Field Day,Yellow Corn,Canned Goods,can12std,22.5,0.276
 FD305,29008193,Field Day,Mini Twist Pretzels,Canned Goods,can12std,25.5,0.288
 FD306,26304816,Field Day,Cane Sugar,Canned Goods,bag24,20.6,0.304
 FD307,28531258,Field Day,Apple Juice,Canned Goods,can66,25.9,0.285
-FD308,25347098,Field Day,Thai Jasmine White Rice,Canned Goods,bag32,26.7,0.249
+FD308,042563604684,Field Day,Thai Jasmine White Rice,Canned Goods,bag32,26.7,0.249
 FD309,01829648,Field Day,Golden Round,Canned Goods,can12std,20.4,0.27
-FD31,042563600310,Field Day,Organic Chicken Noodle Soup,Soups,cartonSoup,28.7,0.291
+FD31,042563607142,Field Day,Organic Chicken Noodle Soup,Soups,cartonSoup,28.7,0.291
 FD310,18166934,Field Day,Original Apple Sauce,Canned Goods,jar24,32.3,0.254
 FD311,25794496,Field Day,Pure Pumpkin,Canned Goods,can15,20.2,0.282
 FD312,27578704,Field Day,Strawberries,Canned Goods,can28,24.3,0.291
 FD313,17857161,Field Day,Canola,Canned Goods,can28,19.2,0.289
 FD314,27387719,Field Day,Cannellini,Canned Goods,can15,24.2,0.292
-FD315,18016383,Field Day,Classic Unsweetened Coconut Milk,Canned Goods,can15,16.3,0.299
+FD315,042563603571,Field Day,Classic Unsweetened Coconut Milk,Canned Goods,can15,16.3,0.299
 FD316,27578629,Field Day,Blueberries,Canned Goods,can28,35.2,0.252
 FD317,27387481,Field Day,Garbanzo,Canned Goods,can15,34.6,0.283
 FD318,05885664,Field Day,Black,Canned Goods,can15,29.3,0.252
-FD32,042563600327,Field Day,Organic Tomato Basil Soup,Soups,cartonSoup,25.1,0.261
+FD32,042563607166,Field Day,Organic Tomato Basil Soup,Soups,cartonSoup,25.1,0.261
 FD33,042563600334,Field Day,Organic Lentil Soup,Soups,cartonSoup,20.1,0.256
 FD34,042563600341,Field Day,Organic Spaghetti Pasta,Pasta,box16,16.6,0.282
-FD35,042563600358,Field Day,Organic Penne Rigate Pasta,Pasta,box16,13.7,0.278
-FD36,042563600365,Field Day,Organic Fusilli Pasta,Pasta,box16,7.8,0.293
-FD37,042563600372,Field Day,Organic Elbow Pasta,Pasta,box16,16.7,0.271
+FD35,042563600112,Field Day,Organic Penne Rigate Pasta,Pasta,box16,13.7,0.278
+FD36,042563600105,Field Day,Organic Fusilli Pasta,Pasta,box16,7.8,0.293
+FD37,042563600051,Field Day,Organic Elbow Pasta,Pasta,box16,16.7,0.271
 FD38,042563600389,Field Day,Organic Linguine Pasta,Pasta,box16,7.1,0.28
-FD39,042563600396,Field Day,Organic Capellini Angel Hair Pasta,Pasta,box16,15.5,0.265
-FD40,042563600402,Field Day,Organic GF Brown Rice Spaghetti,Pasta,box14,10.1,0.318
-FD41,042563600419,Field Day,Organic GF Brown Rice Penne,Pasta,box14,16.1,0.304
-FD42,042563600426,Field Day,Organic GF Brown Rice Fusilli,Pasta,box14,15.9,0.323
-FD43,042563600433,Field Day,Organic GF Brown Rice Elbow Pasta,Pasta,box14,7.6,0.269
-FD44,042563600440,Field Day,Organic GF Brown Rice & Quinoa Spaghetti,Pasta,box14,16.0,0.267
-FD45,042563600457,Field Day,Organic Mild Cheddar Macaroni & Cheese,Pasta,box6,6.6,0.265
-FD46,042563600464,Field Day,Organic White Cheddar Macaroni & Cheese,Pasta,box6,11.9,0.284
-FD47,042563600471,Field Day,Organic Mild Cheddar Shells & Cheese,Pasta,box14,13.9,0.268
-FD48,042563600488,Field Day,Organic Marinara Sauce,Pasta Sauce,bottle24,11.3,0.321
-FD49,042563600495,Field Day,Organic Roasted Garlic Sauce,Pasta Sauce,bottle24,17.4,0.352
-FD50,042563600501,Field Day,Organic Italian Herb Sauce,Pasta Sauce,bottle24,17.8,0.284
-FD51,042563600518,Field Day,Organic GF Tomato Basil Sauce,Pasta Sauce,bottle24,13.1,0.311
-FD52,042563600525,Field Day,Organic GF Spicy Arrabbiata Sauce,Pasta Sauce,bottle24,14.1,0.316
-FD53,042563600532,Field Day,Organic GF Pizza Sauce,Pasta Sauce,bottle17,14.3,0.288
-FD54,042563600549,Field Day,Organic Double Fire Roasted Salsa,Salsa,jar24,13.4,0.37
-FD55,042563600556,Field Day,Organic Black Bean & Corn Salsa,Salsa,jar24,21.9,0.354
-FD56,042563600563,Field Day,Organic Tomato Cilantro Salsa,Salsa,jar24,24.1,0.338
-FD57,042563600570,Field Day,Organic Garlic Cilantro Salsa,Salsa,jar24,24.4,0.349
-FD58,042563600587,Field Day,Organic Jalapeno Lime Salsa,Salsa,jar24,20.3,0.324
-FD59,042563600594,Field Day,Organic Blue Corn Tortilla Chips,Snacks,bagChip12,28.5,0.304
-FD60,042563600600,Field Day,Organic Yellow Corn Tortilla Chips,Snacks,bagChip12,25.7,0.332
-FD61,042563600617,Field Day,Organic Corn Chip Scoops,Snacks,bagChip12,41.0,0.356
-FD62,042563600624,Field Day,Sea Salt Veggie Straws,Snacks,bagChip8,24.3,0.335
-FD63,042563600631,Field Day,Sea Salt Baked Pita Chips,Snacks,bagChip8,46.3,0.324
-FD64,042563600648,Field Day,Peanut Butter Filled Pretzels,Snacks,jar16,31.9,0.343
-FD65,042563600655,Field Day,Almond Butter Filled Pretzels,Snacks,jar13,33.5,0.331
+FD39,042563600099,Field Day,Organic Capellini Angel Hair Pasta,Pasta,box16,15.5,0.265
+FD40,042563601140,Field Day,Organic GF Brown Rice Spaghetti,Pasta,box14,10.1,0.318
+FD41,042563601188,Field Day,Organic GF Brown Rice Penne,Pasta,box14,16.1,0.304
+FD42,042563601171,Field Day,Organic GF Brown Rice Fusilli,Pasta,box14,15.9,0.323
+FD43,042563601195,Field Day,Organic GF Brown Rice Elbow Pasta,Pasta,box14,7.6,0.269
+FD44,042563603106,Field Day,Organic GF Brown Rice & Quinoa Spaghetti,Pasta,box14,16.0,0.267
+FD45,042563602994,Field Day,Organic Mild Cheddar Macaroni & Cheese,Pasta,box6,6.6,0.265
+FD46,042563602987,Field Day,Organic White Cheddar Macaroni & Cheese,Pasta,box6,11.9,0.284
+FD47,042563603007,Field Day,Organic Mild Cheddar Shells & Cheese,Pasta,box14,13.9,0.268
+FD48,042563605933,Field Day,Organic Marinara Sauce,Pasta Sauce,bottle24,11.3,0.321
+FD49,042563605926,Field Day,Organic Roasted Garlic Sauce,Pasta Sauce,bottle24,17.4,0.352
+FD50,042563605919,Field Day,Organic Italian Herb Sauce,Pasta Sauce,bottle24,17.8,0.284
+FD51,042563605902,Field Day,Organic GF Tomato Basil Sauce,Pasta Sauce,bottle24,13.1,0.311
+FD52,042563605964,Field Day,Organic GF Spicy Arrabbiata Sauce,Pasta Sauce,bottle24,14.1,0.316
+FD53,042563606565,Field Day,Organic GF Pizza Sauce,Pasta Sauce,bottle17,14.3,0.288
+FD54,042563603250,Field Day,Organic Double Fire Roasted Salsa,Salsa,jar24,13.4,0.37
+FD55,042563603243,Field Day,Organic Black Bean & Corn Salsa,Salsa,jar24,21.9,0.354
+FD56,042563600860,Field Day,Organic Tomato Cilantro Salsa,Salsa,jar24,24.1,0.338
+FD57,042563600853,Field Day,Organic Garlic Cilantro Salsa,Salsa,jar24,24.4,0.349
+FD58,042563600877,Field Day,Organic Jalapeno Lime Salsa,Salsa,jar24,20.3,0.324
+FD59,042563604622,Field Day,Organic Blue Corn Tortilla Chips,Snacks,bagChip12,28.5,0.304
+FD60,042563604639,Field Day,Organic Yellow Corn Tortilla Chips,Snacks,bagChip12,25.7,0.332
+FD61,042563606688,Field Day,Organic Corn Chip Scoops,Snacks,bagChip12,41.0,0.356
+FD62,042563606671,Field Day,Sea Salt Veggie Straws,Snacks,bagChip8,24.3,0.335
+FD63,042563606664,Field Day,Sea Salt Baked Pita Chips,Snacks,bagChip8,46.3,0.324
+FD64,042563606022,Field Day,Peanut Butter Filled Pretzels,Snacks,jar16,31.9,0.343
+FD65,042563606022,Field Day,Almond Butter Filled Pretzels,Snacks,jar13,33.5,0.331
 FD66,042563600662,Field Day,Organic Mini Twist Pretzels,Snacks,bag9,27.8,0.331
 FD67,042563600679,Field Day,Organic Skinny Stick Pretzels,Snacks,bag9,26.9,0.344
 FD68,042563600686,Field Day,Organic Mini Rod Pretzels,Snacks,bag9,35.3,0.301
-FD69,042563600693,Field Day,Organic Golden Round Crackers,Crackers,boxCracker,23.3,0.33
-FD70,042563600709,Field Day,Organic Toasted Wheat Square Crackers,Crackers,boxCracker,10.9,0.336
-FD71,042563600716,Field Day,Bite Sized Cracked Wheat Crackers,Crackers,boxCracker,18.2,0.339
-FD72,042563600723,Field Day,Traditional Water Crackers,Crackers,boxCracker,15.7,0.311
-FD73,042563600730,Field Day,Baked House Crackers,Crackers,box16,20.5,0.33
-FD74,042563600747,Field Day,Saltine Crackers,Crackers,box16,12.1,0.324
-FD75,042563600754,Field Day,Non-GMO Vanilla Creme Cookies,Cookies,boxCookie,17.9,0.348
-FD76,042563600761,Field Day,Non-GMO Chocolate Vanilla Creme Cookies,Cookies,boxCookie,13.5,0.36
-FD77,042563600778,Field Day,Maple Creme Sandwich Cookies,Cookies,boxCookie,9.8,0.323
-FD78,042563600785,Field Day,Organic Vanilla Animal Cookies,Cookies,boxCookie,15.1,0.366
-FD79,042563600792,Field Day,Organic Chocolate Animal Cookies,Cookies,boxCookie,17.7,0.348
-FD80,042563600808,Field Day,Organic Raisin Bran Cereal,Cereal,cereal15,25.2,0.285
-FD81,042563600815,Field Day,Organic Corn Flakes Cereal,Cereal,cereal12,13.4,0.299
+FD69,042563600204,Field Day,Organic Golden Round Crackers,Crackers,boxCracker,23.3,0.33
+FD70,042563602666,Field Day,Organic Toasted Wheat Square Crackers,Crackers,boxCracker,10.9,0.336
+FD71,042563600228,Field Day,Bite Sized Cracked Wheat Crackers,Crackers,boxCracker,18.2,0.339
+FD72,042563600211,Field Day,Traditional Water Crackers,Crackers,boxCracker,15.7,0.311
+FD73,042563602673,Field Day,Baked House Crackers,Crackers,box16,20.5,0.33
+FD74,042563606060,Field Day,Saltine Crackers,Crackers,box16,12.1,0.324
+FD75,042563606497,Field Day,Non-GMO Vanilla Creme Cookies,Cookies,boxCookie,17.9,0.348
+FD76,042563606480,Field Day,Non-GMO Chocolate Vanilla Creme Cookies,Cookies,boxCookie,13.5,0.36
+FD77,042563607470,Field Day,Maple Creme Sandwich Cookies,Cookies,boxCookie,9.8,0.323
+FD78,042563606503,Field Day,Organic Vanilla Animal Cookies,Cookies,boxCookie,15.1,0.366
+FD79,042563606510,Field Day,Organic Chocolate Animal Cookies,Cookies,boxCookie,17.7,0.348
+FD80,042563607401,Field Day,Organic Raisin Bran Cereal,Cereal,cereal15,25.2,0.285
+FD81,042563607432,Field Day,Organic Corn Flakes Cereal,Cereal,cereal12,13.4,0.299
 FD82,042563600822,Field Day,Organic Frosted Flakes Cereal,Cereal,cereal15,21.6,0.291
-FD83,042563600839,Field Day,Organic Bran Flakes Cereal,Cereal,cereal12,22.6,0.333
-FD84,042563600846,Field Day,Organic Toasted O's Whole Grain Cereal,Cereal,cereal15,15.1,0.333
-FD85,042563600853,Field Day,Organic Cinnamon Toast Cereal,Cereal,cereal10,15.4,0.269
+FD83,042563607418,Field Day,Organic Bran Flakes Cereal,Cereal,cereal12,22.6,0.333
+FD84,042563602871,Field Day,Organic Toasted O's Whole Grain Cereal,Cereal,cereal15,15.1,0.333
+FD85,042563607425,Field Day,Organic Cinnamon Toast Cereal,Cereal,cereal10,15.4,0.269
 FD86,042563600860,Field Day,Whole Grain Honey Nut O's Cereal,Cereal,cereal15,15.5,0.282
-FD87,042563600877,Field Day,Organic GF Instant Oatmeal Maple Brown Sugar,Cereal,cereal10,15.7,0.269
-FD88,042563600884,Field Day,Organic GF Instant Oatmeal Apple Cinnamon,Cereal,cereal10,13.2,0.309
-FD89,042563600891,Field Day,Organic All Purpose Flour,Baking,flour5,5.7,0.312
-FD90,042563600907,Field Day,Organic Whole Wheat Flour,Baking,flour5,10.4,0.306
-FD91,042563600914,Field Day,Gluten Free Almond Flour,Baking,bag16,6.7,0.306
-FD92,042563600921,Field Day,Organic Coconut Flour,Baking,bag16,7.7,0.268
-FD93,042563600938,Field Day,Organic Coconut Sugar,Baking,bag16,6.6,0.336
-FD94,042563600945,Field Day,Organic Semi Sweet Chocolate Chips,Baking,bagChip8,7.1,0.328
-FD95,042563600952,Field Day,Organic Raw Cane Sugar,Baking,bag24,12.7,0.285
-FD96,042563600969,Field Day,Baking Soda,Baking,box16,11.2,0.299
-FD97,042563600976,Field Day,Baking Powder,Baking,bagChip8,7.1,0.272
-FD98,042563600983,Field Day,Organic Brown Long Grain Rice,Rice & Grains,bag32,8.1,0.32
-FD99,042563600990,Field Day,Organic Thai Jasmine White Rice,Rice & Grains,bag32,8.8,0.313
+FD87,042563603397,Field Day,Organic GF Instant Oatmeal Maple Brown Sugar,Cereal,cereal10,15.7,0.269
+FD88,042563603373,Field Day,Organic GF Instant Oatmeal Apple Cinnamon,Cereal,cereal10,13.2,0.309
+FD89,042563605100,Field Day,Organic All Purpose Flour,Baking,flour5,5.7,0.312
+FD90,042563605834,Field Day,Organic Whole Wheat Flour,Baking,flour5,10.4,0.306
+FD91,042563605827,Field Day,Gluten Free Almond Flour,Baking,bag16,6.7,0.306
+FD92,042563605117,Field Day,Organic Coconut Flour,Baking,bag16,7.7,0.268
+FD93,042563605056,Field Day,Organic Coconut Sugar,Baking,bag16,6.6,0.336
+FD94,042563606930,Field Day,Organic Semi Sweet Chocolate Chips,Baking,bagChip8,7.1,0.328
+FD95,042563605049,Field Day,Organic Raw Cane Sugar,Baking,bag24,12.7,0.285
+FD96,042563605858,Field Day,Baking Soda,Baking,box16,11.2,0.299
+FD97,042563605865,Field Day,Baking Powder,Baking,bagChip8,7.1,0.272
+FD98,042563604707,Field Day,Organic Brown Long Grain Rice,Rice & Grains,bag32,8.1,0.32
+FD99,042563604684,Field Day,Organic Thai Jasmine White Rice,Rice & Grains,bag32,8.8,0.313
 FLA001,936150020912,Flackers,Flackers Organic Flax Seed Crackers - Sea Salt,Snacks,boxCracker,18.5,0.324
 FLA002,000169219282,Flackers,Flax Seed plant-based organic crackers,Crackers,boxCracker,6.7,0.342
 FLA003,000533244360,Flackers,Flax Seed Sea Salt plant-based organic crackers,Crackers,boxCracker,7.8,0.327
