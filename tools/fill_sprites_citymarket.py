@@ -1,3 +1,4 @@
+# ruff: noqa
 """Fill missing sprites from CityMarket listings, matched on description."""
 
 from __future__ import annotations

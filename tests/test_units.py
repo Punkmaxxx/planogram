@@ -1,4 +1,6 @@
-from hypothesis import given, strategies as st
+# ruff: noqa: ANN001, ANN002, ANN003, ANN201, E501, E701, E702
+from hypothesis import given
+from hypothesis import strategies as st
 
 from planogram.units import depth_used, extent, in_eye_band, total_units, units_deep
 
@@ -26,3 +28,14 @@ def test_more_depth_never_lowers_capacity(depth, product, f, s):
     base = units_deep(depth, product)
     assert units_deep(depth + 50, product) >= base
     assert total_units(f, base, s) == f * base * s
+
+
+def test_side_swaps_width_and_depth():
+    assert extent("side", 80, 40) == 40
+    assert depth_used("side", 80, 40) == 80
+
+
+def test_top_stack_keeps_the_front_footprint():
+    assert extent("top_stack", 80, 40) == extent("front", 80, 40)
+    assert depth_used("top_stack", 80, 40) == 0
+    assert units_deep(450, 0, "top_stack") == 1

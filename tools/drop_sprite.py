@@ -1,3 +1,4 @@
+# ruff: noqa
 """Delete sprites whose provenance URL matches, plus any file with identical bytes."""
 
 from __future__ import annotations

@@ -1,7 +1,8 @@
+# ruff: noqa
 """Fetch a per-product sprite from image search.
 
-DuckDuckGo image JSON with retry/backoff; Bing async as a ranked fallback. Takes the
-first candidate that decodes and passes size/shape checks, saves WebP, registers it.
+DuckDuckGo image JSON with retry/backoff. Takes the first candidate that decodes
+and passes size/shape checks, saves WebP, registers it.
 Provenance goes to _targeted.json so bad picks can be traced and redone.
 """
 
@@ -58,18 +59,6 @@ def search_ddg(query: str) -> list[str]:
     except json.JSONDecodeError:
         return []
     return [r.get("image") for r in data.get("results", []) if r.get("image")]
-
-
-def search_bing(query: str) -> list[str]:
-    html = get("https://www.bing.com/images/async?q=" + urllib.parse.quote(query)
-               + "&first=1&count=35&mmasync=1",
-               referer="https://www.bing.com/images/").decode("utf-8", "replace")
-    urls = []
-    for raw in re.findall(r'murl(?:&quot;|\\?")\s*:\s*(?:&quot;|\\?")(.*?)(?:&quot;|\\?")', html):
-        u = raw.replace("\\/", "/").replace("&amp;", "&")
-        if u.startswith("http"):
-            urls.append(u)
-    return rank(urls)
 
 
 def rank(urls: list[str]) -> list[str]:

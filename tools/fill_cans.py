@@ -1,3 +1,4 @@
+# ruff: noqa
 """Copy a donor can image onto products matching a description, dimensions or brand."""
 import argparse, json, shutil, sqlite3
 from pathlib import Path

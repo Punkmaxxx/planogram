@@ -1,3 +1,4 @@
+# ruff: noqa: ANN001, ANN002, ANN003, ANN201, E501, E701, E702
 from planogram.rules import PlacementView, Rule, evaluate, has_hard
 
 CTX = dict(shelf_elevation_mm=800, shelf_width_mm=1200, shelf_load_g=20_000, current_load_g=1000)

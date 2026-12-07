@@ -20,6 +20,7 @@ class Candidate:
     weight_g: int
     velocity: float
     margin: float
+    stack_max: int = 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,7 +61,8 @@ def _wanted_facings(velocity: float) -> int:
 
 def _min_need(c: Candidate, shelf_depth_mm: int) -> int:
     """Grams for one facing, one deep, one high - the smallest useful placement."""
-    return c.weight_g * max(1, units_deep(shelf_depth_mm, depth_used("front", c.width_mm, c.depth_mm)))
+    used = depth_used("front", c.width_mm, c.depth_mm)
+    return c.weight_g * max(1, units_deep(shelf_depth_mm, used, "front"))
 
 
 def _first_fit(occupied: list[Span], shelf_width_mm: int, width: int) -> int | None:
@@ -105,6 +107,7 @@ def propose(
     existing: list[Span],
     candidates: list[Candidate],
     rules: list[Rule],
+    brand_widths: dict[str, int] | None = None,
     randomness: float = 0.0,
     seed: int | None = None,
 ) -> Proposal:
@@ -125,7 +128,8 @@ def propose(
     rejected: list[Rejection] = []
     occupied = list(existing)
     remaining = load_headroom_g
-    brand_used: dict[str, int] = {}
+    # a part-full shelf counts toward the cap: seed with existing widths
+    brand_used: dict[str, int] = dict(brand_widths or {})
 
     for idx, c in enumerate(ordered):
         if c.height_mm > band_mm:
@@ -145,7 +149,8 @@ def propose(
             continue
 
         per_unit = _min_need(c, shelf_depth_mm)
-        stack = min(stack_cap, max(1, band_mm // c.height_mm))
+        stack = min(stack_cap, max(1, c.stack_max),
+                    max(1, band_mm // c.height_mm))
 
         facings = min(_wanted_facings(c.velocity), max_f)
         if randomness and rng.random() < randomness * 0.6:

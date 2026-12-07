@@ -1,98 +1,73 @@
-"""Pull each product's og:image into a sprite, keyed by code."""
+# ruff: noqa
+#!/usr/bin/env python3
+"""Fetch sprites for rows whose source_url is a brand product page.
 
+Reads og:image from the page, downscales, and skips rows that already
+have art. Report only unless --apply.
+"""
 from __future__ import annotations
 
 import argparse
-import io
-import json
+import html
 import re
-import sqlite3
-import time
+import sys
+import urllib.error
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
-from PIL import Image
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / "planogram.db"
-DIR = next((p for p in (ROOT / "web" / "sprites", ROOT / "data" / "sprites") if p.is_dir()),
-           ROOT / "web" / "sprites")
-MANIFEST, PROV = DIR / "_manifest.json", DIR / "_page.json"
-UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/124.0 Safari/537.36")
-MAX_H = 480
-OG = re.compile(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', re.I)
-TW = re.compile(r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)', re.I)
-IMG = re.compile(r'<img[^>]+src=["\']([^"\']+\.(?:jpe?g|png|webp))', re.I)
+from fetch_brand_sprites import download, shrink  # noqa: E402
+from site_gtin import fetch, open_db, resolve  # noqa: E402
+
+SPRITES = ROOT / "web" / "sprites"
+OG = re.compile(r'og:image"[^>]*content="([^"]+)"', re.I)
 
 
-def get(url: str, referer: str = "", timeout: int = 30) -> bytes:
-    headers = {"User-Agent": UA, "Accept": "*/*"}
-    if referer:
-        headers["Referer"] = referer
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
-
-
-def sync() -> int:
-    files = {p.stem for p in DIR.glob("*.webp")}
-    MANIFEST.write_text(json.dumps(sorted(files)))
-    return len(files)
-
-
-def main() -> None:
+def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--db")
     ap.add_argument("--brand", required=True)
+    ap.add_argument("--host", required=True, help="only rows whose source_url contains this")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--sleep", type=float, default=1.2)
-    ap.add_argument("--dry-run", action="store_true")
-    a = ap.parse_args()
+    ap.add_argument("--apply", action="store_true")
+    args = ap.parse_args()
 
-    con = sqlite3.connect(DB)
-    rows = con.execute(
-        "select code, source_url from product where brand=? and source_url is not null "
-        "order by code", (a.brand,)).fetchall()
-    con.close()
-
-    todo = [(c, u) for c, u in rows if not (DIR / f"{c}.webp").is_file()]
-    if a.limit:
-        todo = todo[:a.limit]
-    print(f"{len(todo)} to fetch for {a.brand}")
-
-    prov = json.loads(PROV.read_text()) if PROV.is_file() else {}
-    n = 0
-    for code, page in todo:
-        print(f"  {code}  {page[:90]}")
+    con = open_db(args.db)
+    table, cols, upc_c, code_c, name_c, brand_c = resolve(con)
+    rows = [
+        (c, n, u)
+        for c, n, u in con.execute(
+            f"select p.{code_c}, p.{name_c}, p.source_url from {table} p where p.{brand_c} like ?",
+            (args.brand + "%",),
+        )
+        if u and args.host in u and not any(SPRITES.glob(f"{c}.*"))
+    ]
+    if args.limit:
+        rows = rows[: args.limit]
+    print(f"{len(rows)} row(s) with a {args.host} source and no sprite")
+    got = 0
+    for code, name, url in rows:
+        page = fetch(url)
+        m = OG.search(page or "")
+        if not m:
+            print(f"{code}  {name}\n   no og:image")
+            continue
         try:
-            html = get(page).decode("utf-8", "replace")
-        except Exception as e:
-            print(f"    page: {e}")
+            blob, ctype = download(html.unescape(m.group(1)))
+        except (urllib.error.HTTPError, ValueError) as e:
+            print(f"{code}  {name}\n   {e}")
             continue
-        hits = OG.findall(html) or TW.findall(html) or IMG.findall(html)
-        if not hits:
-            print("    no image tag")
+        if not ctype.startswith("image/") or len(blob) < 2000:
+            print(f"{code}  {name}\n   unusable ({ctype})")
             continue
-        src = urllib.parse.urljoin(page, hits[0].replace("&amp;", "&"))
-        try:
-            im = Image.open(io.BytesIO(get(src, referer=page))).convert("RGBA")
-            im.load()
-        except Exception as e:
-            print(f"    image: {e}")
-            continue
-        if a.dry_run:
-            print(f"    would use {src[:90]}")
-            continue
-        im.thumbnail((MAX_H * 2, MAX_H))
-        im.save(DIR / f"{code}.webp", "WEBP", quality=88, method=6)
-        prov[code] = src
-        n += 1
-        time.sleep(a.sleep)
-
-    if not a.dry_run:
-        PROV.write_text(json.dumps(prov, indent=1, sort_keys=True))
-        print(f"\nwrote {n}; manifest now {sync()}")
+        print(f"{code}  {name}\n   {len(blob)} bytes")
+        if args.apply:
+            (SPRITES / f"{code}.webp").write_bytes(shrink(blob))
+        got += 1
+    print(f"\n{got} fetchable" + ("" if args.apply else " - rerun with --apply"))
 
 
-main()
+if __name__ == "__main__":
+    main()

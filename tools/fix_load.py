@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Make shelf load advisory, clamp autofill to headroom, recalibrate shelves.
 

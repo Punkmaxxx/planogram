@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Score unresolved rows against the site index and OFF. No writes."""
 from __future__ import annotations

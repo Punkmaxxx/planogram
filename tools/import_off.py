@@ -1,3 +1,4 @@
+# ruff: noqa
 """Import a brand's products from Open Food Facts, with images.
 
 OFF supplies net weight, a category and a front image, so rows land with a real weight

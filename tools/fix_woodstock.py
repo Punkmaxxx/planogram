@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Normalise GTIN matching and fix the Null name fallback."""
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Normalise every ~15 oz can onto the can15 preset (75x110x75).
 

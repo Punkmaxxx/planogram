@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
-from sqlmodel import Session, select
+from sqlmodel import Session, col, select
 
 from .errors import NotFound
 from .geometry import Span
@@ -42,11 +42,23 @@ def proposal_or_404(db: Session, proposal_id: int) -> ProposalRow:
 
 
 def shelves_of(db: Session, fixture_id: int) -> list[Shelf]:
-    return list(db.exec(select(Shelf).where(Shelf.fixture_id == fixture_id).order_by(Shelf.elevation_mm)).all())
+    return list(
+        db.exec(
+            select(Shelf)
+            .where(Shelf.fixture_id == fixture_id)
+            .order_by(col(Shelf.elevation_mm))
+        ).all()
+    )
 
 
 def placements_of(db: Session, shelf_id: int) -> list[Placement]:
-    return list(db.exec(select(Placement).where(Placement.shelf_id == shelf_id).order_by(Placement.x_mm)).all())
+    return list(
+        db.exec(
+            select(Placement)
+            .where(Placement.shelf_id == shelf_id)
+            .order_by(col(Placement.x_mm))
+        ).all()
+    )
 
 
 def occupied(db: Session, shelf_id: int, skip_id: int | None = None) -> list[Span]:
@@ -55,7 +67,8 @@ def occupied(db: Session, shelf_id: int, skip_id: int | None = None) -> list[Spa
         if p.id == skip_id:
             continue
         prod = product_or_404(db, p.product_id)
-        spans.append(Span(p.x_mm, p.x_mm + extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings))  # type: ignore[arg-type]
+        used = extent(p.orientation, prod.width_mm, prod.depth_mm)
+        spans.append(Span(p.x_mm, p.x_mm + used * p.facings))
     return spans
 
 
@@ -63,7 +76,7 @@ def load_of(db: Session, shelf: Shelf) -> int:
     total = 0
     for p in placements_of(db, shelf.id or 0):
         prod = product_or_404(db, p.product_id)
-        deep = units_deep(shelf.depth_mm, depth_used(p.orientation, prod.width_mm, prod.depth_mm))  # type: ignore[arg-type]
+        deep = units_deep(shelf.depth_mm, depth_used(p.orientation, prod.width_mm, prod.depth_mm))
         total += prod.weight_g * total_units(p.facings, deep, p.stack)
     return total
 
@@ -90,7 +103,7 @@ def placement_views(db: Session, shelf_id: int) -> list[PlacementView]:
                 facings=p.facings,
                 stack=p.stack,
                 x_mm=p.x_mm,
-                extent_mm=extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings,  # type: ignore[arg-type]
+                extent_mm=extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings,
                 category=prod.category,
             )
         )
@@ -111,12 +124,12 @@ def catalogue(db: Session, brand: str | None = None, category: str | None = None
 
 
 def brands(db: Session) -> list[str]:
-    rows = db.exec(select(Product.brand).distinct().order_by(Product.brand)).all()
+    rows = db.exec(select(Product.brand).distinct().order_by(col(Product.brand))).all()
     return [r for r in rows if r]
 
 
 def categories(db: Session) -> list[str]:
-    rows = db.exec(select(Product.category).distinct().order_by(Product.category)).all()
+    rows = db.exec(select(Product.category).distinct().order_by(col(Product.category))).all()
     return [r for r in rows if r]
 
 

@@ -1,4 +1,5 @@
 """CSV schedule and printable HTML pack."""
+# ruff: noqa: E501  # jinja template lines are data, not code
 
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ PACK = Template("""<!doctype html><meta charset="utf-8">
 {% endfor %}
 <table><thead><tr><th>Elev</th><th>X</th><th>Code</th><th>UPC</th><th>Brand</th><th>Item</th><th>W×H×D</th><th>F</th><th>St</th><th>Deep</th><th>Units</th></tr></thead><tbody>
 {% for r in rows %}<tr><td>{{ r.elevation }}</td><td>{{ r.x }}</td><td>{{ r.code }}</td><td>{{ r.upc }}</td><td>{{ r.brand }}</td><td>{{ r.description }}</td><td>{{ r.dims }}</td><td>{{ r.facings }}</td><td>{{ r.stack }}</td><td>{{ r.deep }}</td><td>{{ r.units }}</td></tr>{% endfor %}
-</tbody></table>""")
+</tbody></table>""", autoescape=True)
 
 PALETTE = ["#a63b2f", "#4a5c66", "#8a6a3a", "#b5762a", "#7a4a2e", "#2f6b7a", "#3f7a8a",
            "#4a6b5a", "#6a4a7a", "#7a6a2a"]
@@ -52,7 +53,8 @@ def schedule_csv(db: Session, fixture: Fixture) -> str:
     for shelf in shelves_of(db, fixture.id or 0):
         for p in placements_of(db, shelf.id or 0):
             prod = product_or_404(db, p.product_id)
-            deep = units_deep(shelf.depth_mm, depth_used(p.orientation, prod.width_mm, prod.depth_mm))  # type: ignore[arg-type]
+            used = depth_used(p.orientation, prod.width_mm, prod.depth_mm)
+            deep = units_deep(shelf.depth_mm, used, p.orientation)
             writer.writerow([shelf.elevation_mm, p.x_mm, prod.code, prod.upc, prod.brand,
                              prod.description, prod.width_mm, prod.height_mm, prod.depth_mm,
                              p.facings, p.stack, deep, total_units(p.facings, deep, p.stack),
@@ -66,8 +68,9 @@ def pack_html(db: Session, fixture: Fixture) -> str:
         tiles = []
         for p in placements_of(db, shelf.id or 0):
             prod = product_or_404(db, p.product_id)
-            w = extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings  # type: ignore[arg-type]
-            deep = units_deep(shelf.depth_mm, depth_used(p.orientation, prod.width_mm, prod.depth_mm))  # type: ignore[arg-type]
+            w = extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings
+            used = depth_used(p.orientation, prod.width_mm, prod.depth_mm)
+            deep = units_deep(shelf.depth_mm, used, p.orientation)
             total = total_units(p.facings, deep, p.stack)
             units += total
             tiles.append({
@@ -87,7 +90,7 @@ def pack_html(db: Session, fixture: Fixture) -> str:
             "elevation_mm": shelf.elevation_mm, "depth_mm": shelf.depth_mm,
             "load_g": shelf.load_g, "load_used_g": load_of(db, shelf), "rows": tiles,
         })
-    return PACK.render(
+    return str(PACK.render(
         fixture=fixture, shelves=shelves, rows=rows, units=units,
         placements=len(rows), generated=datetime.now(UTC).strftime("%Y-%m-%d %H:%M"),
-    )
+    ))

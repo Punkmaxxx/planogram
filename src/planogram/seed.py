@@ -1,9 +1,10 @@
 """Idempotent catalogue loader with a per-row validation report.
 
 UPC is optional: an empty cell stores an empty string; a present value is
-validated (an 11-digit body gets a check digit appended, 12 digits must
-already carry the correct one). Unknown formats, duplicate codes and bad
-UPCs are reported per row instead of aborting the whole load.
+normalised through upc.parse() to UPC-A or EAN-13, so a missing check digit is
+added and a wrong one corrected with a note. Unknown formats, duplicate codes,
+duplicate UPCs and unusable values are reported per row instead of aborting
+the whole load.
 """
 
 from __future__ import annotations
@@ -11,23 +12,17 @@ from __future__ import annotations
 import csv
 import sys
 from pathlib import Path
+from typing import Any
 
 from sqlmodel import Session, SQLModel, create_engine, select
 
 from .config import settings
 from .errors import CatalogueError
 from .models import Product, RuleRow
-from .rules import DEFAULTS, DEFAULT_SEVERITY, RULE_TYPES
+from .rules import DEFAULT_SEVERITY, DEFAULTS, RULE_TYPES
+from .upc import parse
 
 Dims = tuple[int, int, int, int]
-
-
-def gtin_check(body11: str) -> str:
-    """UPC-A check digit: weight 3 on odd positions (1-indexed), 1 otherwise."""
-    if len(body11) != 11 or not body11.isdigit():
-        raise CatalogueError(f"bad GTIN body {body11!r}")
-    total = sum(int(d) * (3 if i % 2 == 0 else 1) for i, d in enumerate(body11))
-    return body11 + str((10 - total % 10) % 10)
 
 
 def load_formats() -> dict[str, Dims]:
@@ -44,23 +39,39 @@ def load_formats() -> dict[str, Dims]:
     return out
 
 
-def _clean_upc(raw: str) -> str:
+def _clean_upc(raw: str) -> tuple[str, str]:
+    """Canonical UPC-A/EAN-13, or "" for an empty cell, plus a note if repaired."""
     value = raw.strip()
     if not value:
-        return ""
-    if len(value) == 11 and value.isdigit():
-        return gtin_check(value)
-    if len(value) == 12 and value.isdigit() and value[-1] == gtin_check(value[:11])[-1]:
-        return value
-    raise CatalogueError(f"bad UPC {value!r}")
+        return "", ""
+    parsed = parse(value)
+    if parsed is None:
+        raise CatalogueError(f"unusable UPC {value!r}")
+    if parsed.corrected:
+        return parsed.value, f"check digit corrected {value} -> {parsed.value}"
+    if parsed.indicator:
+        return parsed.value, f"case indicator stripped {value} -> {parsed.value}"
+    return parsed.value, ""
 
 
-def _read_rows(path: Path, formats: dict[str, Dims]) -> tuple[list[dict], list[str]]:
-    valid: list[dict] = []
+def _read_rows(
+    path: Path, formats: dict[str, Dims]
+) -> tuple[list[dict[str, Any]], list[str], list[str]]:
+    valid: list[dict[str, Any]] = []
     problems: list[str] = []
+    notes: list[str] = []
     seen: set[str] = set()
+    seen_upc: dict[str, str] = {}
     with path.open(newline="") as fh:
-        for n, row in enumerate(csv.DictReader(fh), start=2):
+        reader = csv.DictReader(fh)
+        required = {"code", "upc", "brand", "description", "category",
+                    "format", "velocity", "margin"}
+        missing = required - set(reader.fieldnames or [])
+        if missing:
+            raise CatalogueError(
+                f"catalogue header missing columns: {sorted(missing)}"
+            )
+        for n, row in enumerate(reader, start=2):
             code = (row.get("code") or "").strip()
             if not code:
                 problems.append(f"line {n}: empty code")
@@ -75,20 +86,28 @@ def _read_rows(path: Path, formats: dict[str, Dims]) -> tuple[list[dict], list[s
                 problems.append(f"line {n}: {code} unknown format {fmt_code!r}")
                 continue
             try:
-                upc = _clean_upc(row.get("upc") or "")
+                upc, note = _clean_upc(row.get("upc") or "")
             except CatalogueError as exc:
                 problems.append(f"line {n}: {code} {exc}")
                 continue
+            if note:
+                notes.append(f"line {n}: {code} {note}")
+            if upc:
+                owner = seen_upc.get(upc)
+                if owner is not None:
+                    problems.append(f"line {n}: {code} duplicate UPC {upc} (also {owner})")
+                    continue
+                seen_upc[upc] = code
             valid.append({
                 "code": code, "upc": upc, "brand": row["brand"],
                 "description": row["description"], "category": row["category"],
                 "velocity": float(row["velocity"] or 0), "margin": float(row["margin"] or 0),
                 "dims": dims,
             })
-    return valid, problems
+    return valid, problems, notes
 
 
-def run() -> tuple[int, int, list[str]]:
+def run() -> tuple[int, int, list[str], list[str]]:
     engine = create_engine(
         settings().db,
         connect_args={"check_same_thread": False} if settings().db.startswith("sqlite") else {},
@@ -96,7 +115,7 @@ def run() -> tuple[int, int, list[str]]:
     SQLModel.metadata.create_all(engine)
 
     formats = load_formats()
-    valid, problems = _read_rows(Path(settings().seed), formats)
+    valid, problems, notes = _read_rows(Path(settings().seed), formats)
 
     added, skipped = 0, 0
     with Session(engine) as db:
@@ -117,12 +136,14 @@ def run() -> tuple[int, int, list[str]]:
             for kind in RULE_TYPES:
                 db.add(RuleRow(kind=kind, severity=DEFAULT_SEVERITY[kind], param=DEFAULTS[kind]))
         db.commit()
-    return added, skipped, problems
+    return added, skipped, problems, notes
 
 
 if __name__ == "__main__":
-    added, skipped, problems = run()
+    added, skipped, problems, notes = run()
     print(f"seeded {added} products, {skipped} already present")
+    for note in notes:
+        print(f"NOTE: {note}")
     for problem in problems:
         print(f"PROBLEM: {problem}")
     if problems:

@@ -1,3 +1,4 @@
+# ruff: noqa: ANN001, ANN002, ANN003, ANN201, E501, E701, E702
 def test_csv_has_header_and_row(client, product, shelf):
     _, sh = shelf
     client.post(f"/api/v1/shelves/{sh['id']}/placements", json={"product_id": product.id, "x_mm": 0})

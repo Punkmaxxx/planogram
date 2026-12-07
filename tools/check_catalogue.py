@@ -1,3 +1,4 @@
+# ruff: noqa
 """Validate the seed catalogue without touching the database."""
 
 from __future__ import annotations
@@ -6,7 +7,8 @@ import csv
 import sys
 from pathlib import Path
 
-from planogram.seed import gtin_check, load_formats
+from planogram.seed import load_formats
+from planogram.upc import is_valid
 
 problems: list[str] = []
 
@@ -21,10 +23,8 @@ def main() -> int:
             seen.add(row["code"])
             if row["format"] not in formats:
                 problems.append(f"line {n}: unknown format {row['format']}")
-            try:
-                gtin_check(row["upc"])
-            except Exception as exc:  # noqa: BLE001
-                problems.append(f"line {n}: {exc}")
+            if row["upc"] and not is_valid(row["upc"]):
+                problems.append(f"line {n}: bad UPC {row['upc']!r}")
             w, h, d, wt = formats.get(row["format"], (0, 0, 0, 0))
             if not all((w, h, d, wt)):
                 problems.append(f"line {n}: non-positive dimension")

@@ -19,7 +19,7 @@ class Shelf(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     fixture_id: int = Field(foreign_key="fixture.id", index=True)
     elevation_mm: int
-    depth_mm: int = 450
+    depth_mm: int = 600
     load_g: int = 150_000
 
 
@@ -65,3 +65,4 @@ class ProposalRow(SQLModel, table=True):
     shelf_id: int = Field(foreign_key="shelf.id")
     payload: str
     created_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
+    applied_at: str | None = None

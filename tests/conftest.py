@@ -1,3 +1,4 @@
+# ruff: noqa: ANN001, ANN002, ANN003, ANN201, E501, E701, E702
 from __future__ import annotations
 
 import pytest
@@ -5,9 +6,9 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool
 
+from planogram.api.routes import db_dep
 from planogram.main import create_app
 from planogram.models import Product
-from planogram.api.routes import db_dep
 
 
 @pytest.fixture(name="db")

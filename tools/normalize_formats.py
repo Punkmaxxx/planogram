@@ -1,3 +1,4 @@
+# ruff: noqa
 """Snap every product onto a canonical preset by container family and ounce band.
 
 Dimensions come from formats.csv; product weight (contents) is left alone.
@@ -13,34 +14,35 @@ ROOT = Path(__file__).resolve().parent.parent
 GO = "--go" in sys.argv
 
 BANDS: dict[str, list[tuple[float, float, str]]] = {
-    "can":      [(0, 7, "can5"), (7, 13, "can12std"), (13, 15.5, "can15"),
-                 (15.5, 20, "can16"), (20, 35, "can28"), (60, 80, "can66"),
-                 (95, 130, "can110"), (35, 45, "water33")],
+    "can":      [(0, 7, "can5"), (7, 13, "can12std"), (13, 20, "can15"),
+                 (20, 35, "can28"), (35, 45, "water33"), (60, 80, "can66"), (95, 130, "can110")],
+    "bevcan":   [(0, 7, "can5"), (7, 14, "can12std"), (14, 15.5, "can12slim"), (15.5, 22, "can16"),
+                 (22, 40, "bottle32")],
     "jar":      [(0, 5, "jar4"), (5, 11, "jar8"), (11, 14, "jar13"),
                  (14, 18.5, "jar16"), (18.5, 26, "jar24"), (26, 40, "jar32")],
-    "bottle":   [(3, 7, "bottle5"), (7, 11, "bottle8"), (11, 15, "bottle12"),
+    "bottle":   [(0, 7, "bottle5"), (7, 11, "bottle8"), (11, 15, "bottle12"),
                  (15, 20, "bottle17"), (20, 28, "bottle24"), (28, 40, "bottle32"),
                  (55, 75, "bottle64"), (75, 140, "bottle64")],
-    "box":      [(5, 7.5, "box6"), (7.5, 9.6, "box8"), (9.6, 11, "box10"),
+    "box":      [(0, 7.5, "box6"), (7.5, 9.6, "box8"), (9.6, 11, "box10"),
                  (11, 13, "box12"), (13, 15, "box14"), (15, 18, "box16"),
                  (18, 25, "box20"), (25, 40, "box24")],
-    "fbox":     [(4, 8.5, "fbox8"), (8.5, 11.5, "fbox10"), (11.5, 14.5, "fbox12"),
+    "fbox":     [(0, 8.5, "fbox8"), (8.5, 11.5, "fbox10"), (11.5, 14.5, "fbox12"),
                  (14.5, 18, "fbox16"), (18, 30, "fbox16")],
     "fbag":     [(0, 10.5, "fbag8"), (10.5, 12.5, "fbag12"), (12.5, 18, "fbag16"),
                  (18, 26, "fbag24"), (26, 40, "fbag32"), (40, 120, "fbag32")],
     "fveg":     [(0, 12.5, "fveg10"), (12.5, 14.5, "fveg12"), (14.5, 18.5, "fveg16"),
                  (18.5, 26, "fveg24"), (26, 40, "fbag32"), (40, 120, "fbag32")],
-    "bagChip":  [(0.2, 2.6, "bagPop3"), (2.6, 7, "bagChip5"), (7, 9.5, "bagChip8"),
+    "bagChip":  [(0, 2.6, "bagPop3"), (2.6, 7, "bagChip5"), (7, 9.5, "bagChip8"),
                  (9.5, 16, "bagChip12"), (16, 26, "bag20"), (26, 40, "bag32")],
-    "bag":      [(0.5, 6.5, "bagPop3"), (6.5, 8, "bag7"), (8, 9, "bag8"), (9, 10, "bag9"), (10, 11, "bag10"),
-                 (11, 15, "bag12"), (15, 18, "bag16"), (19, 22, "bag20"),
+    "bag":      [(0, 6.5, "bagPop3"), (6.5, 8, "bag7"), (8, 9, "bag8"), (9, 10, "bag9"), (10, 11, "bag10"),
+                 (11, 15, "bag12"), (15, 19, "bag16"), (19, 23, "bag20"),
                  (23, 30, "bag24"), (30, 35, "bag32"), (35, 60, "bagFlour"), (60, 95, "flour2"),
-                 (95, 200, "flour5"), (120, 200, "flour5")],
-    "pouch":    [(0, 5, "pouch4"), (3, 5, "pouch4"), (5, 7, "pouch6"), (7, 10, "pouch8"),
+                 (95, 200, "flour5")],
+    "pouch":    [(0, 5, "pouch4"), (5, 7, "pouch6"), (7, 10, "pouch8"),
                  (10, 12, "pouch10"), (12, 15, "pouch12"), (15, 20, "bag16"), (20, 45, "bag32")],
     "bagFlour": [(0, 5, "bagPop3"), (5, 15, "bagChip8"), (15, 21, "bag16"), (21, 30, "bag24"), (30, 40, "bag32"),
-                 (40, 70, "flour2"), (70, 200, "flour5")],
-    "cereal":   [(10, 12, "cereal10"), (12, 14, "cereal12"), (14, 15.2, "cereal14"),
+                 (40, 70, "flour2"), (70, 95, "flour5"), (95, 145, "bagBulk7"), (145, 200, "flour10")],
+    "cereal":   [(0, 12, "cereal10"), (12, 14, "cereal12"), (14, 15.2, "cereal14"),
                  (15.2, 17, "cereal15"), (17, 26, "bag24"), (26, 40, "bag32")],
     "carton":   [(0, 60, "cartonSoup")],
     "boxCracker": [(0, 15, "boxCracker"), (15, 26, "box16"), (26, 40, "box24")],
@@ -50,10 +52,11 @@ BANDS: dict[str, list[tuple[float, float, str]]] = {
     "wipeStack": [(0, 999, "wipeStack")],
     "bottle2":  [(0, 999, "bottle2")],
     "cup":      [(0, 999, "cup4")],
+    "charcoal": [(0, 999, "charcoal")],
 }
 
 FIXED = {"spice": "spice", "jug": "jug100",
-         "wipeStack": "wipeStack", "bottle2": "bottle2", "cup": "cup4", "napkin": "napkin", "foil": "foil", "pt": "pt1",
+         "wipeStack": "wipeStack", "bottle2": "bottle2", "cup": "cup4", "charcoal": "charcoal", "napkin": "napkin", "foil": "foil", "pt": "pt1",
          "tp": "tp4", "tube": "tubeChip"}
 
 FROZEN_MEAL = ("pizza", "burrito", "enchilada", "lasagna", "ravioli", "tortelloni",
@@ -88,6 +91,7 @@ def family(cat: str, desc: str, brand: str, fmt: str, oz: float) -> str | None:
     c, d = cat.lower(), desc.lower()
     if brand == "Gap" or fmt.startswith("gap"):
         return None
+    if "charcoal" in d: return "charcoal"
     if "fruit cup" in c: return "cup"
     if "wipes" in d: return "wipeStack"
     if "detergent" in d or "cleaner" in d:
@@ -103,6 +107,11 @@ def family(cat: str, desc: str, brand: str, fmt: str, oz: float) -> str | None:
         return "pt"
     if "spice" in c or c == "spices": return "spice"
     if "frozen" in c or "frozen" in d or "iqf" in d:
+        # cans get filed under frozen categories by some importers; a can is a can
+        if "bowl" not in d and any(
+            w in d for w in ("chili", "baked beans", "refried", "chili beans")
+        ):
+            return "can"
         if "frozen meal" in c or "frozen entree" in c: return "fbox"
         if any(w in d for w in FROZEN_MEAL): return "fbox"
         if any(w in d for w in FROZEN_VEG): return "fveg"
@@ -112,11 +121,15 @@ def family(cat: str, desc: str, brand: str, fmt: str, oz: float) -> str | None:
     if "beverage" in c:
         if "juice" in d or "water" in d: return "bottle"
         if "broth" in d: return "carton"
-        return "can"
+        if "tofu" in d: return "jar"
+        if any(w in d for w in ("granola", "lentil", "flour", "oat", "cereal", "seed")):
+            return "bagFlour"
+        return "bevcan"
     if "cereal" in c: return "cereal"
     if "popcorn" in d: return "bagChip"
     if "cookie" in c or "cookie" in d: return "boxCookie"
     if "cracker" in c or "cracker" in d: return "boxCracker"
+    if "rice" in c or "grain" in c: return "bag"
     if "pasta" in c and "sauce" not in c: return "box"
     if "salsa" in c or "preserve" in c or "sauce" in c or "nut butter" in c:
         return "bottle" if any(w in d for w in POURABLE) else "jar"
@@ -147,6 +160,7 @@ def family(cat: str, desc: str, brand: str, fmt: str, oz: float) -> str | None:
     if "grocery" in c:
         if any(w in d for w in CHIP): return "bagChip"
         if any(w in d for w in POURABLE): return "bottle"
+        if "bean" in d and oz >= 60: return "bagFlour"
         if any(w in d for w in FLOUR): return "bagFlour"
         if any(w in d for w in ("pickle", "relish", "sauerkraut")): return "jar"
         return "bag"
@@ -180,6 +194,8 @@ def main() -> int:
         oz = r["weight_g"] / 28.35
         fam = family(r["category"] or "", r["description"] or "", r["brand"], r["format"] or "", oz)
         if fam is None:
+            unresolved.append(f"{r['code']:8} {r['category'][:14]:14} {oz:6.1f}oz  "
+                              f"no container family (was {r['format']})")
             continue
         key = preset(fam, oz)
         if key is None:
