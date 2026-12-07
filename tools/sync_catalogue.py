@@ -19,6 +19,7 @@ GO = "--go" in sys.argv
 PRUNE = "--prune-orphans" in sys.argv
 
 con = sqlite3.connect(DB)
+con.row_factory = sqlite3.Row
 cols = [r[1] for r in con.execute("PRAGMA table_info(product)")]
 
 fmt: dict[str, tuple[int, int, int, int]] = {}
@@ -30,18 +31,16 @@ with (ROOT / "data/formats.csv").open(newline="") as fh:
 with (ROOT / "data/catalogue.csv").open(newline="") as fh:
     cat = {r["code"]: r for r in csv.DictReader(fh)}
 
-db_rows = {r["code"]: r for r in con.execute(
+db_rows = {r["code"]: dict(r) for r in con.execute(
     f"SELECT {','.join(cols)} FROM product")}
 inserts, updates = [], []
 for code, r in cat.items():
-    dims = fmt.get(r["format"])
-    if dims is None:
+    if r["format"] not in fmt:
         print(f"SKIP {code}: unknown format {r['format']!r}")
         continue
-    w, h, d, wt = dims
     want = {"upc": r["upc"].strip(), "brand": r["brand"], "description": r["description"],
             "category": r["category"], "format": r["format"],
-            "width_mm": w, "height_mm": h, "depth_mm": d, "weight_g": wt,
+            # dims are measured data managed outside the sync
             "velocity": float(r["velocity"] or 0), "margin": float(r["margin"] or 0)}
     if code not in db_rows:
         inserts.append((code, want))
