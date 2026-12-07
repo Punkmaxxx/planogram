@@ -339,3 +339,52 @@ FD96,upc,,,042563605858,true UPC from fielddayproducts.com slug [name-match],/ou
 FD97,upc,,,042563605865,true UPC from fielddayproducts.com slug [name-match],/our-products/product.baking-powder-10-oz-042563605865.html
 FD98,upc,,,042563604707,true UPC from fielddayproducts.com slug [name-match],/our-products/product.brown-long-grain-rice-organic-32-oz-042563604707.html
 FD99,upc,,,042563604684,true UPC from fielddayproducts.com slug [name-match],/our-products/product.organic-thai-jasmine-white-rice-32-oz-042563604684.html
+FD86,upc,,,042563602888,dedupe-round mismatch fix,manual review
+FD068,upc,,,042563606435,dedupe-round mismatch fix,manual review
+FD297,upc,,,042563600662,dedupe-round mismatch fix,manual review
+FD305,upc,,,042563600655,dedupe-round mismatch fix,manual review
+FD161,upc,,,042563606473,dedupe-round mismatch fix,manual review
+FD162,upc,,,042563604844,dedupe-round mismatch fix,manual review
+FD163,upc,,,042563604936,dedupe-round mismatch fix,manual review
+FD279,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD270,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD197,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD224,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD195,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD115,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD218,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD198,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD083,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD227,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD233,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD283,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD248,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD238,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD239,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD287,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD232,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD099,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD308,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD291,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD268,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD193,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD225,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD097,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD172,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD204,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD087,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD090,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD290,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD65,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD202,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD220,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD040,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD057,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD035,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD63,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD047,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD044,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD051,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD021,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD023,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD32,remove,,,,duplicate row: same product as the kept family row,dedupe round
