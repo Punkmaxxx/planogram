@@ -67,3 +67,13 @@ add a test before raising it.
 
 Derived from public marketing, help-centre pages and file-format documentation.
 No SPINS binary, schema or asset was inspected.
+
+## Data notes
+
+- Every product row is `verified = 0` until its dimensions are measured.
+- UPCs: blank cells are documented in `data/lookup_queue.csv`; all
+  placeholder-synthetic and case-vs-unit errors found in the original
+  catalogue have been removed or corrected with sourced values.
+- 1,090 rows carry 8-digit EAN-8 barcodes: kept as-is, never zero-padded.
+- Formats map to presets in `data/formats.csv`; the sync tool
+  (`tools/sync_catalogue.py`) never overwrites measured dimensions.
