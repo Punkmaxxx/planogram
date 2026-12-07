@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 #!/usr/bin/env python3
 """A8 band re-check, seed header validation, standalone barcode flag tool."""
 from __future__ import annotations

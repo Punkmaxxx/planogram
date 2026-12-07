@@ -83,7 +83,8 @@ def _invalidate(fixture: Fixture, db: Session) -> None:
 def _placement_out(db: Session, p: Placement) -> PlacementOut:
     shelf = shelf_or_404(db, p.shelf_id)
     prod = product_or_404(db, p.product_id)
-    deep = units_deep(shelf.depth_mm, depth_used(p.orientation, prod.width_mm, prod.depth_mm))
+    deep_used = depth_used(p.orientation, prod.width_mm, prod.depth_mm)
+    deep = units_deep(shelf.depth_mm, deep_used, p.orientation)
     return PlacementOut(
         id=p.id or 0, shelf_id=p.shelf_id, product_id=p.product_id, x_mm=p.x_mm,
         facings=p.facings, stack=p.stack, orientation=p.orientation, locked=p.locked,
@@ -248,7 +249,9 @@ def place(shelf_id: int, body: PlacementIn, db: Session = Depends(db_dep)) -> Pl
     if x is None:
         raise InsufficientWidth(fixture.width_mm, width)
 
-    deep = units_deep(shelf.depth_mm, depth_used(body.orientation, prod.width_mm, prod.depth_mm))
+    deep_used = depth_used(body.orientation, prod.width_mm, prod.depth_mm)
+
+    deep = units_deep(shelf.depth_mm, deep_used, body.orientation)
     added = prod.weight_g * total_units(body.facings, deep, body.stack)
     current = load_of(db, shelf)
     if current + added > shelf.load_g:
@@ -326,8 +329,11 @@ def patch_placement(
             q.x_mm += delta
             db.add(q)
 
-    old_deep = units_deep(shelf.depth_mm, depth_used(p.orientation, prod.width_mm, prod.depth_mm))
-    new_deep = units_deep(shelf.depth_mm, depth_used(orientation, prod.width_mm, prod.depth_mm))
+    old_deep_used = depth_used(p.orientation, prod.width_mm, prod.depth_mm)
+
+    old_deep = units_deep(shelf.depth_mm, old_deep_used, p.orientation)
+    new_deep_used = depth_used(orientation, prod.width_mm, prod.depth_mm)
+    new_deep = units_deep(shelf.depth_mm, new_deep_used, orientation)
     base = load_of(db, shelf) - prod.weight_g * total_units(p.facings, old_deep, p.stack)
     added = prod.weight_g * total_units(facings, new_deep, stack)
     if base + added > shelf.load_g:
@@ -435,7 +441,8 @@ def apply_proposal(
         if prod.height_mm * item["stack"] > band_of(db, shelf):
             skipped.append({"product_id": prod.id, "reason": "stack exceeds band"})
             continue
-        deep = units_deep(shelf.depth_mm, depth_used("front", prod.width_mm, prod.depth_mm))
+        deep_used = depth_used("front", prod.width_mm, prod.depth_mm)
+        deep = units_deep(shelf.depth_mm, deep_used, "front")
         if deep < 1:
             skipped.append({"product_id": prod.id, "reason": "too deep for shelf"})
             continue

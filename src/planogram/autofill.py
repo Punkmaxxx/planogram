@@ -61,7 +61,7 @@ def _wanted_facings(velocity: float) -> int:
 def _min_need(c: Candidate, shelf_depth_mm: int) -> int:
     """Grams for one facing, one deep, one high - the smallest useful placement."""
     used = depth_used("front", c.width_mm, c.depth_mm)
-    return c.weight_g * max(1, units_deep(shelf_depth_mm, used))
+    return c.weight_g * max(1, units_deep(shelf_depth_mm, used, "front"))
 
 
 def _first_fit(occupied: list[Span], shelf_width_mm: int, width: int) -> int | None:

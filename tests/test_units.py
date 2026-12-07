@@ -36,5 +36,6 @@ def test_side_swaps_width_and_depth():
 
 
 def test_top_stack_keeps_the_front_footprint():
-    for fn in (extent, depth_used):
-        assert fn("top_stack", 80, 40) == fn("front", 80, 40)
+    assert extent("top_stack", 80, 40) == extent("front", 80, 40)
+    assert depth_used("top_stack", 80, 40) == 0
+    assert units_deep(450, 0, "top_stack") == 1

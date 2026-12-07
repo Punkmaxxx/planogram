@@ -54,7 +54,7 @@ def schedule_csv(db: Session, fixture: Fixture) -> str:
         for p in placements_of(db, shelf.id or 0):
             prod = product_or_404(db, p.product_id)
             used = depth_used(p.orientation, prod.width_mm, prod.depth_mm)
-            deep = units_deep(shelf.depth_mm, used)
+            deep = units_deep(shelf.depth_mm, used, p.orientation)
             writer.writerow([shelf.elevation_mm, p.x_mm, prod.code, prod.upc, prod.brand,
                              prod.description, prod.width_mm, prod.height_mm, prod.depth_mm,
                              p.facings, p.stack, deep, total_units(p.facings, deep, p.stack),
@@ -70,7 +70,7 @@ def pack_html(db: Session, fixture: Fixture) -> str:
             prod = product_or_404(db, p.product_id)
             w = extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings
             used = depth_used(p.orientation, prod.width_mm, prod.depth_mm)
-            deep = units_deep(shelf.depth_mm, used)
+            deep = units_deep(shelf.depth_mm, used, p.orientation)
             total = total_units(p.facings, deep, p.stack)
             units += total
             tiles.append({

@@ -27,7 +27,18 @@ print("== units (A1 top_stack) ==")
 units = (ROOT / "src/planogram/units.py").read_text() if (ROOT / "src/planogram/units.py").exists() else ""
 check("depth_used special-cases top_stack", 'if orientation == "top_stack"' in units)
 check("units_deep takes orientation", re.search(r"def units_deep\([^)]*orientation", units) is not None)
-check("units_deep returns 1 for top_stack", re.search(r"top_stack[\"\']?\):\s*\n\s*return 1", units) is not None)
+_i = units.find("def units_deep(")
+_j = units.find("\n\ndef ", _i)
+if _i != -1:
+    print("  [INFO] units_deep body:")
+    for _ln in units[_i:_j if _j != -1 else len(units)].splitlines():
+        print(f"  | {_ln}")
+_body = units[_i:_j if _j != -1 else len(units)] if _i != -1 else ""
+_canon = 'if orientation == "top_stack":'
+_pos = _body.find(_canon)
+_after = _pos != -1 and _body[_pos:].split("\n", 1)[-1].strip().startswith("return 1")
+check("units_deep returns 1 for top_stack", _after)
+
 
 print("== errors / models ==")
 errors = (ROOT / "src/planogram/errors.py").read_text()
