@@ -106,7 +106,7 @@ for r in targets:
         if len(top) == 1:
             url, how = top[0][2], "name-match"
         elif top:
-            alts = ", ".join(f"{v} ({u.rsplit('/',1)[-1][:40]})" for _s, v, u, _t in top[:3])
+            alts = ", ".join(f"{v} ({u.rsplit('/',1)[-1][:40]})" for _sc, v, u in top[:3])
             miss.append(f"{r['code']} AMBIGUOUS: {alts}")
             continue
         else:

@@ -46,11 +46,6 @@ AHM029,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholde
 AHM030,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
 AHM031,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
 AHM032,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
-AHM033,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
-AHM034,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
-AHM035,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
-AHM036,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
-AHM037,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
 BTN025,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
 BTN028,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
 BTN032,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
@@ -106,3 +101,4 @@ BTN041,upc,,,819898015269,provisions.coop vendor+title match: Sour Cream Onion M
 FD099,upc,,,042563604486,"provisions.coop: Shampoo Fragrance Free 6/16 Oz (two listings, same barcode)",citymarket.provisions.coop 042563604486
 FD186,upc,,,042563605896,retry: Field Day Ground Black Pepper; UNFI record + name-scan confirm,citymarket.provisions.coop 042563605896
 BTN042,upc,,,081989801314,Back to Nature Whole Cashews 9oz; Kroger-family listings,kroger.com 0081989801315
+FD128,upc,,,042563602635,true UPC from fielddayproducts.com product slug,https://www.fielddayproducts.com/our-products/product.field-day-robust-taste-dark-color-organic-maple-syrup-32-fl-oz-042563602635.html
