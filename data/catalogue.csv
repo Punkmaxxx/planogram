@@ -388,7 +388,7 @@ BRM08,042563400088,Bob's Red Mill,10 Grain Hot Cereal,Cereal,bag24,18.2,0.315
 BRM080,22152008,Bob's Red Mill,Cornstarch Premium Quality,Baking,bag16,7.2,0.3
 BRM081,26890166,Bob's Red Mill,Egg Replacer,Baking,bagChip8,7.6,0.321
 BRM082,24863636,Bob's Red Mill,Flour Organic Whole Grain Buckwheat,Baking,bag24,4.9,0.271
-BRM083,,Bob's Red Mill,Bob'S Better Bar Peanut Butter Jelly & Oats [UNFI-CARLISLE #2369478],Baking,jar4,8.8,0.266
+BRM083,039978019028,Bob's Red Mill,Bob'S Better Bar Peanut Butter Jelly & Oats [UNFI-CARLISLE #2369478],Baking,jar4,8.8,0.266
 BRM084,24194716,Bob's Red Mill,Pancake & Waffle Mix Whole Grain Buttermilk,Baking,box20,4.9,0.294
 BRM085,22151766,Bob's Red Mill,Coconut Unsweetened Shredded,Baking,bagChip8,3.1,0.294
 BRM086,24864213,Bob's Red Mill,Potato Flakes,Baking,bag16,3.1,0.277
@@ -398,17 +398,17 @@ BRM089,25964356,Bob's Red Mill,Oat Flour Gluten Free Whole Grain,Baking,bag16,3.
 BRM09,042563400095,Bob's Red Mill,Muesli,Cereal,cereal15,17.9,0.295
 BRM090,26886954,Bob's Red Mill,Baking Powder Gluten Free Double Acting,Baking,bagChip8,3.8,0.299
 BRM091,26887609,Bob's Red Mill,Hemp Seed Hearts Premium Hulled,Baking,pouch8,5.7,0.28
-BRM092,,Bob's Red Mill,Bob'S Bar Peanut Butter Honey & Oats [UNFI-CARLISLE #2529204],Baking,jar4,8.7,0.287
+BRM092,039978179029,Bob's Red Mill,Bob'S Bar Peanut Butter Honey & Oats [UNFI-CARLISLE #2529204],Baking,jar4,8.7,0.287
 BRM093,17705776,Bob's Red Mill,Oatmeal With Flax & Chia Gluten Free Apple Pieces & Cinnamon,Baking,spice,8.7,0.292
 BRM094,27734063,Bob's Red Mill,Granola Peanut Butter Homestyle,Baking,jar8,7.3,0.282
 BRM095,29544028,Bob's Red Mill,Oo Flour Italian Style Premium,Baking,flour2,7.8,0.282
 BRM096,26887524,Bob's Red Mill,Xanthan Gum,Baking,bagChip8,2.9,0.289
-BRM097,,Bob's Red Mill,Bob'S Bar Peanut Butter Banana & Oats [UNFI-CARLISLE #2369452],Baking,jar4,4.5,0.272
+BRM097,039978099020,Bob's Red Mill,Bob'S Bar Peanut Butter Banana & Oats [UNFI-CARLISLE #2369452],Baking,jar4,4.5,0.272
 BRM098,24864138,Bob's Red Mill,Milk Powder Nonfat Dry Premium Quality,Baking,bag24,7.5,0.328
 BRM099,24864961,Bob's Red Mill,Couscous Tri-Color Pearl,Baking,bag16,4.3,0.301
 BRM10,042563400101,Bob's Red Mill,All Purpose Baking Flour,Baking,flour5,8.7,0.315
 BRM100,22701893,Bob's Red Mill,Steel Cut Oats Whole Grain,Baking,bag24,6.9,0.332
-BRM102,,Bob's Red Mill,Bob'S Bar Peanut Butter Coconut & Oats [UNFI-CARLISLE #2369486],Baking,jar4,9.4,0.332
+BRM102,039978059024,Bob's Red Mill,Bob'S Bar Peanut Butter Coconut & Oats [UNFI-CARLISLE #2369486],Baking,jar4,9.4,0.332
 BRM103,25973266,Bob's Red Mill,Semolina Flour,Baking,bag24,8.4,0.32
 BRM104,22152183,Bob's Red Mill,Potato Starch Premium Quality Unmodified,Baking,bag24,5.3,0.28
 BRM105,26890081,Bob's Red Mill,Yeast Nutritional Large Flakes,Baking,bagPop3,3.0,0.302
@@ -1360,7 +1360,7 @@ NIX019,27556191,Nixie,Sparkling Water Strawberry Hibiscus 3/,Beverages,bottle12,
 NIX020,24787093,Nixie,Sparkling Water Lime Ginger 3/,Beverages,bottle12,24.7,0.331
 NIX021,100130803462,Nixie,Root Beer,Beverages,can12std,25.3,0.317
 PAT001,,Patagonia Provisions,Lemon Garlic & Leeks [UNFI-CARLISLE #3151255],Soups,cartonSoup,6.3,0.282
-PAT002,,Patagonia Provisions,Corn & Salsa [UNFI-CARLISLE #3151263],Soups,cartonSoup,4.9,0.264
+PAT002,810981022355,Patagonia Provisions,Corn & Salsa [UNFI-CARLISLE #3151263],Soups,cartonSoup,4.9,0.264
 PAT003,,Patagonia Provisions,Sardines Coconut Curry [UNFI-CARLISLE #3085081],Soups,cartonSoup,5.9,0.266
 PAT004,31488143,Patagonia Provisions,Crackers Multiseed,Soups,cartonSoup,3.4,0.288
 PAT005,,Patagonia Provisions,White Spicy Anchovies [UNFI-CARLISLE #3038122],Soups,cartonSoup,5.5,0.297
@@ -1368,10 +1368,10 @@ PAT006,,Patagonia Provisions,Spicy Mussels [UNFI-CARLISLE #3030350],Soups,carton
 PAT007,29915521,Patagonia Provisions,Vegan Cheddar Cheeze Crackers,Soups,cartonSoup,5.8,0.252
 PAT008,29683789,Patagonia Provisions,Crackers Organic Rosemary Garlic,Soups,cartonSoup,5.5,0.27
 PAT009,,Patagonia Provisions,Spanish White Anchovies Roasted Garlic [UNFI-CARLISLE #2668796],Soups,cartonSoup,6.6,0.289
-PAT010,,Patagonia Provisions,Anchovies Lemon Olive Spanish White [UNFI-CARLISLE #2668788],Soups,cartonSoup,7.3,0.283
+PAT010,810981021891,Patagonia Provisions,Anchovies Lemon Olive Spanish White [UNFI-CARLISLE #2668788],Soups,cartonSoup,7.3,0.283
 PAT011,29683604,Patagonia Provisions,Crackers Organic Sourdough Sea Salt,Soups,cartonSoup,6.1,0.27
 PAT012,,Patagonia Provisions,Mussels In Olive Oil + Broth Lemon Herb [UNFI-CARLISLE #2474674],Soups,cartonSoup,7.6,0.285
-PAT013,,Patagonia Provisions,Smoked Mussels In Olive Oil + Broth [UNFI-CARLISLE #2474666],Soups,cartonSoup,4.6,0.311
+PAT013,810981021136,Patagonia Provisions,Smoked Mussels In Olive Oil + Broth [UNFI-CARLISLE #2474666],Soups,cartonSoup,4.6,0.311
 PAT014,109810216554,Patagonia Provisions,LEMON CAPER MACKEREL,Soups,cartonSoup,4.7,0.313
 PAT015,109810216790,Patagonia Provisions,Spanish paprika mackerel,Soups,cartonSoup,3.7,0.276
 PAT016,109810211504,Patagonia Provisions,LEMON HERB MUSSELS,Soups,cartonSoup,4.7,0.279
@@ -1387,7 +1387,7 @@ PAT025,109810201468,Patagonia Provisions,"Inca Berry + Almond Organic Bar With B
 PAT026,109810222708,Patagonia Provisions,Sardines in Tomato Sauce,Soups,cartonSoup,3.5,0.296
 PAT027,109810227512,Patagonia Provisions,Smoked jack mackerel,Soups,cartonSoup,6.5,0.3
 PAT028,109810226140,Patagonia Provisions,Bison Stick,Soups,cartonSoup,6.4,0.262
-PCF001,,Everyone,Everyone Hand Soap Pacific Eucalyptus [UNFI-CARLISLE #2859064],Household,cartonSoup,11.6,0.263
+PCF001,5101411120112,Everyone,Everyone Hand Soap Pacific Eucalyptus [UNFI-CARLISLE #2859064],Household,cartonSoup,11.6,0.263
 PCF002,878639013667,Every Man Jack,Every Man Jack Bar Soap Pacific Dive [UNFI-CARLISLE #3087376],Household,cartonSoup,5.6,0.273
 PCF003,31579551,Pacific Foods,Chicken Broth 4 Pack 6/,Soups,cartonSoup,12.4,0.265
 PCF004,26281544,Pacific Foods,Alm Barista Series Unswt,Soups,cartonSoup,12.0,0.303

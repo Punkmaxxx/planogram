@@ -1,0 +1,11 @@
+FD029,reject,OFF candidate was peanut butter - word-overlap trap
+FD030,reject,OFF candidates eggs/mustard - wrong products
+FD173,reject,OFF candidate coconut water - wrong product
+FD175,reject,OFF candidate ginger ALE - trap; spice unresolved
+FD184,reject,OFF candidate cinnamon applesauce - trap
+FD188,reject,OFF candidate crackers - wrong product
+FD199,reject,OFF candidates crackers/coconut water/rice - wrong
+PCF032,reject,"offered 5101411120112 = hand-soap code, not 3in1"
+PAT005,reject,offered lemon-olive anchovy code; flavor mismatch
+PAT006,reject,offered smoked/lemon-herb mussel codes; flavor mismatch
+PAT009,reject,offered lemon-olive anchovy code; roasted-garlic variant unresolved

@@ -63,3 +63,11 @@ FD099,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder
 KET050,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
 W272,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
 W342,blank_upc,,,,fabricated placeholder barcode - unit UPC unknown,placeholder range 4259xxxxxxxx
+BRM083,upc,,,039978019028,upcitemdb: Bob's Better Bar PB Jelly & Oats 1.76oz,verified 039978019028
+BRM092,upc,,,039978179029,OFF score 1.0: PB Honey & Oats Bob's Bar,verified 039978179029
+BRM097,upc,,,039978099020,6 retail listings: 1.76oz single bar,verified 039978099020
+BRM102,upc,,,039978059024,3 listings: PB Coconut & Oats 1.76oz,verified 039978059024
+PCF001,upc,,,5101411120112,OFF 0.86: Everyone Hand Soap Pacific Eucalyptus (EAN-13),verified 5101411120112
+PAT002,upc,,,810981022355,OFF 0.47 name-contains: sardines/beans/corn&salsa,verified 810981022355
+PAT010,upc,,,810981021891,OFF 0.71 exact: Lemon Olive Spanish White Anchovies,verified 810981021891
+PAT013,upc,,,810981021136,OFF 0.60: Smoked Mussels (moderate),verified 810981021136
