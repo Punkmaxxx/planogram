@@ -1027,7 +1027,7 @@ HUM003,28294221,Humble Chips,Potato Chips Original,Snacks,bagChip5,10.9,0.337
 HUM004,31420983,Humble Chips,The Humble Seed Grain Free Everything Crackers,Snacks,boxCracker,10.4,0.303
 HUM005,31420808,Humble Chips,The Humble Seed Crackers Grain Free Garlic Herb,Snacks,boxCracker,11.5,0.34
 HUM006,31420723,Humble Chips,The Humble Seed Cracker Grain Free Sea Salt,Snacks,boxCracker,20.8,0.306
-HUM007,,Humble Chips,Brands Mountain Lavender [UNFI-CARLISLE #2926293],Snacks,bagPop3,14.4,0.305
+HUM007,,Humble Brands,Brands Mountain Lavender [UNFI-CARLISLE #2926293],Personal Care,bagPop3,14.4,0.305
 KA001,30680203,King Arthur,Pretzel Bites Mix Kit Soft & Chewy,Baking,box16,5.8,0.273
 KA002,29521661,King Arthur,Pizza Flour Gluten Free,Baking,bag32,8.9,0.273
 KA003,26247328,King Arthur,Rye Flour Organic Classic Medium,Baking,flour2,2.7,0.323
@@ -1387,8 +1387,8 @@ PAT025,109810201468,Patagonia Provisions,"Inca Berry + Almond Organic Bar With B
 PAT026,109810222708,Patagonia Provisions,Sardines in Tomato Sauce,Soups,cartonSoup,3.5,0.296
 PAT027,109810227512,Patagonia Provisions,Smoked jack mackerel,Soups,cartonSoup,6.5,0.3
 PAT028,109810226140,Patagonia Provisions,Bison Stick,Soups,cartonSoup,6.4,0.262
-PCF001,,Pacific Foods,Everyone Hand Soap Pacific Eucalyptus [UNFI-CARLISLE #2859064],Soups,cartonSoup,11.6,0.263
-PCF002,,Pacific Foods,Every Man Jack Bar Soap Pacific Dive [UNFI-CARLISLE #3087376],Soups,cartonSoup,5.6,0.273
+PCF001,,Everyone,Everyone Hand Soap Pacific Eucalyptus [UNFI-CARLISLE #2859064],Household,cartonSoup,11.6,0.263
+PCF002,878639013667,Every Man Jack,Every Man Jack Bar Soap Pacific Dive [UNFI-CARLISLE #3087376],Household,cartonSoup,5.6,0.273
 PCF003,31579551,Pacific Foods,Chicken Broth 4 Pack 6/,Soups,cartonSoup,12.4,0.265
 PCF004,26281544,Pacific Foods,Alm Barista Series Unswt,Soups,cartonSoup,12.0,0.303
 PCF005,25441383,Pacific Foods,Original Oat Bev Barista,Soups,cartonSoup,12.5,0.279
@@ -1411,13 +1411,13 @@ PCF021,29975754,Pacific Foods,Chicken Broth Organic Value Size,Soups,cartonSoup,
 PCF022,27584569,Pacific Foods,Oceans Halo Pacific Kombu Organic,Soups,cartonSoup,9.7,0.291
 PCF023,29975679,Pacific Foods,Chicken Broth Organic Low Sodium Value Size,Soups,cartonSoup,12.7,0.301
 PCF024,29838158,Pacific Foods,Bone Broth Organic Chicken,Soups,cartonSoup,8.9,0.297
-PCF025,,Pacific Foods,Emerald Cove Arame Pacific [UNFI-CARLISLE #1140706],Soups,cartonSoup,7.9,0.281
+PCF025,,Emerald Cove,Emerald Cove Arame Pacific [UNFI-CARLISLE #1140706],Grocery,cartonSoup,7.9,0.281
 PCF027,28865704,Pacific Foods,Soup Organic Wheat Bean Verde Chili,Soups,cartonSoup,6.4,0.262
 PCF028,02749693,Pacific Foods,Ultra Soy Milk Original Plant-Based,Soups,cartonSoup,10.8,0.274
-PCF029,,Pacific Foods,Emerald Cove Seaweed Dried Pacific Kombu [UNFI-CARLISLE #0939082],Soups,cartonSoup,5.9,0.292
-PCF030,,Pacific Foods,Emerald Cove Seaweed Pacific Wakame [UNFI-CARLISLE #0939280],Soups,cartonSoup,8.7,0.299
+PCF029,,Emerald Cove,Emerald Cove Seaweed Dried Pacific Kombu [UNFI-CARLISLE #0939082],Grocery,cartonSoup,5.9,0.292
+PCF030,,Emerald Cove,Emerald Cove Seaweed Pacific Wakame [UNFI-CARLISLE #0939280],Grocery,cartonSoup,8.7,0.299
 PCF031,11085058,Pacific Foods,Soup Organic Creamy Cashew Carrot Ginger,Soups,cartonSoup,7.4,0.283
-PCF032,,Pacific Foods,Everyone Pacific Eucalyptus 3In1 Soap [UNFI-CARLISLE #2859072],Soups,cartonSoup,7.9,0.267
+PCF032,,Everyone,Everyone Pacific Eucalyptus 3In1 Soap [UNFI-CARLISLE #2859072],Household,cartonSoup,7.9,0.267
 PCF033,23993686,Pacific Foods,Safe Catch Salmon No Salt Added Pacific Pink Skinless & Boneless Wild,Soups,cartonSoup,9.6,0.269
 PCF034,16701083,Pacific Foods,Coconut Milk Original Organic Plant-Based,Soups,cartonSoup,9.2,0.271
 PCF035,28543701,Pacific Foods,Soup Organic Hearty Vegetable,Soups,cartonSoup,10.7,0.305

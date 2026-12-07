@@ -1,0 +1,8 @@
+code,action,new_brand,new_category,new_upc,reason,source
+HUM007,rebrand,Humble Brands,Personal Care,,Humble Brands Mountain Lavender deodorant 2.5oz; humblebrands.com + Walmart + Target listings,https://humblebrands.com/products/mountain-lavender-natural-deodorant
+PCF001,rebrand,Everyone,Household,,Everyone Hand Soap Pacific Eucalyptus is EO Products' brand,https://www.eoproducts.com/products/everyone-pacific-eucalyptus-hand-soap
+PCF032,rebrand,Everyone,Household,,Everyone Pacific Eucalyptus 3in1 Soap is EO Products' brand,https://www.eoproducts.com/products/pacific-eucalyptus-3in1-soap
+PCF002,rebrand+upc,Every Man Jack,Household,878639013667,Every Man Jack Cold Plunge Pacific Dive 5oz bar soap; check-digit valid; two retail listings agree,https://www.herbspro.com/products/pacific-dive-bar-soap-288086
+PCF025,rebrand,Emerald Cove,Grocery,,Emerald Cove is Great Eastern Sun's seaweed brand,https://great-eastern-sun.com/collections/emerald-cove
+PCF029,rebrand,Emerald Cove,Grocery,,Emerald Cove Pacific Kombu,see PCF025
+PCF030,rebrand,Emerald Cove,Grocery,,Emerald Cove Pacific Wakame,see PCF025
