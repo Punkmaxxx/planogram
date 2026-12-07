@@ -21,7 +21,7 @@ class FixtureOut(BaseModel):
 
 class ShelfIn(BaseModel):
     elevation_mm: int = Field(ge=0)
-    depth_mm: int = Field(default=450, ge=80, le=900)
+    depth_mm: int = Field(default=600, ge=80, le=900)
     load_g: int = Field(default=150_000, ge=5_000, le=200_000)
 
 

@@ -84,10 +84,10 @@ def test_delete_shelf_removes_its_proposals(client, product, shelf, db):
     assert db.exec(select(ProposalRow)).all() == []
 
 
-def test_shelf_depth_defaults_to_450(client):
+def test_shelf_depth_defaults_to_600(client):
     fx = client.post("/api/v1/fixtures", json={"name": "B", "width_mm": 1200, "height_mm": 1800}).json()
     sh = client.post(f"/api/v1/fixtures/{fx['id']}/shelves", json={"elevation_mm": 300}).json()
-    assert sh["depth_mm"] == 450
+    assert sh["depth_mm"] == 600
 
 
 def test_facings_bound_is_six(client, product, shelf):
