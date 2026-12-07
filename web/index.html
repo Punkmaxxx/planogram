@@ -265,7 +265,8 @@ function render() {
     for (const p of s.placements) {
       const prod = S.byId.get(p.product_id); if (!prod) continue;
       const gap = isGap(prod);
-      const ph = gap ? Math.min(40, bandH) : Math.min(prod.height_mm * scale, bandH);
+      const unitH = prod.height_mm * scale;
+      const ph = gap ? Math.min(40, bandH) : Math.min(unitH * p.stack, bandH);
       const px = p.x_mm * scale, py = y - ph;
       const totalW = Math.max(2, p.extent_mm * scale);
       const unitW = totalW / p.facings;
@@ -281,15 +282,24 @@ function render() {
       if (hasSprite(prod.code)) {
         for (let f = 0; f < p.facings; f++) {
           const fx = px + f * unitW;
-          g += `<svg x="${fx}" y="${py}" width="${unitW}" height="${ph}" overflow="hidden"
-                  preserveAspectRatio="none">
-                  <image href="/static/sprites/${esc(prod.code)}.webp" width="${unitW}" height="${ph}"
-                    preserveAspectRatio="none"/></svg>`;
+          for (let s = 0; s < p.stack; s++) {
+            const sy = y - (s + 1) * unitH;
+            if (sy < py) continue;
+            g += `<svg x="${fx}" y="${sy}" width="${unitW}" height="${unitH}" overflow="hidden"
+                    preserveAspectRatio="none">
+                    <image href="/static/sprites/${esc(prod.code)}.webp" width="${unitW}" height="${unitH}"
+                      preserveAspectRatio="none"/></svg>`;
+          }
           if (f) g += `<line x1="${fx}" x2="${fx}" y1="${py}" y2="${y}"
                          stroke="#fff" stroke-opacity=".45" stroke-width="1"/>`;
         }
+        for (let s = 1; s < p.stack; s++) {
+          const sy = y - s * unitH;
+          if (sy > py) g += `<line x1="${px}" x2="${px + totalW}" y1="${sy}" y2="${sy}"
+                         stroke="#fff" stroke-opacity=".35" stroke-width="1"/>`;
+        }
       }
-      g += `<text x="${px + 2}" y="${y - 3}" font-size="7" fill="#fff">${p.facings}f·${p.units_deep}d</text>`;
+      g += `<text x="${px + 2}" y="${y - 3}" font-size="7" fill="#fff">${p.facings}f·${p.units_deep}d${p.stack > 1 ? '·' + p.stack + 's' : ''}</text>`;
     }
   });
 
