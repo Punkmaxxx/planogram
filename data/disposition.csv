@@ -84,16 +84,10 @@ PAT012,upc,,,810981021150,"provisions.coop Shopify barcode, SKU==UNFI number",ci
 BTN028,upc,,,819898015252,provisions.coop vendor+title match: Garlic And Herb Mini Crackers,citymarket.provisions.coop 819898015252
 BTN041,upc,,,819898015269,provisions.coop vendor+title match: Sour Cream Onion Mini Crackers,citymarket.provisions.coop 819898015269
 BTN042,upc,,,081989801314,Back to Nature Whole Cashews 9oz; Kroger-family listings,kroger.com 0081989801315
-FD113,upc,,,042563605704,dedupe-round mismatch fix,manual review
-FD115,upc,,,042563602208,dedupe-round mismatch fix,manual review
-FD65,upc,,,042563606039,dedupe-round mismatch fix,manual review
-FD86,upc,,,042563602888,dedupe-round mismatch fix,manual review
-FD17,upc,,,042563603991,dedupe-round mismatch fix,manual review
-FD068,upc,,,042563606435,dedupe-round mismatch fix,manual review
-FD297,upc,,,042563600662,dedupe-round mismatch fix,manual review
-FD305,upc,,,042563600655,dedupe-round mismatch fix,manual review
-FD161,upc,,,042563606473,dedupe-round mismatch fix,manual review
-FD162,upc,,,042563604844,dedupe-round mismatch fix,manual review
-FD163,upc,,,042563604936,dedupe-round mismatch fix,manual review
-FD297,remove,,,,duplicate row: same product as the kept family row,dedupe round
-FD267,remove,,,,duplicate row: same product as the kept family row,dedupe round
+FD243,remove,,,,verified same-product duplicate (dedupe round 2),manual review of sitemap pairs
+FD194,remove,,,,verified same-product duplicate (dedupe round 2),manual review of sitemap pairs
+FD113,remove,,,,verified same-product duplicate (dedupe round 2),manual review of sitemap pairs
+FD122,remove,,,,verified same-product duplicate (dedupe round 2),manual review of sitemap pairs
+FD161,remove,,,,verified same-product duplicate (dedupe round 2),manual review of sitemap pairs
+FD107,remove,,,,verified same-product duplicate (dedupe round 2),manual review of sitemap pairs
+FD109,remove,,,,verified same-product duplicate (dedupe round 2),manual review of sitemap pairs
