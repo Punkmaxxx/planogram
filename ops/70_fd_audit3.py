@@ -17,6 +17,8 @@ GO = "--go" in sys.argv
 BASE = "https://www.fielddayproducts.com"
 TOK = re.compile(r"[a-z0-9]+")
 BRACK = re.compile(r"\[[^\]]*\]")
+PIN = {"FD113": "042563605704",   # crunchy ALMOND butter unit
+       "FD66": "042563600655"}    # mini twist (not skinny stick)
 REJECT = {"FD221", "FD086"}   # butter/12 and baked-classic: desc too mangled
 SKIP = {"FD128"}              # maple syrup: size decision still pending
 
@@ -53,8 +55,9 @@ for r in rows:
         continue
     upc = (r["upc"] or "").strip()
     p = parse(upc) if upc.isdigit() else None
-    url = by_upc.get(p.value) if p else None
-    how = "upc-exact"
+    url = by_upc.get(PIN[code], "") if code in PIN else (
+        by_upc.get(p.value) if p else None)
+    how = "pinned" if code in PIN else "upc-exact"
     if url is not None:
         sm = re.search(r"product\.([a-z0-9-]+)-\d{8,14}\.html$", url)
         stoks = set(TOK.findall(sm.group(1))) if sm else set()
@@ -82,8 +85,11 @@ for r in rows:
             continue
         val, (c, pr, u) = ranked[0][0], ranked[0][1]
         fills.append((code, val, f"name-match (was {upc!r})"))
-    elif p.value != upc:
-        fills.append((code, p.value, f"upc-exact corrected (was {upc!r})"))
+    elif url is not None:
+        sv = re.search(r"-(\d{8,14})\.html$", url)
+        sv = parse(sv.group(1)) if sv else None
+        if sv and sv.value != upc:
+            fills.append((code, sv.value, f"{how} corrected (was {upc!r})"))
 
 print(f"clean fills: {len(fills)}   ambiguous: {len(ambiguous)}   "
       f"unresolved: {len(unresolved)}\n")
