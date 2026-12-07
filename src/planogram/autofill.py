@@ -106,6 +106,7 @@ def propose(
     existing: list[Span],
     candidates: list[Candidate],
     rules: list[Rule],
+    brand_widths: dict[str, int] | None = None,
     randomness: float = 0.0,
     seed: int | None = None,
 ) -> Proposal:
@@ -126,7 +127,8 @@ def propose(
     rejected: list[Rejection] = []
     occupied = list(existing)
     remaining = load_headroom_g
-    brand_used: dict[str, int] = {}
+    # a part-full shelf counts toward the cap: seed with existing widths
+    brand_used: dict[str, int] = dict(brand_widths or {})
 
     for idx, c in enumerate(ordered):
         if c.height_mm > band_mm:

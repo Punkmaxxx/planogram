@@ -1,5 +1,5 @@
 """A1: top_stack is one deep; front/side arithmetic unchanged."""
-from planogram.units import depth_used, extent, total_units, units_deep
+from planogram.units import depth_used, total_units, units_deep
 
 
 def test_top_stack_depth_used_is_zero() -> None:

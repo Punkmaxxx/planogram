@@ -26,3 +26,4 @@ index.html.bak*
 *.db.prenorm*
 *.db.before-rebuild-*
 .audit/
+planogram.db*

@@ -149,24 +149,39 @@ def create_shelf(fixture_id: int, body: ShelfIn, db: Session = Depends(db_dep)) 
 
 
 @router.patch("/shelves/{shelf_id}")
-def patch_shelf(shelf_id: int, body: ShelfPatch, db: Session = Depends(db_dep)) -> dict[str, Any]:
+def patch_shelf(
+    shelf_id: int, body: ShelfPatch, db: Session = Depends(db_dep)
+) -> dict[str, Any]:
     shelf = shelf_or_404(db, shelf_id)
     fixture = fixture_or_404(db, shelf.fixture_id)
     data = body.model_dump(exclude_none=True)
     if not data:
         return {"id": shelf.id, "elevation_mm": shelf.elevation_mm,
-                "depth_mm": shelf.depth_mm, "load_g": shelf.load_g}
+                "depth_mm": shelf.depth_mm, "load_g": shelf.load_g,
+                "warnings": []}
     elevation = data.get("elevation_mm", shelf.elevation_mm)
     if elevation >= fixture.height_mm:
-        raise TooTall(f"elevation {inch(elevation)} outside height {inch(fixture.height_mm)}")
+        raise TooTall(
+            f"elevation {inch(elevation)} outside height {inch(fixture.height_mm)}"
+        )
     for key, value in data.items():
         setattr(shelf, key, value)
-    db.add(shelf)
     _invalidate(fixture, db)
+    warnings: list[str] = []
+    for p in placements_of(db, shelf_id):
+        prod = product_or_404(db, p.product_id)
+        if depth_used(p.orientation, prod.width_mm, prod.depth_mm) > shelf.depth_mm:
+            warnings.append(f"{prod.code} no longer fits depth {shelf.depth_mm}")
+        if prod.height_mm * p.stack > band_of(db, shelf):
+            warnings.append(f"{prod.code} stack {p.stack} exceeds band")
+    if load_of(db, shelf) > shelf.load_g:
+        warnings.append("shelf load exceeds new rating")
+    db.add(shelf)
     db.commit()
     db.refresh(shelf)
     return {"id": shelf.id, "elevation_mm": shelf.elevation_mm,
-            "depth_mm": shelf.depth_mm, "load_g": shelf.load_g}
+            "depth_mm": shelf.depth_mm, "load_g": shelf.load_g,
+            "warnings": warnings}
 
 
 @router.delete("/shelves/{shelf_id}", status_code=204)
@@ -396,6 +411,11 @@ def autofill_shelf(
                            p.weight_g, p.velocity, p.margin)
         for p in catalogue(db, brand, category) if p.id not in here and p.brand != "Gap"
     ]
+    brand_widths: dict[str, int] = {}
+    for p in placements_of(db, shelf_id):
+        prod = product_or_404(db, p.product_id)
+        w = extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings
+        brand_widths[prod.brand] = brand_widths.get(prod.brand, 0) + w
     proposal = autofill.propose(
         shelf_width_mm=fixture.width_mm,
         shelf_depth_mm=shelf.depth_mm,
@@ -405,6 +425,7 @@ def autofill_shelf(
         candidates=cands,
         randomness=randomness,
         rules=rules(db),
+        brand_widths=brand_widths,
     )
     payload = {
         "items": [asdict(i) for i in proposal.items],
@@ -562,6 +583,8 @@ def move_placement(
     if index is None:
         raise NotFound(f"placement {placement_id} not on shelf {shelf.id}")
 
+    if p.locked:
+        raise FacingsOutOfRange("placement is locked; unlock before moving")
     if body.before_id is not None:
         target = next((i for i, r in enumerate(rows) if r.id == body.before_id), None)
         if target is None:
@@ -583,10 +606,30 @@ def move_placement(
     rows.pop(index)
     rows.insert(new_index, p)
 
+    # locked rows are fixed obstacles; unlocked rows pack the gaps in order
+    locked_ids = {r.id for r in rows if r.locked}
+    locked_spans = sorted((r.x_mm, r.x_mm + widths[r.id])
+                          for r in rows if r.locked)
+    free: list[tuple[int, int]] = []
     cursor = 0
+    for start, end in locked_spans:
+        if start > cursor:
+            free.append((cursor, start))
+        cursor = max(cursor, end)
+    if cursor < fixture.width_mm:
+        free.append((cursor, fixture.width_mm))
+    gi = 0
     for r in rows:
-        r.x_mm = cursor
-        cursor += widths[r.id]
+        if r.id in locked_ids:
+            continue
+        w = widths[r.id]
+        while gi < len(free) and free[gi][1] - free[gi][0] < w:
+            gi += 1
+        if gi >= len(free):
+            raise InsufficientWidth(fixture.width_mm, w)
+        r.x_mm = free[gi][0]
+        free[gi] = (free[gi][0] + w, free[gi][1])
+    for r in rows:
         db.add(r)
     _invalidate(fixture, db)
     db.commit()
