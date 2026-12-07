@@ -424,7 +424,7 @@ BRM114,26889924,Bob's Red Mill,Active Dry Yeast Gluten Free,Baking,bagChip8,4.1,
 BRM115,26887036,Bob's Red Mill,Baking Soda Gluten Free,Baking,bag16,7.9,0.285
 BRM116,22859068,Bob's Red Mill,Baking Flour 1 To 1 Gluten Free,Baking,flour2,6.4,0.295
 BRM117,24865616,Bob's Red Mill,Polenta Organic Yellow Corn,Baking,bag24,8.6,0.286
-BRM118,,Bob's Red Mill,Bob'S Better Bar Peanut Butter Chocolate & Oats [UNFI-CARLISLE #2369460],Baking,jar4,9.4,0.321
+BRM118,039978039026,Bob's Red Mill,Bob'S Better Bar Peanut Butter Chocolate & Oats [UNFI-CARLISLE #2369460],Baking,jar4,9.4,0.321
 BRM119,22153098,Bob's Red Mill,Tapioca Flour Finely Ground,Baking,bag16,5.9,0.306
 BRM12,042563400125,Bob's Red Mill,Whole Wheat Flour,Baking,flour5,5.7,0.308
 BRM120,24426060,Bob's Red Mill,Granola Lemon Blueberry Homestyle,Baking,bagChip8,8.3,0.323
@@ -635,10 +635,10 @@ FD025,32520200,Field Day,Tomato Basil Soup,Soups,cartonSoup,23.7,0.303
 FD026,32520385,Field Day,Lentil Soup,Soups,cartonSoup,27.4,0.31
 FD027,32520460,Field Day,Cream Of Mushroom Soup,Soups,cartonSoup,23.1,0.272
 FD028,32686463,Field Day,Paper Napkn White 100% Recyc,Canned Goods,can12std,23.4,0.273
-FD029,,Field Day,Crushed Red Pepper [UNFI-CARLISLE #3084944],Canned Goods,spice,21.5,0.294
+FD029,042563606459,Field Day,Crushed Red Pepper [UNFI-CARLISLE #3084944],Canned Goods,spice,21.5,0.294
 FD03,042563600037,Field Day,Organic Canned Dark Red Kidney Beans,Canned Goods,can15,24.3,0.273
-FD030,,Field Day,Ground Nutmeg [UNFI-CARLISLE #3084951],Canned Goods,spice,33.2,0.268
-FD031,,Field Day,Smoked Paprika [UNFI-CARLISLE #3089257],Canned Goods,spice,36.3,0.293
+FD030,042563606466,Field Day,Ground Nutmeg [UNFI-CARLISLE #3084951],Canned Goods,spice,33.2,0.268
+FD031,042563606473,Field Day,Smoked Paprika [UNFI-CARLISLE #3089257],Canned Goods,spice,36.3,0.293
 FD032,32135435,Field Day,Sweet Potato Fries,Canned Goods,can15,16.5,0.251
 FD033,30797048,Field Day,Gravy Turkey Heat N Serve,Canned Goods,can12std,33.6,0.251
 FD034,30797123,Field Day,Gravy Mushroom Heat N Serve,Canned Goods,can12std,23.5,0.264
@@ -792,21 +792,21 @@ FD17,042563600174,Field Day,Organic Canned Crushed Tomato with Basil,Canned Good
 FD170,30209060,Field Day,Vinegar Red Wine,Canned Goods,bottle17,35.9,0.258
 FD171,16303751,Field Day,Blueberry,Canned Goods,can15,35.6,0.247
 FD172,25801408,Field Day,Flour Coconut,Canned Goods,bag16,20.5,0.303
-FD173,,Field Day,Curry Powder [UNFI-CARLISLE #2520559],Canned Goods,spice,29.6,0.267
+FD173,042563604813,Field Day,Curry Powder [UNFI-CARLISLE #2520559],Canned Goods,spice,29.6,0.267
 FD174,30209220,Field Day,Oil Avocado Cooking Spray,Canned Goods,bottle5,28.0,0.295
-FD175,,Field Day,Ginger Ground [UNFI-CARLISLE #2520682],Canned Goods,spice,26.7,0.252
+FD175,042563604943,Field Day,Ginger Ground [UNFI-CARLISLE #2520682],Canned Goods,spice,26.7,0.252
 FD176,042563604899,Field Day,Coriander [UNFI-CARLISLE #2520633],Canned Goods,spice,26.7,0.265
 FD177,12348558,Field Day,Light Butter 12/,Canned Goods,can5,32.7,0.263
 FD178,25347746,Field Day,Light Red Kidney Beans,Canned Goods,can15,21.7,0.261
 FD18,042563600181,Field Day,Organic Canned Tomato Sauce,Canned Goods,bottle17,19.8,0.311
 FD181,17920353,Field Day,Coconut Oil Cooking Spray,Canned Goods,bottle5,30.6,0.3
-FD182,,Field Day,Oregano [UNFI-CARLISLE #2520617],Canned Goods,spice,19.7,0.301
+FD182,042563604875,Field Day,Oregano [UNFI-CARLISLE #2520617],Canned Goods,spice,19.7,0.301
 FD183,17920018,Field Day,Canola Oil Cooking Spray,Canned Goods,bottle5,24.6,0.281
-FD184,,Field Day,Cinnamon [UNFI-CARLISLE #2520690],Canned Goods,spice,18.2,0.282
+FD184,042563604950,Field Day,Cinnamon [UNFI-CARLISLE #2520690],Canned Goods,spice,18.2,0.282
 FD185,10199008,Field Day,Diced Pears 6/,Canned Goods,can5,26.3,0.291
 FD186,,Field Day,Pepper Black Ground [UNFI-CARLISLE #2826360],Canned Goods,spice,36.2,0.249
-FD187,,Field Day,Cayenne Pepper [UNFI-CARLISLE #2520641],Canned Goods,spice,16.5,0.259
-FD188,,Field Day,Turmeric Ground [UNFI-CARLISLE #2520609],Canned Goods,spice,17.6,0.306
+FD187,042563604905,Field Day,Cayenne Pepper [UNFI-CARLISLE #2520641],Canned Goods,spice,16.5,0.259
+FD188,042563604868,Field Day,Turmeric Ground [UNFI-CARLISLE #2520609],Canned Goods,spice,17.6,0.306
 FD189,17773416,Field Day,Instant Oatmeal Variety Pack,Canned Goods,bagChip8,34.4,0.294
 FD19,042563600198,Field Day,Organic Canned Tomato Paste,Canned Goods,can5,27.0,0.253
 FD190,042563604837,Field Day,Chili Powder [UNFI-CARLISLE #2520575],Canned Goods,spice,35.0,0.281
@@ -818,7 +818,7 @@ FD195,10531495,Field Day,Brown Rice Penne,Canned Goods,bagChip8,30.4,0.278
 FD196,25884401,Field Day,Ground Coffee - Sumatra,Canned Goods,can12std,18.3,0.247
 FD197,10531075,Field Day,Brown Rice Spaghetti,Canned Goods,bagChip8,33.7,0.264
 FD198,17088909,Field Day,Black Bean & Corn,Canned Goods,can15,16.3,0.249
-FD199,,Field Day,Onion Powder [UNFI-CARLISLE #2520567],Canned Goods,spice,34.4,0.254
+FD199,042563604820,Field Day,Onion Powder [UNFI-CARLISLE #2520567],Canned Goods,spice,34.4,0.254
 FD20,042563600204,Field Day,Organic Canned Diced Tomato No Salt,Canned Goods,bag16,29.8,0.264
 FD200,06421731,Field Day,Sea Salt Mediterranean Coarse,Canned Goods,bag24,18.5,0.269
 FD201,25954036,Field Day,Dried Sweetened Cranberries,Canned Goods,can5,16.5,0.29
@@ -1318,24 +1318,24 @@ MN028,544010043232,Mi Nina,Spicy Roasted Tomato Salsa,Salsas,jar13,12.4,0.375
 MN030,544030000260,Mi Nina,Spicy Chipotle Lime White Corn Tortilla Chips,Salsas,jar13,6.1,0.318
 MN031,544010004004,Mi Nina,Pico de Gallo Tortilla Chips,Salsas,jar13,13.4,0.299
 MN032,544010042624,Mi Nina,Cinnamon Churro Chips,Salsas,jar13,10.7,0.372
-NFR001,,Native Forest,Papaya Chunks [UNFI-CARLISLE #0726323],Canned Goods,can15,12.6,0.297
+NFR001,043182008563,Native Forest,Papaya Chunks [UNFI-CARLISLE #0726323],Canned Goods,can15,12.6,0.297
 NFR002,043182008549,Native Forest,Pineapple Crushed [UNFI-CARLISLE #0771717],Canned Goods,can15,16.4,0.269
 NFR003,05616398,Native Forest,Coconut Milk Organic Unsweetened,Canned Goods,can110,18.7,0.253
-NFR004,,Native Forest,Tropical Fruit Salad 100% Organic [UNFI-CARLISLE #0726331],Canned Goods,can15,15.1,0.31
+NFR004,043182008570,Native Forest,Tropical Fruit Salad 100% Organic [UNFI-CARLISLE #0726331],Canned Goods,can15,15.1,0.31
 NFR005,713556000232,Native Forest,Coconut Milk Powder [UNFI-CARLISLE #1642917],Canned Goods,can5,17.5,0.295
 NFR006,02699363,Native Forest,Mushrooms Organic White Pieces & Stems,Canned Goods,can5,12.3,0.277
-NFR007,,Native Forest,Artichoke Hearts Quartered & Marinated [UNFI-CARLISLE #0455295],Canned Goods,can5,12.1,0.298
+NFR007,043182008945,Native Forest,Artichoke Hearts Quartered & Marinated [UNFI-CARLISLE #0455295],Canned Goods,can5,12.1,0.298
 NFR008,043182008341,Native Forest,Bamboo Shoots Organic Sliced [UNFI-CARLISLE #1862366],Canned Goods,can15,15.4,0.279
 NFR009,043182008525,Native Forest,Pineapple Slices 100% Organic [UNFI-CARLISLE #0544676],Canned Goods,can15,18.0,0.288
 NFR010,01771398,Native Forest,Coconut Milk Organic Light Unsweetened,Canned Goods,can15,18.2,0.29
-NFR011,,Native Forest,Artichoke Hearts Whole [UNFI-CARLISLE #0187351],Canned Goods,can12std,15.8,0.301
+NFR011,043182008921,Native Forest,Artichoke Hearts Whole [UNFI-CARLISLE #0187351],Canned Goods,can12std,15.8,0.301
 NFR012,27882559,Native Forest,Simple Coconut Cream,Canned Goods,can15,19.1,0.255
 NFR013,12508518,Native Forest,Coconut Cream,Canned Goods,can5,10.7,0.278
-NFR014,,Native Forest,Orange Segments 100% Organic Mandarin [UNFI-CARLISLE #0555771],Canned Goods,can12std,10.7,0.27
-NFR015,,Native Forest,Jackfruit Organic Original Young [UNFI-CARLISLE #1611722],Canned Goods,can15,10.2,0.256
+NFR014,043182008686,Native Forest,Orange Segments 100% Organic Mandarin [UNFI-CARLISLE #0555771],Canned Goods,can12std,10.7,0.27
+NFR015,043182008693,Native Forest,Jackfruit Organic Original Young [UNFI-CARLISLE #1611722],Canned Goods,can15,10.2,0.256
 NFR016,043182008365,Native Forest,Water Chestnuts Organic Sliced [UNFI-CARLISLE #1796408],Canned Goods,can12std,12.0,0.265
-NFR017,,Native Forest,Pineapple Chunks 100% Organic [UNFI-CARLISLE #0771733],Canned Goods,can15,9.6,0.281
-NFR018,,Native Forest,Artichoke Hearts Quartered [UNFI-CARLISLE #0187278],Canned Goods,can15,12.7,0.26
+NFR017,043182008518,Native Forest,Pineapple Chunks 100% Organic [UNFI-CARLISLE #0771733],Canned Goods,can15,9.6,0.281
+NFR018,043182008914,Native Forest,Artichoke Hearts Quartered [UNFI-CARLISLE #0187278],Canned Goods,can15,12.7,0.26
 NFR019,09679849,Native Forest,Hearts Of Palm Organic,Canned Goods,can15,10.9,0.289
 NFR020,01771138,Native Forest,Coconut Milk Organic Unsweetened Classic,Canned Goods,can15,17.7,0.265
 NIX001,32662856,Nixie,Strawberry Cream Soda,Beverages,can12std,17.2,0.311
@@ -1359,18 +1359,18 @@ NIX018,29107278,Nixie,Sparkling Water Black Cherry Lime 3/,Beverages,bottle12,17
 NIX019,27556191,Nixie,Sparkling Water Strawberry Hibiscus 3/,Beverages,bottle12,26.3,0.334
 NIX020,24787093,Nixie,Sparkling Water Lime Ginger 3/,Beverages,bottle12,24.7,0.331
 NIX021,100130803462,Nixie,Root Beer,Beverages,can12std,25.3,0.317
-PAT001,,Patagonia Provisions,Lemon Garlic & Leeks [UNFI-CARLISLE #3151255],Soups,cartonSoup,6.3,0.282
+PAT001,810981022379,Patagonia Provisions,Lemon Garlic & Leeks [UNFI-CARLISLE #3151255],Soups,cartonSoup,6.3,0.282
 PAT002,810981022355,Patagonia Provisions,Corn & Salsa [UNFI-CARLISLE #3151263],Soups,cartonSoup,4.9,0.264
-PAT003,,Patagonia Provisions,Sardines Coconut Curry [UNFI-CARLISLE #3085081],Soups,cartonSoup,5.9,0.266
+PAT003,810981022294,Patagonia Provisions,Sardines Coconut Curry [UNFI-CARLISLE #3085081],Soups,cartonSoup,5.9,0.266
 PAT004,31488143,Patagonia Provisions,Crackers Multiseed,Soups,cartonSoup,3.4,0.288
-PAT005,,Patagonia Provisions,White Spicy Anchovies [UNFI-CARLISLE #3038122],Soups,cartonSoup,5.5,0.297
-PAT006,,Patagonia Provisions,Spicy Mussels [UNFI-CARLISLE #3030350],Soups,cartonSoup,6.1,0.27
+PAT005,810981022126,Patagonia Provisions,White Spicy Anchovies [UNFI-CARLISLE #3038122],Soups,cartonSoup,5.5,0.297
+PAT006,810981022119,Patagonia Provisions,Spicy Mussels [UNFI-CARLISLE #3030350],Soups,cartonSoup,6.1,0.27
 PAT007,29915521,Patagonia Provisions,Vegan Cheddar Cheeze Crackers,Soups,cartonSoup,5.8,0.252
 PAT008,29683789,Patagonia Provisions,Crackers Organic Rosemary Garlic,Soups,cartonSoup,5.5,0.27
-PAT009,,Patagonia Provisions,Spanish White Anchovies Roasted Garlic [UNFI-CARLISLE #2668796],Soups,cartonSoup,6.6,0.289
+PAT009,810981021907,Patagonia Provisions,Spanish White Anchovies Roasted Garlic [UNFI-CARLISLE #2668796],Soups,cartonSoup,6.6,0.289
 PAT010,810981021891,Patagonia Provisions,Anchovies Lemon Olive Spanish White [UNFI-CARLISLE #2668788],Soups,cartonSoup,7.3,0.283
 PAT011,29683604,Patagonia Provisions,Crackers Organic Sourdough Sea Salt,Soups,cartonSoup,6.1,0.27
-PAT012,,Patagonia Provisions,Mussels In Olive Oil + Broth Lemon Herb [UNFI-CARLISLE #2474674],Soups,cartonSoup,7.6,0.285
+PAT012,810981021150,Patagonia Provisions,Mussels In Olive Oil + Broth Lemon Herb [UNFI-CARLISLE #2474674],Soups,cartonSoup,7.6,0.285
 PAT013,810981021136,Patagonia Provisions,Smoked Mussels In Olive Oil + Broth [UNFI-CARLISLE #2474666],Soups,cartonSoup,4.6,0.311
 PAT014,109810216554,Patagonia Provisions,LEMON CAPER MACKEREL,Soups,cartonSoup,4.7,0.313
 PAT015,109810216790,Patagonia Provisions,Spanish paprika mackerel,Soups,cartonSoup,3.7,0.276
@@ -1414,8 +1414,8 @@ PCF024,29838158,Pacific Foods,Bone Broth Organic Chicken,Soups,cartonSoup,8.9,0.
 PCF025,023547916313,Emerald Cove,Emerald Cove Arame Pacific [UNFI-CARLISLE #1140706],Grocery,cartonSoup,7.9,0.281
 PCF027,28865704,Pacific Foods,Soup Organic Wheat Bean Verde Chili,Soups,cartonSoup,6.4,0.262
 PCF028,02749693,Pacific Foods,Ultra Soy Milk Original Plant-Based,Soups,cartonSoup,10.8,0.274
-PCF029,,Emerald Cove,Emerald Cove Seaweed Dried Pacific Kombu [UNFI-CARLISLE #0939082],Grocery,cartonSoup,5.9,0.292
-PCF030,,Emerald Cove,Emerald Cove Seaweed Pacific Wakame [UNFI-CARLISLE #0939280],Grocery,cartonSoup,8.7,0.299
+PCF029,023547300211,Emerald Cove,Emerald Cove Seaweed Dried Pacific Kombu [UNFI-CARLISLE #0939082],Grocery,cartonSoup,5.9,0.292
+PCF030,023547300013,Emerald Cove,Emerald Cove Seaweed Pacific Wakame [UNFI-CARLISLE #0939280],Grocery,cartonSoup,8.7,0.299
 PCF031,11085058,Pacific Foods,Soup Organic Creamy Cashew Carrot Ginger,Soups,cartonSoup,7.4,0.283
 PCF032,636874231327,Everyone,Everyone Pacific Eucalyptus 3In1 Soap [UNFI-CARLISLE #2859072],Household,cartonSoup,7.9,0.267
 PCF033,23993686,Pacific Foods,Safe Catch Salmon No Salt Added Pacific Pink Skinless & Boneless Wild,Soups,cartonSoup,9.6,0.269

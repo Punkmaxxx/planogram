@@ -4,6 +4,7 @@ Extracts product links by UNFI number, scans pages for UPCs. Read-only."""
 from __future__ import annotations
 
 import re
+from pathlib import Path
 import sqlite3
 import sys
 import time
