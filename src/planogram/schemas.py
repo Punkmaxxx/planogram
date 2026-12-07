@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class FixtureIn(BaseModel):
@@ -21,7 +21,7 @@ class FixtureOut(BaseModel):
 
 class ShelfIn(BaseModel):
     elevation_mm: int = Field(ge=0)
-    depth_mm: int = Field(default=450, ge=80, le=900)
+    depth_mm: int = Field(default=600, ge=80, le=900)
     load_g: int = Field(default=150_000, ge=5_000, le=200_000)
 
 
@@ -53,11 +53,25 @@ RULE_KIND = Literal[
 ]
 
 
+_PARAM_BOUNDS: dict[str, tuple[int, int]] = {
+    "max_facings": (0, 6), "min_facings": (0, 6), "stack_limit": (0, 6),
+    "brand_share_cap": (0, 100), "category_share_cap": (0, 100),
+    "eye_level": (0, 100_000), "brand_block": (0, 1),
+}
+
+
 class RuleIn(BaseModel):
     kind: RULE_KIND
     severity: Literal["hard", "soft"] = "soft"
-    param: int = Field(default=0, ge=0, le=100)
+    param: int = Field(default=0, ge=0)
     enabled: bool = True
+
+    @model_validator(mode="after")
+    def _param_fits_kind(self) -> RuleIn:
+        lo, hi = _PARAM_BOUNDS[self.kind]
+        if not lo <= self.param <= hi:
+            raise ValueError(f"{self.kind} param must be {lo}..{hi}, got {self.param}")
+        return self
 
 
 class RuleOut(RuleIn):

@@ -4,7 +4,7 @@
 placement stores facings and stack, and total units derive as
 `facings × floor(usable_depth / product_depth) × stack`.
 
-The catalogue covers 1,953 products across 46 brands drawn from UNFI-carried
+The catalogue covers 1,952 products across 46 brands drawn from UNFI-carried
 and direct-import sources. Every row is `verified = 0` until someone measures
 it — see "Measuring" below.
 

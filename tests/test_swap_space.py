@@ -115,3 +115,31 @@ def test_move_rejects_offscreen(client, product, shelf, db):
     for p in layout["shelves"][0]["placements"]:
         assert p["x_mm"] + 155 <= 1200 or p["x_mm"] + 500 <= 1200, \
             f"item {p['id']} at x={p['x_mm']} extends past the shelf edge"
+
+
+def test_move_allowed_when_another_row_is_already_off_edge(client, product, shelf, db):
+    """A row parked past the edge must not block moves that never touch it."""
+    from planogram.models import Placement
+    _, sh = shelf
+    a = _place(client, sh, product.id, 0)
+    _place(client, sh, product.id, 155)
+    c = _place(client, sh, product.id, 310)
+    row = db.get(Placement, c["id"])
+    row.x_mm = 1300
+    db.add(row)
+    db.commit()
+    r = client.post(f"/api/v1/placements/{a['id']}/move", json={"delta": 1})
+    assert r.status_code == 200, r.text
+
+
+def test_move_that_pushes_the_run_past_the_edge_is_rejected(client, product):
+    fx = client.post("/api/v1/fixtures",
+                     json={"name": "N", "width_mm": 500, "height_mm": 1800}).json()
+    sh = client.post(f"/api/v1/fixtures/{fx['id']}/shelves",
+                     json={"elevation_mm": 400, "depth_mm": 400}).json()
+    a = _place(client, sh, product.id, 0)
+    _place(client, sh, product.id, 155)
+    _place(client, sh, product.id, 310)
+    r = client.post(f"/api/v1/placements/{a['id']}/move", json={"delta": 999})
+    assert r.status_code == 422
+    assert r.json()["code"] == "INSUFFICIENT_WIDTH"

@@ -49,6 +49,7 @@ from ..repo import (
 from ..rules import evaluate
 from ..schemas import (
     ApplyIn,
+    FindingOut,
     FixtureIn,
     FixtureOut,
     LayoutOut,
@@ -110,9 +111,11 @@ def list_catalogue(
     brand: str | None = None,
     category: str | None = None,
     q: str | None = Query(default=None, max_length=80),
+    limit: int = Query(default=1000, ge=1, le=2000),
+    offset: int = Query(default=0, ge=0),
     db: Session = Depends(db_dep),
 ) -> list[Product]:
-    return catalogue(db, brand, category, q)
+    return catalogue(db, brand, category, q, limit=limit, offset=offset)
 
 
 @router.post("/fixtures", response_model=FixtureOut, status_code=201)
@@ -391,8 +394,8 @@ def delete_placement(placement_id: int, db: Session = Depends(db_dep)) -> Respon
     return Response(status_code=204)
 
 
-@router.get("/shelves/{shelf_id}/findings")
-def shelf_findings(shelf_id: int, db: Session = Depends(db_dep)) -> list[dict[str, Any]]:
+@router.get("/shelves/{shelf_id}/findings", response_model=list[FindingOut])
+def shelf_findings(shelf_id: int, db: Session = Depends(db_dep)) -> list[FindingOut]:
     shelf = shelf_or_404(db, shelf_id)
     fixture = fixture_or_404(db, shelf.fixture_id)
     found = evaluate(
@@ -403,7 +406,11 @@ def shelf_findings(shelf_id: int, db: Session = Depends(db_dep)) -> list[dict[st
         placements=placement_views(db, shelf_id),
         rules=rules(db),
     )
-    return [asdict(f) for f in found]
+    return [
+        FindingOut(rule_type=f.rule_type, severity=f.severity, message=f.message,
+                   placement_ids=list(f.placement_ids))
+        for f in found
+    ]
 
 
 @router.post("/shelves/{shelf_id}/autofill", response_model=ProposalOut)
@@ -675,10 +682,10 @@ def move_placement(
             r.x_mm = cascade_end
             cascade_end = r.x_mm + widths[r.id]
 
-    # reject moves that push any item past the shelf edge
-    max_right = max(r.x_mm + widths[r.id] for r in rows)
-    if max_right > fixture.width_mm:
-        raise InsufficientWidth(fixture.width_mm, max_right)
+    # reject moves whose cascade pushes the run past the shelf edge; rows
+    # that were already off-edge elsewhere do not block unrelated moves
+    if cascade_end > fixture.width_mm:
+        raise InsufficientWidth(fixture.width_mm, cascade_end)
 
     _invalidate(fixture, db)
     db.commit()

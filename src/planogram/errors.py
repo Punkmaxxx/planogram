@@ -47,10 +47,6 @@ class ShelfOverload(ValidationFailure):
     code = "SHELF_OVERLOAD"
 
 
-class FacingsOutOfRange(ValidationFailure):
-    code = "FACINGS_OUT_OF_RANGE"
-
-
 class ProposalAlreadyApplied(PlanogramError):
     code, status = "PROPOSAL_ALREADY_APPLIED", 409
 
@@ -63,10 +59,6 @@ class PlacementLocked(PlanogramError):
 
 class HardRuleViolation(PlanogramError):
     code, status = "HARD_RULE_VIOLATION", 409
-
-
-class OptimisationInfeasible(PlanogramError):
-    code, status = "OPTIMISATION_INFEASIBLE", 422
 
 
 class CatalogueError(PlanogramError):

@@ -15,10 +15,10 @@ SNAP="$AUDIT_DIR/snapshot"
 mkdir -p "$SNAP/tests"
 for f in src/planogram/models.py src/planogram/errors.py src/planogram/geometry.py \
          src/planogram/rules.py src/planogram/repo.py src/planogram/main.py \
-         src/planogram/units.py src/planogram/schemas.py src/planogram/routes.py \
-         src/planogram/autofill.py src/planogram/export.py src/planogram/seed.py \
-         src/planogram/config.py src/planogram/upc.py tests/conftest.py \
-         pyproject.toml requirements.txt requirements-dev.txt; do
+         src/planogram/units.py src/planogram/schemas.py src/planogram/api/routes.py \
+         src/planogram/api/errors.py src/planogram/autofill.py src/planogram/export.py \
+         src/planogram/seed.py src/planogram/config.py src/planogram/upc.py \
+         tests/conftest.py pyproject.toml requirements.txt requirements-dev.txt; do
   [ -f "$f" ] && cp "$f" "$SNAP/$(echo "$f" | tr '/' '_')"
 done
 ls tests/ > "$SNAP/tests_listing.txt" 2>/dev/null || true

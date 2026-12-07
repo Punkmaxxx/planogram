@@ -177,7 +177,14 @@ function paintFixtureOptions(fixtures) {
 }
 
 async function loadCatalogue() {
-  S.catalogue = await api('/catalogue');
+  const page = 500;
+  const all = [];
+  for (let off = 0; all.length < 20000; off += page) {
+    const chunk = await api(`/catalogue?limit=${page}&offset=${off}`);
+    all.push(...chunk);
+    if (chunk.length < page) break;
+  }
+  S.catalogue = all;
   S.byId = new Map(S.catalogue.map(p => [p.id, p]));
   $('count').textContent = `(${S.catalogue.length})`;
   const opt = (v, label) => `<option value="${esc(v)}">${esc(label)}</option>`;

@@ -84,10 +84,10 @@ def test_delete_shelf_removes_its_proposals(client, product, shelf, db):
     assert db.exec(select(ProposalRow)).all() == []
 
 
-def test_shelf_depth_defaults_to_450(client):
+def test_shelf_depth_defaults_to_600(client):
     fx = client.post("/api/v1/fixtures", json={"name": "B", "width_mm": 1200, "height_mm": 1800}).json()
     sh = client.post(f"/api/v1/fixtures/{fx['id']}/shelves", json={"elevation_mm": 300}).json()
-    assert sh["depth_mm"] == 450
+    assert sh["depth_mm"] == 600
 
 
 def test_facings_bound_is_six(client, product, shelf):
@@ -103,3 +103,25 @@ def test_edit_returns_fixture_to_draft(client, product, shelf):
     assert client.get(f"/api/v1/fixtures/{fx['id']}").json()["status"] == "approved"
     client.post(f"/api/v1/shelves/{sh['id']}/placements", json={"product_id": product.id, "x_mm": 0})
     assert client.get(f"/api/v1/fixtures/{fx['id']}").json()["status"] == "draft"
+
+
+def test_findings_shape(client, product, shelf):
+    _, sh = shelf
+    client.post("/api/v1/rules", json={"kind": "min_facings", "severity": "hard", "param": 3})
+    client.post(f"/api/v1/shelves/{sh['id']}/placements",
+                json={"product_id": product.id, "x_mm": 0, "facings": 1})
+    found = client.get(f"/api/v1/shelves/{sh['id']}/findings").json()
+    assert found and set(found[0]) == {"rule_type", "severity", "message", "placement_ids"}
+    assert isinstance(found[0]["placement_ids"], list)
+
+
+def test_catalogue_paginates(client, db):
+    from planogram.models import Product
+    for n in range(5):
+        db.add(Product(code=f"P{n}", upc="", brand="Zed", description=f"d{n}",
+                       category="c", width_mm=80, height_mm=100, depth_mm=50, weight_g=100))
+    db.commit()
+    page = client.get("/api/v1/catalogue", params={"limit": 2, "offset": 2}).json()
+    assert len(page) == 2
+    assert [p["description"] for p in page] == ["d2", "d3"]
+    assert len(client.get("/api/v1/catalogue", params={"limit": 2}).json()) == 2
