@@ -111,9 +111,11 @@ def list_catalogue(
     brand: str | None = None,
     category: str | None = None,
     q: str | None = Query(default=None, max_length=80),
+    limit: int = Query(default=1000, ge=1, le=2000),
+    offset: int = Query(default=0, ge=0),
     db: Session = Depends(db_dep),
 ) -> list[Product]:
-    return catalogue(db, brand, category, q)
+    return catalogue(db, brand, category, q, limit=limit, offset=offset)
 
 
 @router.post("/fixtures", response_model=FixtureOut, status_code=201)

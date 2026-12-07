@@ -111,7 +111,8 @@ def placement_views(db: Session, shelf_id: int) -> list[PlacementView]:
 
 
 def catalogue(db: Session, brand: str | None = None, category: str | None = None,
-              q: str | None = None) -> list[Product]:
+              q: str | None = None, limit: int | None = None,
+              offset: int = 0) -> list[Product]:
     query = select(Product)
     if brand:
         query = query.where(Product.brand == brand)
@@ -120,7 +121,10 @@ def catalogue(db: Session, brand: str | None = None, category: str | None = None
     if q:
         like = f"%{q.lower()}%"
         query = query.where(Product.description.ilike(like))  # type: ignore[attr-defined]
-    return list(db.exec(query.order_by(Product.brand, Product.description)).all())
+    query = query.order_by(Product.brand, Product.description).offset(offset)
+    if limit is not None:
+        query = query.limit(limit)
+    return list(db.exec(query).all())
 
 
 def brands(db: Session) -> list[str]:

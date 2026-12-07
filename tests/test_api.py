@@ -113,3 +113,15 @@ def test_findings_shape(client, product, shelf):
     found = client.get(f"/api/v1/shelves/{sh['id']}/findings").json()
     assert found and set(found[0]) == {"rule_type", "severity", "message", "placement_ids"}
     assert isinstance(found[0]["placement_ids"], list)
+
+
+def test_catalogue_paginates(client, db):
+    from planogram.models import Product
+    for n in range(5):
+        db.add(Product(code=f"P{n}", upc="", brand="Zed", description=f"d{n}",
+                       category="c", width_mm=80, height_mm=100, depth_mm=50, weight_g=100))
+    db.commit()
+    page = client.get("/api/v1/catalogue", params={"limit": 2, "offset": 2}).json()
+    assert len(page) == 2
+    assert [p["description"] for p in page] == ["d2", "d3"]
+    assert len(client.get("/api/v1/catalogue", params={"limit": 2}).json()) == 2
