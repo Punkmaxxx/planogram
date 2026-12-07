@@ -77,6 +77,7 @@ class ProductOut(BaseModel):
     depth_mm: int
     weight_g: int
     verified: bool
+    measured_at: str | None = None
 
 
 class PlacementOut(BaseModel):

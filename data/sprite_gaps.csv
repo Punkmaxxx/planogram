@@ -59,11 +59,9 @@ FD04,Field Day,Canned Goods,can15,Organic Canned Garbanzo Beans
 FD05,Field Day,Canned Goods,can15,Organic Canned Cannellini Beans
 FD06,Field Day,Canned Goods,can15,Organic Canned Great Northern Beans
 FD07,Field Day,Canned Goods,can15,Organic Canned Ranchero Chili Beans
-FD08,Field Day,Canned Goods,can15,Canned Organic Three Bean Blend
 FD09,Field Day,Canned Goods,can15,Organic Fat Free Refried Pinto Beans
 FD10,Field Day,Canned Goods,can15,Organic Fat Free Refried Black Beans
 FD102,Field Day,Rice & Grains,bag16,Organic Green Split Peas
-FD108,Field Day,Nuts & Seeds,pouch8,Organic Raw Pecan Halves
 FD11,Field Day,Canned Goods,can15,Organic Classic Baked Beans
 FD12,Field Day,Canned Goods,can15,Organic Canned Super Sweet Corn
 FD128,Field Day,Condiments,bottle12,Organic Grade A Maple Syrup
@@ -74,14 +72,11 @@ FD150,Field Day,Snacks,bagChip5,Multi Grain Snack Bar Apple
 FD18,Field Day,Canned Goods,bottle17,Organic Canned Tomato Sauce
 FD32,Field Day,Soups,cartonSoup,Organic Tomato Basil Soup
 FD37,Field Day,Pasta,box16,Organic Elbow Pasta
-FD48,Field Day,Pasta Sauce,bottle24,Organic Marinara Sauce
 FD50,Field Day,Pasta Sauce,bottle24,Organic Italian Herb Sauce
 FD65,Field Day,Snacks,jar13,Almond Butter Filled Pretzels
-FD67,Field Day,Snacks,bag9,Organic Skinny Stick Pretzels
 FD69,Field Day,Crackers,boxCracker,Organic Golden Round Crackers
 FD70,Field Day,Crackers,boxCracker,Organic Toasted Wheat Square Crackers
 FD72,Field Day,Crackers,boxCracker,Traditional Water Crackers
-FD73,Field Day,Crackers,box16,Baked House Crackers
 FLA001,Flackers,Snacks,boxCracker,Flackers Organic Flax Seed Crackers - Sea Salt
 FLA002,Flackers,Crackers,boxCracker,Flax Seed plant-based organic crackers
 FLA003,Flackers,Crackers,boxCracker,Flax Seed Sea Salt plant-based organic crackers

@@ -39,6 +39,7 @@ class Product(SQLModel, table=True):
     velocity: float = 0
     margin: float = 0
     verified: bool = False
+    measured_at: str | None = None
 
 
 class Placement(SQLModel, table=True):

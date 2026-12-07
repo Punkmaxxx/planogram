@@ -10,20 +10,21 @@ from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import APIRouter, Depends, Query, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlmodel import Session, col, select
 
 from .. import autofill
 from ..errors import (
-    FacingsOutOfRange,
     HardRuleViolation,
     InsufficientWidth,
     NotFound,
+    PlacementLocked,
     ProposalAlreadyApplied,
     ShelfOverload,
     StackExceeded,
     TooDeep,
     TooTall,
+    ValidationFailure,
 )
 from ..export import pack_html, schedule_csv
 from ..formats import stack_caps
@@ -305,7 +306,7 @@ def patch_placement(
     if not data:
         return _placement_out(db, p)
     if p.locked and set(data) - {"locked"}:
-        raise FacingsOutOfRange("placement is locked; unlock before editing")
+        raise PlacementLocked("placement is locked; unlock before editing")
 
     orientation = data.get("orientation", p.orientation)
     stack = data.get("stack", p.stack)
@@ -547,6 +548,43 @@ def patch_rule(rule_id: int, body: RuleIn, db: Session = Depends(db_dep)) -> Rul
     return row
 
 
+
+class MeasurementsIn(BaseModel):
+    width_mm: int | None = Field(default=None, ge=1, le=1000)
+    height_mm: int | None = Field(default=None, ge=1, le=1000)
+    depth_mm: int | None = Field(default=None, ge=1, le=1000)
+    weight_g: int | None = Field(default=None, ge=1, le=100_000)
+
+
+@router.get("/products/pending-measurements", response_model=list[ProductOut])
+def pending_measurements(
+    brand: str | None = None, db: Session = Depends(db_dep)
+) -> list[Product]:
+    """The measure queue: every product still on format-estimate dims."""
+    q = select(Product).where(col(Product.verified) == False)  # noqa: E712
+    if brand:
+        q = q.where(Product.brand == brand)
+    return list(db.exec(q.order_by(col(Product.code))))
+
+
+@router.patch("/products/{product_id}/measurements", response_model=ProductOut)
+def record_measurements(
+    product_id: int, body: MeasurementsIn, db: Session = Depends(db_dep)
+) -> Product:
+    """Tape-measure entry: real dims promote the row to verified=1."""
+    prod = product_or_404(db, product_id)
+    data = body.model_dump(exclude_none=True)
+    if not data:
+        raise ValidationFailure("no measurements supplied")
+    for key, value in data.items():
+        setattr(prod, key, value)
+    prod.verified = True
+    prod.measured_at = datetime.now(UTC).isoformat()
+    db.add(prod)
+    db.commit()
+    db.refresh(prod)
+    return prod
+
 @router.delete("/rules/{rule_id}", status_code=204)
 def delete_rule(rule_id: int, db: Session = Depends(db_dep)) -> Response:
     row = db.get(RuleRow, rule_id)
@@ -596,7 +634,7 @@ def move_placement(
         raise NotFound(f"placement {placement_id} not on shelf {shelf.id}")
 
     if p.locked:
-        raise FacingsOutOfRange("placement is locked; unlock before moving")
+        raise PlacementLocked("placement is locked; unlock before moving")
     if body.before_id is not None:
         target = next((i for i, r in enumerate(rows) if r.id == body.before_id), None)
         if target is None:
