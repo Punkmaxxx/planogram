@@ -92,15 +92,17 @@ for r in targets:
     if url is None:
         scored = []
         for stoks, val, u in by_name:
-            if val.startswith("100"):        # prefer unit codes over case codes
+            if re.search(r"-100\d+\.html$", u):   # case codes: URL-level exclusion
                 continue
             inter = len(dtoks & stoks)
-            score = inter / max(1, len(dtoks)) * 0.7 \
-                + SequenceMatcher(None, " ".join(sorted(dtoks)),
-                                  " ".join(sorted(stoks))).ratio() * 0.3
-            scored.append((score, val, u, stoks))
+            score = (inter / max(1, len(dtoks)),
+                     SequenceMatcher(None, " ".join(sorted(dtoks)),
+                                     " ".join(sorted(stoks))).ratio())
+            scored.append((score, val, u))
         scored.sort(reverse=True)
-        top = [s for s in scored if s[0] >= 0.55]
+        best = scored[0][0][0] if scored else 0.0
+        top = [s for s in scored
+               if s[0][0] >= best - 0.02 and s[0][0] >= 0.6]
         if len(top) == 1:
             url, how = top[0][2], "name-match"
         elif top:
