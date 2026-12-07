@@ -91,3 +91,6 @@ FD122,remove,,,,verified same-product duplicate (dedupe round 2),manual review o
 FD161,remove,,,,verified same-product duplicate (dedupe round 2),manual review of sitemap pairs
 FD107,remove,,,,verified same-product duplicate (dedupe round 2),manual review of sitemap pairs
 FD109,remove,,,,verified same-product duplicate (dedupe round 2),manual review of sitemap pairs
+FD66,upc,,,042563600655,"mini twist, not skinny stick — sitemap slug",fielddayproducts.com
+FD267,remove,,,,same product as FD56,verified pair
+FD305,remove,,,,"same product as FD66 (Organic Mini Twist Pretzels)","cross-family dedupe"

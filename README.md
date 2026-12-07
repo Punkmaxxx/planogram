@@ -4,8 +4,10 @@
 placement stores facings and stack, and total units derive as
 `facings × floor(usable_depth / product_depth) × stack`.
 
-Seed catalogue covers 46 brands drawn from UNFI-carried and direct-import sources;
-dimensions are format estimates and every product row is `verified = 0` until measured.
+The catalogue covers 1,953 products across 46 brands drawn from UNFI-carried
+and direct-import sources. Every row is `verified = 0` until someone measures
+it — see "Measuring" below.
+
 ## Run
 
     python -m venv .venv && source .venv/bin/activate
@@ -29,51 +31,78 @@ be disabled. Hard findings block `POST /fixtures/{id}/approve`.
 
 Auto-fill never mutates. `POST /shelves/{id}/autofill` returns a proposal with
 per-item reasons and rejections; `POST /proposals/{id}/apply` commits the
-accepted subset.
+accepted subset, consumes the proposal, and re-validates everything against
+the shelf as it is now. Any edit to an approved fixture returns it to draft.
+
+## Stacking
+
+Stackability is data, not arithmetic: `data/formats.csv` carries a `stack_max`
+column. Cans and short jars stack two high; everything else defaults to one.
+Auto-fill and the placement endpoints both clamp to it. Edit the column to
+change the policy — no code involved.
+
+## Measuring
+
+Format presets are estimates. The workflow that replaces them:
+
+- `GET /api/v1/products/pending-measurements` lists every row still on
+  estimate dims (brand-filterable).
+- `PATCH /api/v1/products/{id}/measurements` takes real width/height/depth/
+  weight in mm and g, promotes the row to `verified = 1`, and stamps
+  `measured_at`.
+- The editor's inspector has a **Measure** panel: load the queue, pick a row
+  (prefilled with the current estimates), tape-measure, save. The elevation
+  re-renders with the real dimensions immediately.
 
 ## Data status
 
-The catalogue is a scaffold, not a measurement.
+The catalogue has been through a full audit; what follows is its state, not
+aspiration.
 
-- Dimensions come from `data/formats.csv` presets, never from the product. Every
-  row is `verified = 0` until someone measures it, so plausible-looking numbers
-  are still estimates.
-- 49 products have no barcode. `upc` is optional and stores an empty string.
-- 13 products carry a fabricated placeholder: 12 in `042599xxxxx` and one
-  (`W46`) in `0425632xxxxx`. Replace a placeholder in place when a real GTIN
-  turns up; never add a second row for the same item.
-- 1116 products store an 8-digit EAN-8 rather than a 12-digit UPC-A. That is the
-  real symbology, not zero padding, so do not re-pad them.
-- 216 products have no sprite. `data/sprites/missing.txt` lists most of them and
-  a missing sprite falls back to a labelled rectangle by design. Woodstock,
-  Annie's, Field Day, Back to Nature and Kettle & Fire art came from the brand
-  storefronts through `tools/fetch_*_sprites.py`; several brands publish no
-  usable art at all.
-- `W14` holds a unit code derived from a case-level GTIN, with the case listing
-  recorded in `source_url`.
+- 34 products have no barcode. Each is a real product whose barcode could not
+  be sourced from any available record; the trail (what was tried, what was
+  rejected, and why) is in `data/lookup_queue.csv` and `data/lookup_notes.csv`.
+- Every placeholder-synthetic barcode found in the original catalogue (43 in
+  the `4259x` ranges) has been blanked and queued. `W46`'s historically
+  documented `0425632xxxxx` placeholder is queued for the same treatment.
+- Case-level GTINs found riding on unit rows (W427, W152) were corrected or
+  flagged; corrections cite their source in the disposition history.
+- 1,090 products carry an 8-digit EAN-8. Treat these as store-internal item
+  codes rather than EAN-8 GTINs — the brands behind them publish only
+  `0425636...`-family barcodes — and do not zero-pad them.
+- Field Day, Back to Nature and other cross-imported brands arrived twice
+  (once per source tool). The duplicate families have been merged: one row per
+  product, UPCs taken from the manufacturer's own site slugs and
+  `citymarket.provisions.coop` records, both cited per row in the disposition
+  history (archived under `.audit/`).
+- Dimensions: the sync tool (`tools/sync_catalogue.py`) never overwrites
+  measured dimensions, and format presets are used only to classify new rows.
+  A partial unique index on `product.upc` (blanks exempt) makes duplicate
+  barcodes a database error, not a process hope.
+- Art: ~1,800 products have sprites sourced from current brand sites and the
+  CityMarket catalogue; the remainder is listed in `data/sprite_gaps.csv`.
+  A missing sprite falls back to a labelled rectangle by design.
+  `data/sprites/sources.csv` is the provenance manifest; the served art is
+  `web/sprites/`.
 - `velocity` and `margin` are seeded deterministically from category and brand
   shape by `tools/seed_velocity.py`, not from sales.
 
-`tools/check_upcs.py` reports barcode problems and `tools/export_catalogue.py`
-refuses to export a catalogue that would not reseed. `data/sprites/` holds
-provenance only; the served art is `web/sprites/`.
+Audit trail files: `data/disposition.csv` (cleared after each apply; archived
+runs under `.audit/`), `data/lookup_queue.csv`, `data/lookup_notes.csv`,
+`data/dedupe_candidates.csv`, `data/sprite_gaps.csv`.
+
+`tools/check_upcs.py` reports barcode problems, `tools/flag_upc_ranges.py`
+flags synthetic or malformed ones, and `tools/export_catalogue.py` refuses to
+export a catalogue that would not reseed.
 
 ## Errors
 
 RFC 9457 problem+json with a stable `code`. Register a code in `errors.py` and
-add a test before raising it.
+add a test before raising it. Registered codes include `PLACEMENT_LOCKED`
+(409, edits and moves against a locked placement) and
+`PROPOSAL_ALREADY_APPLIED` (409).
 
 ## Clean room
 
 Derived from public marketing, help-centre pages and file-format documentation.
 No SPINS binary, schema or asset was inspected.
-
-## Data notes
-
-- Every product row is `verified = 0` until its dimensions are measured.
-- UPCs: blank cells are documented in `data/lookup_queue.csv`; all
-  placeholder-synthetic and case-vs-unit errors found in the original
-  catalogue have been removed or corrected with sourced values.
-- 1,090 rows carry 8-digit EAN-8 barcodes: kept as-is, never zero-padded.
-- Formats map to presets in `data/formats.csv`; the sync tool
-  (`tools/sync_catalogue.py`) never overwrites measured dimensions.

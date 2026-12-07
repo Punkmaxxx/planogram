@@ -16,8 +16,8 @@ def test_move_preserves_locked_rows(client, product, shelf):
     layout = client.get(f"/api/v1/fixtures/{fx_id}/layout").json()
     xs = {p["id"]: p["x_mm"] for p in layout["shelves"][0]["placements"]}
     assert xs[2] == 155  # locked row never moved
-    assert xs[3] == 0    # C packs the left gap
-    assert xs[1] == 310  # A lands after the locked row
+    assert xs[3] == 310  # C stays put — gap preserved
+    assert xs[1] == 465  # A lands after C (310 + 155)
 
 
 def test_move_refuses_locked_placement(client, product, shelf):

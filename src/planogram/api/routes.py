@@ -611,6 +611,10 @@ def export_pack(fixture_id: int, db: Session = Depends(db_dep)) -> Response:
     return Response(pack_html(db, fixture), media_type="text/html")
 
 
+class SwapIn(BaseModel):
+    other_id: int
+
+
 class MoveIn(BaseModel):
     delta: int | None = None
     before_id: int | None = None
@@ -656,31 +660,99 @@ def move_placement(
     rows.pop(index)
     rows.insert(new_index, p)
 
-    # locked rows are fixed obstacles; unlocked rows pack the gaps in order
-    locked_ids = {r.id for r in rows if r.locked}
-    locked_spans = sorted((r.x_mm, r.x_mm + widths[r.id])
-                          for r in rows if r.locked)
-    free: list[tuple[int, int]] = []
-    cursor = 0
-    for start, end in locked_spans:
-        if start > cursor:
-            free.append((cursor, start))
-        cursor = max(cursor, end)
-    if cursor < fixture.width_mm:
-        free.append((cursor, fixture.width_mm))
-    gi = 0
-    for r in rows:
-        if r.id in locked_ids:
-            continue
-        w = widths[r.id]
-        while gi < len(free) and free[gi][1] - free[gi][0] < w:
-            gi += 1
-        if gi >= len(free):
-            raise InsufficientWidth(fixture.width_mm, w)
-        r.x_mm = free[gi][0]
-        free[gi] = (free[gi][0] + w, free[gi][1])
-    for r in rows:
-        db.add(r)
+    # gap-preserving: all other items stay at their exact x_mm;
+    # the moved item goes after its new predecessor in the order
+    prev = rows[new_index - 1] if new_index > 0 else None
+    target = (prev.x_mm + widths[prev.id]) if prev is not None else 0
+    target = max(0, min(target, fixture.width_mm - widths[p.id]))
+
+    # cascade: push overlapping items right, preserving their relative gaps
+    p.x_mm = target
+    cascade_end = target + widths[p.id]
+    for r in sorted([r for r in rows if r.id != p.id],
+                    key=lambda x: x.x_mm):
+        if r.x_mm < cascade_end and r.x_mm + widths[r.id] > target:
+            r.x_mm = cascade_end
+            cascade_end = r.x_mm + widths[r.id]
+
+    # reject moves that push any item past the shelf edge
+    max_right = max(r.x_mm + widths[r.id] for r in rows)
+    if max_right > fixture.width_mm:
+        raise InsufficientWidth(fixture.width_mm, max_right)
+
     _invalidate(fixture, db)
     db.commit()
     return {"moved": 1, "index": new_index}
+
+
+@router.post("/placements/{placement_id}/swap")
+def swap_placements(
+    placement_id: int, body: SwapIn, db: Session = Depends(db_dep)
+) -> dict[str, Any]:
+    """Exchange x positions of two placements on the same shelf."""
+    a = db.get(Placement, placement_id)
+    if a is None:
+        raise NotFound(f"placement {placement_id} not found")
+    b = db.get(Placement, body.other_id)
+    if b is None:
+        raise NotFound(f"placement {body.other_id} not found")
+    if a.shelf_id != b.shelf_id:
+        raise ValidationFailure("swap requires both placements on the same shelf")
+    shelf = shelf_or_404(db, a.shelf_id)
+    fixture = fixture_or_404(db, shelf.fixture_id)
+    if a.locked or b.locked:
+        raise PlacementLocked("unlock before swapping")
+    a.x_mm, b.x_mm = b.x_mm, a.x_mm
+    _invalidate(fixture, db)
+    db.add(a)
+    db.add(b)
+    db.commit()
+    return {"swapped": 1}
+
+
+@router.post("/shelves/{shelf_id}/auto-space")
+def auto_space(shelf_id: int, db: Session = Depends(db_dep)) -> dict[str, Any]:
+    """Justify: equal gaps between items and equal margins at the edges.
+    Locked placements stay put and act as fixed obstacles."""
+    shelf = shelf_or_404(db, shelf_id)
+    fixture = fixture_or_404(db, shelf.fixture_id)
+    placements = sorted(placements_of(db, shelf_id), key=lambda p: p.x_mm)
+    if not placements:
+        return {"spaced": 0}
+    entries = []
+    for p in placements:
+        prod = product_or_404(db, p.product_id)
+        w = extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings
+        entries.append((p, w))
+    locked = sorted((p.x_mm, p.x_mm + w) for p, w in entries if p.locked)
+    intervals, cur = [], 0
+    for s, e in locked:
+        if s > cur:
+            intervals.append((cur, s))
+        cur = max(cur, e)
+    if cur < fixture.width_mm:
+        intervals.append((cur, fixture.width_mm))
+    buckets: dict[int, list[Any]] = {k: [] for k in range(len(intervals))}
+    for p, w in entries:
+        if p.locked:
+            continue
+        center = p.x_mm + w / 2
+        k = next((i for i, (a, b) in enumerate(intervals) if a <= center < b),
+                 len(intervals) - 1)
+        buckets[k].append((p, w))
+    spaced = 0
+    for k, (a, b) in enumerate(intervals):
+        items = sorted(buckets[k], key=lambda x: x[0].x_mm)
+        total = sum(w for _p, w in items)
+        free = (b - a) - total
+        gap = free / (len(items) + 1) if free >= 0 and items else 0
+        x = a + gap
+        for p, w in items:
+            p.x_mm = round(x)
+            x += w + gap
+            db.add(p)
+            spaced += 1
+    _invalidate(fixture, db)
+    db.commit()
+    return {"spaced": spaced}
+

@@ -75,6 +75,7 @@
   <button id="delShelf" class="danger" disabled>Delete shelf</button>
   <span class="sep"></span>
   <button id="addGap" disabled>Add gap</button>
+  <button id="autoSpace" disabled>Auto space</button>
   <button id="autofill" class="primary" disabled>Auto-fill</button>
   <select id="rnd" title="Randomness">
     <option value="0">steady</option>
@@ -264,7 +265,8 @@ function render() {
     for (const p of s.placements) {
       const prod = S.byId.get(p.product_id); if (!prod) continue;
       const gap = isGap(prod);
-      const ph = gap ? Math.min(40, bandH) : Math.min(prod.height_mm * scale, bandH);
+      const unitH = prod.height_mm * scale;
+      const ph = gap ? Math.min(40, bandH) : Math.min(unitH * p.stack, bandH);
       const px = p.x_mm * scale, py = y - ph;
       const totalW = Math.max(2, p.extent_mm * scale);
       const unitW = totalW / p.facings;
@@ -280,15 +282,24 @@ function render() {
       if (hasSprite(prod.code)) {
         for (let f = 0; f < p.facings; f++) {
           const fx = px + f * unitW;
-          g += `<svg x="${fx}" y="${py}" width="${unitW}" height="${ph}" overflow="hidden"
-                  preserveAspectRatio="none">
-                  <image href="/static/sprites/${esc(prod.code)}.webp" width="${unitW}" height="${ph}"
-                    preserveAspectRatio="none"/></svg>`;
+          for (let s = 0; s < p.stack; s++) {
+            const sy = y - (s + 1) * unitH;
+            if (sy < py) continue;
+            g += `<svg x="${fx}" y="${sy}" width="${unitW}" height="${unitH}" overflow="hidden"
+                    preserveAspectRatio="none">
+                    <image href="/static/sprites/${esc(prod.code)}.webp" width="${unitW}" height="${unitH}"
+                      preserveAspectRatio="none"/></svg>`;
+          }
           if (f) g += `<line x1="${fx}" x2="${fx}" y1="${py}" y2="${y}"
                          stroke="#fff" stroke-opacity=".45" stroke-width="1"/>`;
         }
+        for (let s = 1; s < p.stack; s++) {
+          const sy = y - s * unitH;
+          if (sy > py) g += `<line x1="${px}" x2="${px + totalW}" y1="${sy}" y2="${sy}"
+                         stroke="#fff" stroke-opacity=".35" stroke-width="1"/>`;
+        }
       }
-      g += `<text x="${px + 2}" y="${y - 3}" font-size="7" fill="#fff">${p.facings}f·${p.units_deep}d</text>`;
+      g += `<text x="${px + 2}" y="${y - 3}" font-size="7" fill="#fff">${p.facings}f·${p.units_deep}d${p.stack > 1 ? '·' + p.stack + 's' : ''}</text>`;
     }
   });
 
@@ -301,6 +312,7 @@ function render() {
   $('delShelf').disabled = !S.shelf;
   $('addGap').disabled = !S.shelf;
   $('autofill').disabled = !S.shelf;
+  $('autoSpace').disabled = !S.shelf;
   $('selInfo').textContent = S.shelf ? `Shelf #${S.shelf} selected` : 'No shelf selected';
   paintInspector();
 }
@@ -413,7 +425,13 @@ $('stage').addEventListener('pointermove', e => {
     drag.moved = true;
     document.body.classList.add('dragging');
   }
-  if (drag.moved) drawGhost(e.clientX);
+  if (drag.moved) {
+    drawGhost(e.clientX);
+    const sh = S.layout && S.layout.shelves.find(s => s.id === S.shelf);
+    const hx = stageX(e.clientX);
+    const hit = sh && hx !== null ? spanAt(sh, hx, drag.id) : null;
+    setSwapHighlight(hit ? hit.id : null);
+  }
 });
 
 $('stage').addEventListener('pointerup', async e => {
@@ -425,15 +443,44 @@ $('stage').addEventListener('pointerup', async e => {
   if (!d.moved) return;
   const x = stageX(e.clientX);
   if (x === null) return;
-  const over = placementAt(e.clientX);
-  if (over && over.id !== d.id) {
-    try { await api(`/placements/${d.id}/move`, json('POST', {before_id: over.id})); await refresh(); }
-    catch (err) { alert(`${err.code}: ${err.detail}`); }
-    return;
-  }
-  try { await api(`/placements/${d.id}`, json('PATCH', {x_mm:x})); await refresh(); }
-  catch (err) { /* drop had nowhere to snap */ }
+  clearSwapHighlight();
+  const sh = S.layout && S.layout.shelves.find(s => s.id === S.shelf);
+  const hit = sh ? spanAt(sh, x, d.id) : null;
+  try {
+    if (hit) {
+      await api(`/placements/${d.id}/swap`, json('POST', {other_id: hit.id}));
+    } else {
+      const next = sh.placements.filter(p => p.id !== d.id && p.x_mm >= x)
+        .sort((a, b) => a.x_mm - b.x_mm)[0];
+      if (next) await api(`/placements/${d.id}/move`, json('POST', {before_id: next.id}));
+      else await api(`/placements/${d.id}/move`, json('POST', {delta: 999}));
+    }
+    await refresh();
+  } catch (err) { alert(`${err.code}: ${err.detail}`); }
 });
+
+function spanAt(sh, x, excludeId) {
+  for (const p of sh.placements) {
+    if (p.id === excludeId) continue;
+    if (x >= p.x_mm && x < p.x_mm + p.extent_mm) return p;
+  }
+  return null;
+}
+
+let swapHi = null;
+function setSwapHighlight(pid) {
+  const svg = $('stage').querySelector('svg');
+  if (swapHi !== null && svg) {
+    const el = svg.querySelector(`[data-pid="${swapHi}"]`);
+    if (el) { el.setAttribute('stroke', ''); el.removeAttribute('stroke-width'); }
+    swapHi = null;
+  }
+  if (pid !== null && svg) {
+    const el = svg.querySelector(`[data-pid="${pid}"]`);
+    if (el) { el.setAttribute('stroke', '#f59e0b'); el.setAttribute('stroke-width', '3'); }
+    swapHi = pid;
+  }
+}
 
 $('canvasWrap').addEventListener('dragover', e => e.preventDefault());
 $('canvasWrap').addEventListener('drop', e => {
@@ -506,6 +553,11 @@ $('autofill').onclick = async () => {
   await api(`/proposals/${prop.proposal_id}/apply`, json('POST', {accept:null}));
   await refresh();
 };
+$('autoSpace').onclick = async () => {
+  if (!S.shelf) return;
+  try { await api(`/shelves/${S.shelf}/auto-space`, {method:'POST'}); await refresh(); }
+  catch (e) { alert(`${e.code}: ${e.detail}`); }
+};
 $('approve').onclick = async () => {
   try { await api(`/fixtures/${S.fixtureId}/approve`, {method:'POST'}); alert('Approved'); }
   catch (e) { alert(`${e.code}: ${e.detail}`); }
@@ -546,7 +598,7 @@ function measurePaint() {
   const head = `<div class="muted" style="margin-bottom:4px">${items.length} pending${S.brand ? ` in ${esc(S.brand)}` : ''}</div>`;
   if (MQsel) { box.innerHTML = head + measureForm(); wireMeasure(); return; }
   box.innerHTML = head + items.slice(0, 60).map(p =>
-    `<div class="row mq-row" data-id="${p.id}"><span class="nm" title="${esc(p.description)}"><b>${esc(p.brand)}</b>${esc(p.description)}</span></div>`).join('') +
+    `<div class="row mq-row" data-id="${p.id}"><span class="nm" title="${esc(p.description)}"><b>${esc(p.brand)}</b>${esc(p.description)} <span style="float:right;color:var(--dim)">${(p.width_mm/25.4).toFixed(1)}×${(p.height_mm/25.4).toFixed(1)}in · ${(p.weight_g/453.59237).toFixed(1)}lb</span></span></div>`).join('') +
     (items.length > 60 ? `<div class="muted">…${items.length - 60} more — filter by brand</div>` : '');
   box.querySelectorAll('.mq-row').forEach(el => el.onclick = () => {
     MQsel = MQ.find(x => x.id === Number(el.dataset.id));
@@ -556,12 +608,14 @@ function measurePaint() {
 
 function measureForm() {
   const p = MQsel;
-  const num = (k, v) => `<input class="mnum" id="m_${k}" type="number" min="1" value="${v ?? ''}">`;
+  const toIn = mm => (mm / 25.4).toFixed(2);
+  const toOz = g => g < 453.6 ? (g / 28.35).toFixed(1) : (g / 453.6).toFixed(2) + ' lb';
+  const num = (k, v) => `<input class="mnum" id="m_${k}" type="number" step="0.1" min="0" value="${v}">`;
   return `<div class="row"><span class="nm"><b>${esc(p.brand)}</b>${esc(p.description)}</span></div>
-    <div class="row">${num('width_mm', p.width_mm)}<span class="muted">w</span>
-      ${num('height_mm', p.height_mm)}<span class="muted">h</span></div>
-    <div class="row">${num('depth_mm', p.depth_mm)}<span class="muted">d</span>
-      ${num('weight_g', Math.round(p.weight_g))}<span class="muted">g</span></div>
+    <div class="row">${num('w_in', toIn(p.width_mm))}<span class="muted">in w</span>
+      ${num('h_in', toIn(p.height_mm))}<span class="muted">in h</span></div>
+    <div class="row">${num('d_in', toIn(p.depth_mm))}<span class="muted">in d</span>
+      ${num('wt_lb', +(p.weight_g / 453.59237).toFixed(2))}<span class="muted">lb</span></div>
     <div class="row"><button id="m_save" class="primary">Save — verify</button>
       <button id="m_back">back</button></div>`;
 }
@@ -570,10 +624,14 @@ function wireMeasure() {
   $('m_back').onclick = () => { MQsel = null; measurePaint(); };
   $('m_save').onclick = async () => {
     const body = {};
-    for (const k of ['width_mm', 'height_mm', 'depth_mm', 'weight_g']) {
-      const v = Number($('m_' + k).value);
-      if (v) body[k] = Math.round(v);
-    }
+    const wIn = Number($('m_w_in').value);
+    const hIn = Number($('m_h_in').value);
+    const dIn = Number($('m_d_in').value);
+    const wtLb = Number($('m_wt_lb').value);
+    if (wIn) body.width_mm = Math.round(wIn * 25.4);
+    if (hIn) body.height_mm = Math.round(hIn * 25.4);
+    if (dIn) body.depth_mm = Math.round(dIn * 25.4);
+    if (wtLb) body.weight_g = Math.round(wtLb * 453.59237);
     try {
       await api(`/products/${MQsel.id}/measurements`, json('PATCH', body));
       MQ = MQ.filter(x => x.id !== MQsel.id);
