@@ -99,10 +99,14 @@ swap("src/planogram/autofill.py",
      "S2 propose clamps stack by format")
 
 print("== routes: place/patch edge + autofill wiring ==")
-swap("src/planogram/api/routes.py",
-     "from .. import autofill\n",
-     "from .. import autofill\nfrom ..formats import stack_caps\n",
-     "S3 routes import")
+_rt = load("src/planogram/api/routes.py")
+if "from ..formats import stack_caps" in _rt:
+    print("  skip (already applied): S3 routes import")
+else:
+    save("src/planogram/api/routes.py",
+         _rt.replace("from .. import autofill\n",
+                     "from .. import autofill\nfrom ..formats import stack_caps\n", 1))
+    print("  applied: S3 routes import")
 swap("src/planogram/api/routes.py",
      "    band = band_of(db, shelf)\n"
      "    if prod.height_mm * body.stack > band:\n",
