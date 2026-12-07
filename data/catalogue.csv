@@ -1027,7 +1027,7 @@ HUM003,28294221,Humble Chips,Potato Chips Original,Snacks,bagChip5,10.9,0.337
 HUM004,31420983,Humble Chips,The Humble Seed Grain Free Everything Crackers,Snacks,boxCracker,10.4,0.303
 HUM005,31420808,Humble Chips,The Humble Seed Crackers Grain Free Garlic Herb,Snacks,boxCracker,11.5,0.34
 HUM006,31420723,Humble Chips,The Humble Seed Cracker Grain Free Sea Salt,Snacks,boxCracker,20.8,0.306
-HUM007,,Humble Brands,Brands Mountain Lavender [UNFI-CARLISLE #2926293],Personal Care,bagPop3,14.4,0.305
+HUM007,858514006014,Humble Brands,Brands Mountain Lavender [UNFI-CARLISLE #2926293],Personal Care,bagPop3,14.4,0.305
 KA001,30680203,King Arthur,Pretzel Bites Mix Kit Soft & Chewy,Baking,box16,5.8,0.273
 KA002,29521661,King Arthur,Pizza Flour Gluten Free,Baking,bag32,8.9,0.273
 KA003,26247328,King Arthur,Rye Flour Organic Classic Medium,Baking,flour2,2.7,0.323
@@ -1119,7 +1119,7 @@ KET044,15190406,SkinnyPop,Skinnypop Kettle Corn Sweet & Salty,Snacks,bagChip5,35
 KET045,06820961,Kettle Chips,Kettle Unsalted Potato Chips,Snacks,bagChip5,17.8,0.352
 KET046,11147350,Kettle Chips,Kettle Jalapeño Potato Chips,Snacks,bagPop3,34.1,0.348
 KET048,11147435,Kettle Chips,Kettle Sea Salt & Vinegar Potato Chips,Snacks,bagPop3,23.5,0.332
-KET050,,Boulder Canyon,Boulder Canyon Potato Chips Kettle Cooked Olive Oil,Snacks,bagChip5,28.5,0.312
+KET050,708163118531,Boulder Canyon,Boulder Canyon Potato Chips Kettle Cooked Olive Oil,Snacks,bagChip5,28.5,0.312
 KET051,11147275,Kettle Chips,Kettle Backyard Barbeque Potato Chips,Snacks,bagPop3,33.1,0.303
 KET052,04679851,Kettle Chips,Kettle Hot Jalapeño Potato Chips,Snacks,bagChip5,26.1,0.321
 KET053,06817756,Kettle Chips,Kettle Honey Dijon Potato Chips,Snacks,bagChip5,17.2,0.318
@@ -1417,7 +1417,7 @@ PCF028,02749693,Pacific Foods,Ultra Soy Milk Original Plant-Based,Soups,cartonSo
 PCF029,,Emerald Cove,Emerald Cove Seaweed Dried Pacific Kombu [UNFI-CARLISLE #0939082],Grocery,cartonSoup,5.9,0.292
 PCF030,,Emerald Cove,Emerald Cove Seaweed Pacific Wakame [UNFI-CARLISLE #0939280],Grocery,cartonSoup,8.7,0.299
 PCF031,11085058,Pacific Foods,Soup Organic Creamy Cashew Carrot Ginger,Soups,cartonSoup,7.4,0.283
-PCF032,,Everyone,Everyone Pacific Eucalyptus 3In1 Soap [UNFI-CARLISLE #2859072],Household,cartonSoup,7.9,0.267
+PCF032,636874231327,Everyone,Everyone Pacific Eucalyptus 3In1 Soap [UNFI-CARLISLE #2859072],Household,cartonSoup,7.9,0.267
 PCF033,23993686,Pacific Foods,Safe Catch Salmon No Salt Added Pacific Pink Skinless & Boneless Wild,Soups,cartonSoup,9.6,0.269
 PCF034,16701083,Pacific Foods,Coconut Milk Original Organic Plant-Based,Soups,cartonSoup,9.2,0.271
 PCF035,28543701,Pacific Foods,Soup Organic Hearty Vegetable,Soups,cartonSoup,10.7,0.305
