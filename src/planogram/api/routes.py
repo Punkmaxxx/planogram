@@ -26,6 +26,7 @@ from ..errors import (
     TooTall,
 )
 from ..export import pack_html, schedule_csv
+from ..formats import stack_caps
 from ..geometry import Span, nearest_slot
 from ..models import Fixture, Placement, Product, ProposalRow, RuleRow, Shelf
 from ..repo import (
@@ -250,6 +251,11 @@ def place(shelf_id: int, body: PlacementIn, db: Session = Depends(db_dep)) -> Pl
     shelf = shelf_or_404(db, shelf_id)
     fixture = fixture_or_404(db, shelf.fixture_id)
     prod = product_or_404(db, body.product_id)
+    cap = stack_caps().get(prod.format or "", 1)
+    if body.stack > cap:
+        raise StackExceeded(
+            f"{prod.code} format {prod.format!r} stacks at most {cap} high"
+        )
     band = band_of(db, shelf)
     if prod.height_mm * body.stack > band:
         raise StackExceeded(
@@ -304,6 +310,11 @@ def patch_placement(
     orientation = data.get("orientation", p.orientation)
     stack = data.get("stack", p.stack)
     facings = data.get("facings", p.facings)
+    cap = stack_caps().get(prod.format or "", 1)
+    if stack > cap:
+        raise StackExceeded(
+            f"{prod.code} format {prod.format!r} stacks at most {cap} high"
+        )
     band = band_of(db, shelf)
     if prod.height_mm * stack > band:
         raise StackExceeded(f"{inch(prod.height_mm)} × {stack} high exceeds {inch(band)} band")
@@ -408,7 +419,8 @@ def autofill_shelf(
 
     cands = [
         autofill.Candidate(p.id or 0, p.brand, p.width_mm, p.height_mm, p.depth_mm,
-                           p.weight_g, p.velocity, p.margin)
+                           p.weight_g, p.velocity, p.margin,
+                           stack_caps().get(p.format or "", 1))
         for p in catalogue(db, brand, category) if p.id not in here and p.brand != "Gap"
     ]
     brand_widths: dict[str, int] = {}

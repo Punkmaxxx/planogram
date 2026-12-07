@@ -1,3 +1,4 @@
+# ruff: noqa: ANN001, ANN002, ANN003, ANN201, E501, E701, E702
 """A1: top_stack is one deep; front/side arithmetic unchanged."""
 from planogram.units import depth_used, total_units, units_deep
 

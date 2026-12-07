@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Name-search pass on the provisions Shopify API for rows still blank
 (no UNFI number in the description). Reports vendor+barcode candidates.

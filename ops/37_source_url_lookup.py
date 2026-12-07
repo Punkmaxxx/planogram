@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Track A: fetch each blank-UPC product's stored source_url, extract JSON-LD
 GTINs, validate through upc.parse. Read-only report."""

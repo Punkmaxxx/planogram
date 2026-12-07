@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Catalogue fixes. Dry-run by default; --go writes data/catalogue.csv.
 

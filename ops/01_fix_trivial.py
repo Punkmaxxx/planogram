@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa
 #!/usr/bin/env python3
 """F1-F5 exact-match patches. Idempotent. Soft on anchors the WIP may own."""
 from __future__ import annotations

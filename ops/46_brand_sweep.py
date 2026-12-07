@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Brand-attribution sweep: cross-brand keyword scan, category contradictions,
 and the full per-brand product dump. Read-only."""

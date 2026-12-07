@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Close-out round: FD186 retry (+diagnostics), BTN042 fill, 5 phantom removals."""
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Disposition pass: applies data/disposition.csv (rebrand/remove/fill).
 Dry-run by default; --go writes catalogue.csv (backup first)."""

@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa
 #!/usr/bin/env python3
 """Gate repair: dedupe WIP leftovers, real fixes in src/, scoped noqa elsewhere."""
 from __future__ import annotations

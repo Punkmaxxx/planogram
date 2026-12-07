@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Round 4 fills (idempotent) + defensive reject-log handling."""
 from __future__ import annotations

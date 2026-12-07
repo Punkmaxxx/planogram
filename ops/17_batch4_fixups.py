@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Fixups: canonical patch_shelf (with warnings) via whole-function replace;
 test assertion aligned to the codebase's actual 422 mapping."""

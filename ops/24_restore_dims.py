@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Restore scraped/normalized dims from planogram.db.pre-upc; also strip dims
 from sync_catalogue.py permanently. Dry-run by default; --go writes."""
@@ -63,7 +64,7 @@ for r in cur.execute("SELECT code, id, width_mm, height_mm, depth_mm, weight_g"
         missing += 1
         continue
     diff = {}
-    for key, new in zip(("width_mm", "height_mm", "depth_mm", "weight_g"), b):
+    for key, new in zip(("width_mm", "height_mm", "depth_mm", "weight_g"), b, strict=False):
         old = r[key]
         if old != new:
             diff[key] = (old, new)

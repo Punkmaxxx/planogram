@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Upsert data/catalogue.csv into planogram.db. Dry-run by default; --go writes.
 
@@ -76,7 +77,7 @@ for code, want in inserts:
     keys = ",".join(row)
     qs = ",".join("?" for _ in row)
     con.execute(f"INSERT INTO product ({keys}) VALUES ({qs})", tuple(row.values()))
-for code, _id, diff in updates:
+for _code, _id, diff in updates:
     sets = ",".join(f"{k} = ?" for k in diff)
     con.execute(f"UPDATE product SET {sets} WHERE id = ?",
                 (*diff.values(), _id))

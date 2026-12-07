@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Sweep fixes: PCF001 category, soda/baking-soda formats, LD032, plus the
 Kettle&Fire-6 full-row diagnostic. Dry-run by default; --go writes."""

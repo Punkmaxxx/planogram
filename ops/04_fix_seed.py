@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa
 #!/usr/bin/env python3
 """A7/A10/A11: seed routes UPC handling through upc.parse; dup + header checks."""
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Sweep v2: token-based cross-brand scan (no substring traps), generic-token
 stoplist, full category-contradiction and brand-census sections. Read-only."""

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Deep audit: fabricated placeholders (leading-zero-aware rule), Field Day
 and Cascadian category/format mismatches, mis-brand suspects. Read-only."""

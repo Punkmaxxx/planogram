@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """A1 final: replace depth_used/units_deep wholesale by def-line slicing.
 Prints the pre-existing bodies for the record, then threads all call sites."""

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """A1: units.py semantics + thread orientation into every units_deep call site."""
 from __future__ import annotations

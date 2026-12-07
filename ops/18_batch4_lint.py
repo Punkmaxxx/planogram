@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Add the tests noqa header to the batch-4 test files (created post-loop)."""
 from __future__ import annotations

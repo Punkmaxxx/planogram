@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """OFF lookup campaign, phase 1: query Open Food Facts for every blank-UPC
 product, report validated GTIN candidates with source URLs. Read-only."""

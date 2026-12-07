@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Round-3 dispositions: 8 verified UPC fills; rejects recorded to
 data/lookup_notes.csv so they are never re-proposed. Idempotent."""

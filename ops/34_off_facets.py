@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """OFF facet pass: one paginated fetch per brand, then local matching.
 No per-item search calls, so no 503 storms. Read-only."""

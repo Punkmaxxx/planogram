@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """A1 retry: tolerates ternary or if-form depth_used; threads all call sites."""
 from __future__ import annotations

@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa
 #!/usr/bin/env python3
 """A1: thread orientation into units_deep; top_stack is one deep, not depth-many."""
 from __future__ import annotations

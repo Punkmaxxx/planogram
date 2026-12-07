@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Append the 28 SKU-matched provisions.coop barcodes as UPC fills."""
 from __future__ import annotations

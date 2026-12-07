@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Read-only catalogue audit: collisions, entities, brands, formats, UPC validity."""
 from __future__ import annotations

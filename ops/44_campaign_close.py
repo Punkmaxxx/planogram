@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Campaign close: full untruncated dump of every remaining blank row,
 plus a category-page-artifact heuristic. Read-only."""

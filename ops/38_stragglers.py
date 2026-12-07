@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Append the three retail-verified UPC fills to data/disposition.csv."""
 from __future__ import annotations

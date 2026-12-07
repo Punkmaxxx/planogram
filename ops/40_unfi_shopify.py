@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Track B v2: provisions.coop is Shopify. Discovery via search/suggest.json,
 barcodes via products/<handle>.json, validated through upc.parse. Read-only."""

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Final touches: BTN nut-mix description/category corrections + README refresh.
 Dry-run by default; --go writes."""

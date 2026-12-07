@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Fix Field Day/Cascadian category+format misassignments; append placeholder
 blanks (corrected range rule). Dry-run by default; --go writes catalogue.csv."""

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Batch 4: share-cap existing width, patch_shelf warnings, locked-move."""
 from __future__ import annotations

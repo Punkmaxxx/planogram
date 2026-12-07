@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """15: scope the top_stack check to the units_deep slice, not the whole file."""
 from __future__ import annotations

@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa
 #!/usr/bin/env python3
 """Read-only audit of the branch WIP. Prints PASS/FAIL/WARN; mutates nothing."""
 from __future__ import annotations

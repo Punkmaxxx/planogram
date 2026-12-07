@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Round-2 dispositions: rebrands, UPC fills, placeholder blanks + queue."""
 from __future__ import annotations

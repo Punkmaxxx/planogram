@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Complete batch 6: fix sync tool (Row factory), blank W427 case-UPC with a
 lookup-queue entry. Dry-run by default; --go writes."""

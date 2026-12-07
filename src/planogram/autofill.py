@@ -20,6 +20,7 @@ class Candidate:
     weight_g: int
     velocity: float
     margin: float
+    stack_max: int = 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -148,7 +149,8 @@ def propose(
             continue
 
         per_unit = _min_need(c, shelf_depth_mm)
-        stack = min(stack_cap, max(1, band_mm // c.height_mm))
+        stack = min(stack_cap, max(1, c.stack_max),
+                    max(1, band_mm // c.height_mm))
 
         facings = min(_wanted_facings(c.velocity), max_f)
         if randomness and rng.random() < randomness * 0.6:

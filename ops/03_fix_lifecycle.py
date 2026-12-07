@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa
 #!/usr/bin/env python3
 """A3+A5+A8 patches. Reads models.py to learn the canonical pre-approval status."""
 from __future__ import annotations

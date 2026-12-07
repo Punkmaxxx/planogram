@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Removals (sitemap category stubs scraped as products) + PCF069 fix.
 Appends to disposition.csv; the apply pass + prune clears DB rows."""

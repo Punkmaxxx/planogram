@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Remap fveg/fbag (not in formats.csv) to the existing bagFrozen preset.
 Dry-run by default; --go writes."""

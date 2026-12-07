@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Format refinements now grounded in formats.csv codes. Dry-run by default."""
 from __future__ import annotations

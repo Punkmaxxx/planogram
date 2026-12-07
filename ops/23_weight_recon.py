@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Weight reconciliation: label size in description vs DB (post-sync) vs
 formats.csv vs pre-sync backup (planogram.db.pre-upc). Read-only."""

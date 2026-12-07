@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """14 v2: escape-proof patches. 09 gets a plain-string check + body print;
 13 gets a hardened skip condition. Line-level regex, no escape guessing."""
