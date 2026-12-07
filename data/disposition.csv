@@ -104,3 +104,10 @@ FD199,upc,,,042563604820,"provisions.coop Shopify barcode, SKU==UNFI number",cit
 BTN028,upc,,,819898015252,provisions.coop vendor+title match: Garlic And Herb Mini Crackers,citymarket.provisions.coop 819898015252
 BTN041,upc,,,819898015269,provisions.coop vendor+title match: Sour Cream Onion Mini Crackers,citymarket.provisions.coop 819898015269
 FD099,upc,,,042563604486,"provisions.coop: Shampoo Fragrance Free 6/16 Oz (two listings, same barcode)",citymarket.provisions.coop 042563604486
+FD186,upc,,,042563605896,retry: Field Day Ground Black Pepper; UNFI record + name-scan confirm,citymarket.provisions.coop 042563605896
+BTN042,upc,,,081989801314,Back to Nature Whole Cashews 9oz; Kroger-family listings,kroger.com 0081989801315
+AHM033,remove,,,,"crawler artifact: description is a navigation title ('Flour flours' et al.), not a product",campaign_close audit
+AHM034,remove,,,,"crawler artifact: description is a navigation title ('Flour flours' et al.), not a product",campaign_close audit
+AHM035,remove,,,,"crawler artifact: description is a navigation title ('Flour flours' et al.), not a product",campaign_close audit
+AHM036,remove,,,,"crawler artifact: description is a navigation title ('Flour flours' et al.), not a product",campaign_close audit
+AHM037,remove,,,,"crawler artifact: description is a navigation title ('Flour flours' et al.), not a product",campaign_close audit

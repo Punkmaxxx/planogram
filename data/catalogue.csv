@@ -30,11 +30,6 @@ AHM029,,Arrowhead Mills,Puffed rice cereal,Baking,bag32,3.6,0.285
 AHM030,,Arrowhead Mills,Puffed wheat cereal,Baking,bag32,5.8,0.305
 AHM031,,Arrowhead Mills,Buttermilk pancake waffle mix,Baking,box14,6.9,0.327
 AHM032,,Arrowhead Mills,Organic oat flour,Baking,bag32,5.5,0.326
-AHM033,,Arrowhead Mills,Flour beans grains seeds,Baking,bag32,4.0,0.329
-AHM034,,Arrowhead Mills,Flour flours,Baking,bag32,2.6,0.266
-AHM035,,Arrowhead Mills,Flour cold hot cereals,Baking,bag32,5.9,0.289
-AHM036,,Arrowhead Mills,Pancakes waffle mixes,Baking,box14,3.7,0.307
-AHM037,,Arrowhead Mills,Flour gluten free,Baking,bag32,2.6,0.331
 AHM038,743334762458,Arrowhead Mills,Organic green lentils,Rice & Grains,bag16,24.2,0.334
 AHM039,743336842684,Arrowhead Mills,Organic Coconut Flour,Baking,bag16,18.2,0.32
 AHM040,743333743052,Arrowhead Mills,Quinoa Rice & Shine Hot Cereal Gluten Free,Cereal,cereal14,31.7,0.284
@@ -499,7 +494,7 @@ BTN037,,Back to Nature,Crackers cashew almond pistachio,Crackers,boxCracker,7.3,
 BTN038,819898010219,Back to Nature,Crispy wheat crackers,Crackers,boxCracker,12.5,0.377
 BTN039,,Back to Nature,Sweet and salty nut mix,Crackers,boxCracker,7.7,0.357
 BTN041,819898015269,Back to Nature,Sour cream and onion style mini seasoned crackers,Crackers,boxCracker,10.8,0.323
-BTN042,,Back to Nature,Crackers whole cashews,Crackers,boxCracker,12.6,0.317
+BTN042,081989801314,Back to Nature,Crackers whole cashews,Crackers,boxCracker,12.6,0.317
 BTN044,198980120464,Back to Nature,Vanilla Almond Agave Granola,Cereal,cereal10,23.6,0.266
 BTN046,198980102330,Back to Nature,Harvest whole wheat crackers ounces,Snacks,boxCracker,24.2,0.351
 BTN047,198980105782,Back to Nature,Pink himalayan salt multigrain flatbread,Snacks,bagChip5,26.4,0.358
@@ -804,7 +799,7 @@ FD182,042563604875,Field Day,Oregano [UNFI-CARLISLE #2520617],Canned Goods,spice
 FD183,17920018,Field Day,Canola Oil Cooking Spray,Canned Goods,bottle5,24.6,0.281
 FD184,042563604950,Field Day,Cinnamon [UNFI-CARLISLE #2520690],Canned Goods,spice,18.2,0.282
 FD185,10199008,Field Day,Diced Pears 6/,Canned Goods,can5,26.3,0.291
-FD186,,Field Day,Pepper Black Ground [UNFI-CARLISLE #2826360],Canned Goods,spice,36.2,0.249
+FD186,042563605896,Field Day,Pepper Black Ground [UNFI-CARLISLE #2826360],Canned Goods,spice,36.2,0.249
 FD187,042563604905,Field Day,Cayenne Pepper [UNFI-CARLISLE #2520641],Canned Goods,spice,16.5,0.259
 FD188,042563604868,Field Day,Turmeric Ground [UNFI-CARLISLE #2520609],Canned Goods,spice,17.6,0.306
 FD189,17773416,Field Day,Instant Oatmeal Variety Pack,Canned Goods,bagChip8,34.4,0.294
