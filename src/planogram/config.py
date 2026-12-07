@@ -10,7 +10,6 @@ class Settings(BaseSettings):
     seed: str = "data/catalogue.csv"
     formats: str = "data/formats.csv"
     log_level: str = "INFO"
-    default_load_g: int = 150_000
 
 
 @lru_cache
