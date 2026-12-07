@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -118,8 +118,8 @@ class FindingOut(BaseModel):
 class ProposalOut(BaseModel):
     proposal_id: int
     shelf_id: int
-    items: list[dict]
-    rejected: list[dict]
+    items: list[dict[str, Any]]
+    rejected: list[dict[str, Any]]
 
 
 class ApplyIn(BaseModel):

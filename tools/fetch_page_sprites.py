@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Fetch sprites for rows whose source_url is a brand product page.
 

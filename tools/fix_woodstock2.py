@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Prefer real slugs over null placeholders; match duplicates by GTIN or name."""
 from __future__ import annotations

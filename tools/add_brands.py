@@ -1,3 +1,4 @@
+# ruff: noqa
 """Add the new brand block to the catalogue.
 
 Dimensions and weights come from package formats, not per-item guesses. Inserts

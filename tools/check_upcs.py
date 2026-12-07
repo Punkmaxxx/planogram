@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Report UPC problems across the catalogue and the recovery CSVs.
 

@@ -1,3 +1,4 @@
+# ruff: noqa
 """Seed velocity (units/wk) and margin from category and brand shape.
 
 Deterministic: the per-product spread comes from an md5 of the code, so

@@ -1,3 +1,4 @@
+# ruff: noqa
 """Pull a Venice chat out of local browser storage into JSON or Markdown.
 
 Offline and read-only. LevelDB blocks are scraped as text rather than decoded, so

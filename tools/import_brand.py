@@ -1,3 +1,4 @@
+# ruff: noqa
 """Import every product each manufacturer lists, with derived dimensions.
 
 Runs one brand or every brand. Sitemaps are cached under data/sitemaps; 429s back off.

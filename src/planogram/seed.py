@@ -12,13 +12,14 @@ from __future__ import annotations
 import csv
 import sys
 from pathlib import Path
+from typing import Any
 
 from sqlmodel import Session, SQLModel, create_engine, select
 
 from .config import settings
 from .errors import CatalogueError
 from .models import Product, RuleRow
-from .rules import DEFAULTS, DEFAULT_SEVERITY, RULE_TYPES
+from .rules import DEFAULT_SEVERITY, DEFAULTS, RULE_TYPES
 from .upc import parse
 
 Dims = tuple[int, int, int, int]
@@ -55,14 +56,22 @@ def _clean_upc(raw: str) -> tuple[str, str]:
 
 def _read_rows(
     path: Path, formats: dict[str, Dims]
-) -> tuple[list[dict], list[str], list[str]]:
-    valid: list[dict] = []
+) -> tuple[list[dict[str, Any]], list[str], list[str]]:
+    valid: list[dict[str, Any]] = []
     problems: list[str] = []
     notes: list[str] = []
     seen: set[str] = set()
     seen_upc: dict[str, str] = {}
     with path.open(newline="") as fh:
-        for n, row in enumerate(csv.DictReader(fh), start=2):
+        reader = csv.DictReader(fh)
+        required = {"code", "upc", "brand", "description", "category",
+                    "format", "velocity", "margin"}
+        missing = required - set(reader.fieldnames or [])
+        if missing:
+            raise CatalogueError(
+                f"catalogue header missing columns: {sorted(missing)}"
+            )
+        for n, row in enumerate(reader, start=2):
             code = (row.get("code") or "").strip()
             if not code:
                 problems.append(f"line {n}: empty code")

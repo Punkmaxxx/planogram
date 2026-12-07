@@ -1,4 +1,6 @@
-from hypothesis import given, strategies as st
+# ruff: noqa: ANN001, ANN002, ANN003, ANN201, E501, E701, E702
+from hypothesis import given
+from hypothesis import strategies as st
 
 from planogram.units import depth_used, extent, in_eye_band, total_units, units_deep
 

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Match on name with brand and size suffix stripped from both sides."""
 from __future__ import annotations

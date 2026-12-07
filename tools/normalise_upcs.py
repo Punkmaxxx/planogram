@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Rewrite stored UPCs to canonical UPC-A/EAN-13, or to empty.
 

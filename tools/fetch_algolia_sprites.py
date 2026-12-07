@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Fetch Bob's Red Mill pack shots from the site's Algolia index.
 

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Reclassify the ~15 oz rows a blanket can-sweep flattened.
 

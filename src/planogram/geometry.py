@@ -18,7 +18,7 @@ class Span:
     def width(self) -> int:
         return self.end - self.start
 
-    def overlaps(self, other: "Span") -> bool:
+    def overlaps(self, other: Span) -> bool:
         return self.start < other.end and self.end > other.start
 
 

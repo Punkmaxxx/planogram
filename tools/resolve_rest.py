@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Repoint remaining fabricated/mangled UPCs by description. Dry unless --go."""
 from __future__ import annotations

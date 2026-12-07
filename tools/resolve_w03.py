@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Classify the fabricated-UPC rows: duplicate, resolvable, or unresolved."""
 from __future__ import annotations

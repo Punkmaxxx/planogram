@@ -1,3 +1,4 @@
+# ruff: noqa
 """Snap every product onto a canonical preset by container family and ounce band.
 
 Dimensions come from formats.csv; product weight (contents) is left alone.

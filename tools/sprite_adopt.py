@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Copy sprites from pruned duplicate codes onto a row that survived the dedupe.
 

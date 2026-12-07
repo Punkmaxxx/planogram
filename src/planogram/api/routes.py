@@ -1,4 +1,5 @@
 """HTTP edge. No rules or geometry live here."""
+# ruff: noqa: B008  # Depends() in defaults is the FastAPI idiom
 
 from __future__ import annotations
 
@@ -6,29 +7,58 @@ import json
 from collections.abc import Iterator
 from dataclasses import asdict
 from datetime import UTC, datetime
+from typing import Any
 
 from fastapi import APIRouter, Depends, Query, Response
 from pydantic import BaseModel
-from sqlmodel import Session, select
+from sqlmodel import Session, col, select
 
 from .. import autofill
 from ..errors import (
-    FacingsOutOfRange, HardRuleViolation, InsufficientWidth, NotFound,
+    FacingsOutOfRange,
+    HardRuleViolation,
+    InsufficientWidth,
+    NotFound,
     ProposalAlreadyApplied,
-    ShelfOverload, StackExceeded, TooDeep, TooTall,
+    ShelfOverload,
+    StackExceeded,
+    TooDeep,
+    TooTall,
 )
 from ..export import pack_html, schedule_csv
 from ..geometry import Span, nearest_slot
 from ..models import Fixture, Placement, Product, ProposalRow, RuleRow, Shelf
 from ..repo import (
-    band_of, brands, catalogue, categories, fixture_or_404, load_of, occupied,
-    placement_views, placements_of, product_or_404, proposal_or_404, rules,
-    shelf_or_404, shelves_of,
+    band_of,
+    brands,
+    catalogue,
+    categories,
+    fixture_or_404,
+    load_of,
+    occupied,
+    placement_views,
+    placements_of,
+    product_or_404,
+    proposal_or_404,
+    rules,
+    shelf_or_404,
+    shelves_of,
 )
 from ..rules import evaluate
 from ..schemas import (
-    ApplyIn, FixtureIn, FixtureOut, LayoutOut, PlacementIn, PlacementOut,
-    PlacementPatch, ProductOut, ProposalOut, RuleIn, RuleOut, ShelfIn, ShelfOut,
+    ApplyIn,
+    FixtureIn,
+    FixtureOut,
+    LayoutOut,
+    PlacementIn,
+    PlacementOut,
+    PlacementPatch,
+    ProductOut,
+    ProposalOut,
+    RuleIn,
+    RuleOut,
+    ShelfIn,
+    ShelfOut,
     ShelfPatch,
 )
 from ..units import depth_used, extent, inch, mass, total_units, units_deep
@@ -53,11 +83,11 @@ def _invalidate(fixture: Fixture, db: Session) -> None:
 def _placement_out(db: Session, p: Placement) -> PlacementOut:
     shelf = shelf_or_404(db, p.shelf_id)
     prod = product_or_404(db, p.product_id)
-    deep = units_deep(shelf.depth_mm, depth_used(p.orientation, prod.width_mm, prod.depth_mm))  # type: ignore[arg-type]
+    deep = units_deep(shelf.depth_mm, depth_used(p.orientation, prod.width_mm, prod.depth_mm))
     return PlacementOut(
         id=p.id or 0, shelf_id=p.shelf_id, product_id=p.product_id, x_mm=p.x_mm,
         facings=p.facings, stack=p.stack, orientation=p.orientation, locked=p.locked,
-        extent_mm=extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings,  # type: ignore[arg-type]
+        extent_mm=extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings,
         units_deep=deep, total_units=total_units(p.facings, deep, p.stack),
     )
 
@@ -93,7 +123,7 @@ def create_fixture(body: FixtureIn, db: Session = Depends(db_dep)) -> Fixture:
 
 @router.get("/fixtures", response_model=list[FixtureOut])
 def list_fixtures(db: Session = Depends(db_dep)) -> list[Fixture]:
-    return list(db.exec(select(Fixture).order_by(Fixture.id)).all())
+    return list(db.exec(select(Fixture).order_by(col(Fixture.id))).all())
 
 
 @router.get("/fixtures/{fixture_id}", response_model=FixtureOut)
@@ -102,10 +132,12 @@ def get_fixture(fixture_id: int, db: Session = Depends(db_dep)) -> Fixture:
 
 
 @router.post("/fixtures/{fixture_id}/shelves", status_code=201)
-def create_shelf(fixture_id: int, body: ShelfIn, db: Session = Depends(db_dep)) -> dict:
+def create_shelf(fixture_id: int, body: ShelfIn, db: Session = Depends(db_dep)) -> dict[str, Any]:
     fixture = fixture_or_404(db, fixture_id)
     if body.elevation_mm >= fixture.height_mm:
-        raise TooTall(f"elevation {inch(body.elevation_mm)} outside height {inch(fixture.height_mm)}")
+        raise TooTall(
+            f"elevation {inch(body.elevation_mm)} outside height {inch(fixture.height_mm)}"
+        )
     shelf = Shelf(fixture_id=fixture_id, **body.model_dump())
     db.add(shelf)
     _invalidate(fixture, db)
@@ -116,7 +148,7 @@ def create_shelf(fixture_id: int, body: ShelfIn, db: Session = Depends(db_dep)) 
 
 
 @router.patch("/shelves/{shelf_id}")
-def patch_shelf(shelf_id: int, body: ShelfPatch, db: Session = Depends(db_dep)) -> dict:
+def patch_shelf(shelf_id: int, body: ShelfPatch, db: Session = Depends(db_dep)) -> dict[str, Any]:
     shelf = shelf_or_404(db, shelf_id)
     fixture = fixture_or_404(db, shelf.fixture_id)
     data = body.model_dump(exclude_none=True)
@@ -155,9 +187,10 @@ def delete_fixture(fixture_id: int, db: Session = Depends(db_dep)) -> Response:
     fixture = fixture_or_404(db, fixture_id)
     shelf_ids = [sh.id for sh in shelves_of(db, fixture_id)]
     if shelf_ids:
-        for p in db.exec(select(Placement).where(Placement.shelf_id.in_(shelf_ids))).all():
+        for p in db.exec(select(Placement).where(col(Placement.shelf_id).in_(shelf_ids))).all():
             db.delete(p)
-        for row in db.exec(select(ProposalRow).where(ProposalRow.shelf_id.in_(shelf_ids))).all():
+        prow = select(ProposalRow).where(col(ProposalRow.shelf_id).in_(shelf_ids))
+        for row in db.exec(prow).all():
             db.delete(row)
     for sh in shelves_of(db, fixture_id):
         db.delete(sh)
@@ -234,7 +267,9 @@ def place(shelf_id: int, body: PlacementIn, db: Session = Depends(db_dep)) -> Pl
 
 
 @router.patch("/placements/{placement_id}", response_model=PlacementOut)
-def patch_placement(placement_id: int, body: PlacementPatch, db: Session = Depends(db_dep)) -> PlacementOut:
+def patch_placement(
+    placement_id: int, body: PlacementPatch, db: Session = Depends(db_dep)
+) -> PlacementOut:
     p = db.get(Placement, placement_id)
     if p is None:
         raise NotFound(f"placement {placement_id} not found")
@@ -297,7 +332,8 @@ def patch_placement(placement_id: int, body: PlacementPatch, db: Session = Depen
     added = prod.weight_g * total_units(facings, new_deep, stack)
     if base + added > shelf.load_g:
         raise ShelfOverload(
-            f"{total_units(facings, new_deep, stack)} units at {mass(prod.weight_g)} = {mass(added)}; "
+            f"{total_units(facings, new_deep, stack)} units at "
+            f"{mass(prod.weight_g)} = {mass(added)}; "
             f"{mass(base)} already on shelf, {mass(shelf.load_g)} rating"
         )
 
@@ -323,7 +359,7 @@ def delete_placement(placement_id: int, db: Session = Depends(db_dep)) -> Respon
 
 
 @router.get("/shelves/{shelf_id}/findings")
-def shelf_findings(shelf_id: int, db: Session = Depends(db_dep)) -> list[dict]:
+def shelf_findings(shelf_id: int, db: Session = Depends(db_dep)) -> list[dict[str, Any]]:
     shelf = shelf_or_404(db, shelf_id)
     fixture = fixture_or_404(db, shelf.fixture_id)
     found = evaluate(
@@ -377,7 +413,9 @@ def autofill_shelf(
 
 
 @router.post("/proposals/{proposal_id}/apply", status_code=201)
-def apply_proposal(proposal_id: int, body: ApplyIn, db: Session = Depends(db_dep)) -> dict:
+def apply_proposal(
+    proposal_id: int, body: ApplyIn, db: Session = Depends(db_dep)
+) -> dict[str, Any]:
     """Re-validates every accepted item against the shelf as it is NOW,
     so a stale proposal can never create overlaps or overload."""
     row = proposal_or_404(db, proposal_id)
@@ -394,6 +432,9 @@ def apply_proposal(proposal_id: int, body: ApplyIn, db: Session = Depends(db_dep
         if body.accept is not None and item["product_id"] not in body.accept:
             continue
         prod = product_or_404(db, item["product_id"])
+        if prod.height_mm * item["stack"] > band_of(db, shelf):
+            skipped.append({"product_id": prod.id, "reason": "stack exceeds band"})
+            continue
         deep = units_deep(shelf.depth_mm, depth_used("front", prod.width_mm, prod.depth_mm))
         if deep < 1:
             skipped.append({"product_id": prod.id, "reason": "too deep for shelf"})
@@ -421,9 +462,9 @@ def apply_proposal(proposal_id: int, body: ApplyIn, db: Session = Depends(db_dep
 
 
 @router.post("/fixtures/{fixture_id}/approve")
-def approve(fixture_id: int, db: Session = Depends(db_dep)) -> dict:
+def approve(fixture_id: int, db: Session = Depends(db_dep)) -> dict[str, Any]:
     fixture = fixture_or_404(db, fixture_id)
-    blockers: list[dict] = []
+    blockers: list[dict[str, Any]] = []
     for shelf in shelves_of(db, fixture_id):
         found = evaluate(
             shelf_elevation_mm=shelf.elevation_mm, shelf_width_mm=fixture.width_mm,
@@ -441,7 +482,7 @@ def approve(fixture_id: int, db: Session = Depends(db_dep)) -> dict:
 
 @router.get("/rules", response_model=list[RuleOut])
 def list_rules(db: Session = Depends(db_dep)) -> list[RuleRow]:
-    return list(db.exec(select(RuleRow).order_by(RuleRow.id)).all())
+    return list(db.exec(select(RuleRow).order_by(col(RuleRow.id))).all())
 
 
 @router.post("/rules", response_model=RuleOut, status_code=201)
@@ -500,7 +541,7 @@ class MoveIn(BaseModel):
 @router.post("/placements/{placement_id}/move")
 def move_placement(
     placement_id: int, body: MoveIn | None = None, db: Session = Depends(db_dep)
-) -> dict:
+) -> dict[str, Any]:
     p = db.get(Placement, placement_id)
     if p is None:
         raise NotFound(f"placement {placement_id} not found")
@@ -509,7 +550,7 @@ def move_placement(
     body = body or MoveIn()
 
     rows = list(db.exec(select(Placement).where(Placement.shelf_id == shelf.id)
-                        .order_by(Placement.x_mm)).all())
+                        .order_by(col(Placement.x_mm))).all())
     index = next((i for i, r in enumerate(rows) if r.id == placement_id), None)
     if index is None:
         raise NotFound(f"placement {placement_id} not on shelf {shelf.id}")
@@ -528,7 +569,7 @@ def move_placement(
     widths = {}
     for r in rows:
         prod = product_or_404(db, r.product_id)
-        widths[r.id] = extent(r.orientation, prod.width_mm, prod.depth_mm) * r.facings  # type: ignore[arg-type]
+        widths[r.id] = extent(r.orientation, prod.width_mm, prod.depth_mm) * r.facings
     if sum(widths.values()) > fixture.width_mm:
         raise InsufficientWidth(fixture.width_mm, sum(widths.values()))
 

@@ -1,4 +1,5 @@
 """CSV schedule and printable HTML pack."""
+# ruff: noqa: E501  # jinja template lines are data, not code
 
 from __future__ import annotations
 
@@ -52,7 +53,8 @@ def schedule_csv(db: Session, fixture: Fixture) -> str:
     for shelf in shelves_of(db, fixture.id or 0):
         for p in placements_of(db, shelf.id or 0):
             prod = product_or_404(db, p.product_id)
-            deep = units_deep(shelf.depth_mm, depth_used(p.orientation, prod.width_mm, prod.depth_mm))  # type: ignore[arg-type]
+            used = depth_used(p.orientation, prod.width_mm, prod.depth_mm)
+            deep = units_deep(shelf.depth_mm, used)
             writer.writerow([shelf.elevation_mm, p.x_mm, prod.code, prod.upc, prod.brand,
                              prod.description, prod.width_mm, prod.height_mm, prod.depth_mm,
                              p.facings, p.stack, deep, total_units(p.facings, deep, p.stack),
@@ -66,8 +68,9 @@ def pack_html(db: Session, fixture: Fixture) -> str:
         tiles = []
         for p in placements_of(db, shelf.id or 0):
             prod = product_or_404(db, p.product_id)
-            w = extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings  # type: ignore[arg-type]
-            deep = units_deep(shelf.depth_mm, depth_used(p.orientation, prod.width_mm, prod.depth_mm))  # type: ignore[arg-type]
+            w = extent(p.orientation, prod.width_mm, prod.depth_mm) * p.facings
+            used = depth_used(p.orientation, prod.width_mm, prod.depth_mm)
+            deep = units_deep(shelf.depth_mm, used)
             total = total_units(p.facings, deep, p.stack)
             units += total
             tiles.append({
@@ -87,7 +90,7 @@ def pack_html(db: Session, fixture: Fixture) -> str:
             "elevation_mm": shelf.elevation_mm, "depth_mm": shelf.depth_mm,
             "load_g": shelf.load_g, "load_used_g": load_of(db, shelf), "rows": tiles,
         })
-    return PACK.render(
+    return str(PACK.render(
         fixture=fixture, shelves=shelves, rows=rows, units=units,
         placements=len(rows), generated=datetime.now(UTC).strftime("%Y-%m-%d %H:%M"),
-    )
+    ))

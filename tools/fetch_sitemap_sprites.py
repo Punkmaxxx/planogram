@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Fetch sprites by matching sitemap product URLs to catalogue rows.
 

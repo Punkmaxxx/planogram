@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Replace __dict__ with dataclasses.asdict, restore autofill randomness."""
 from __future__ import annotations

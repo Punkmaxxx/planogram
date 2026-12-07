@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Match barcodeless rows against a brand's UPC index on upcitemdb.
 

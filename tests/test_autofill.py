@@ -1,3 +1,4 @@
+# ruff: noqa: ANN001, ANN002, ANN003, ANN201, E501, E701, E702
 from planogram.autofill import Candidate, propose
 from planogram.rules import Rule
 

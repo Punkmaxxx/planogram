@@ -10,7 +10,7 @@ EYE_LO_MM = 1100
 EYE_HI_MM = 1450
 
 
-def extent(orientation: Orientation, width_mm: int, depth_mm: int) -> int:
+def extent(orientation: str, width_mm: int, depth_mm: int) -> int:
     """Shelf width consumed by one unit.
 
     Side-on trades the depth into the width; top_stack keeps the front footprint
@@ -19,7 +19,7 @@ def extent(orientation: Orientation, width_mm: int, depth_mm: int) -> int:
     return depth_mm if orientation == "side" else width_mm
 
 
-def depth_used(orientation: Orientation, width_mm: int, depth_mm: int) -> int:
+def depth_used(orientation: str, width_mm: int, depth_mm: int) -> int:
     """Shelf depth consumed by one unit. Side-on trades the width into the depth."""
     return width_mm if orientation == "side" else depth_mm
 

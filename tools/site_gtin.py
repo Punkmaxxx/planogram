@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Harvest GTINs from a brand storefront and match them to catalogue rows.
 

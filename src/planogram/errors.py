@@ -55,8 +55,6 @@ class ProposalAlreadyApplied(PlanogramError):
     code, status = "PROPOSAL_ALREADY_APPLIED", 409
 
 
-class ProposalAlreadyApplied(PlanogramError):
-    code, status = "PROPOSAL_ALREADY_APPLIED", 409
 
 
 class HardRuleViolation(PlanogramError):

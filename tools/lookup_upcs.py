@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Look up real GTINs for rows carrying a placeholder or no barcode.
 

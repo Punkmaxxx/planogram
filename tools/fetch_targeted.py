@@ -1,3 +1,4 @@
+# ruff: noqa
 """Fetch a per-product sprite from image search.
 
 DuckDuckGo image JSON with retry/backoff. Takes the first candidate that decodes

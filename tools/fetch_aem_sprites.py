@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 # Fetch pack shots from an AEM brand catalogue whose detail image is marked
 # only by its render size.

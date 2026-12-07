@@ -1,3 +1,4 @@
+# ruff: noqa
 """Resolve product image URLs from brand sitemaps into data/sprites/sources.csv.
 
 Sitemap URLs end in the GTIN, so matching is exact, not fuzzy.

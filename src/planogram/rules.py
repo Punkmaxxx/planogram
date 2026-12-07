@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Literal
 
-from .units import inch, in_eye_band, mass
+from .units import in_eye_band, inch, mass
 
 Severity = Literal["hard", "soft"]
 RuleType = Literal[

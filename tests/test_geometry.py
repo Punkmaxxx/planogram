@@ -1,5 +1,7 @@
+# ruff: noqa: ANN001, ANN002, ANN003, ANN201, E501, E701, E702
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given
+from hypothesis import strategies as st
 
 from planogram.geometry import Span, is_clear, nearest_slot, packed_left
 

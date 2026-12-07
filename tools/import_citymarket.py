@@ -1,3 +1,4 @@
+# ruff: noqa
 """Import a brand's line from CityMarket's UNFI-syndicated storefront.
 
 Titles carry the pack size ("12/32 Fz"), vendor carries the brand, and product_type

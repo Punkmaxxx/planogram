@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Fetch Arrowhead Mills sprites from the brand's own product grid.
 

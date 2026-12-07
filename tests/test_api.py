@@ -1,3 +1,4 @@
+# ruff: noqa: ANN001, ANN002, ANN003, ANN201, E501, E701, E702
 def test_health(client):
     assert client.get("/health").json() == {"status": "ok"}
 
@@ -74,6 +75,7 @@ def test_apply_twice_is_refused(client, product, shelf):
 
 def test_delete_shelf_removes_its_proposals(client, product, shelf, db):
     from sqlmodel import select
+
     from planogram.models import ProposalRow
     _, sh = shelf
     client.post(f"/api/v1/shelves/{sh['id']}/autofill")

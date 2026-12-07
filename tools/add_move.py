@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Add the button-reorder endpoint the toolbar already calls."""
 from __future__ import annotations

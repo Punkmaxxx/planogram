@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Reconcile the sprite manifest with the files on disk and the products in the DB.
 

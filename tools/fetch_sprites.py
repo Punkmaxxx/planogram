@@ -1,3 +1,4 @@
+# ruff: noqa
 """Fetch product photos, normalise to 128px webp icons under web/sprites/.
 
 Sources, in order: data/sprites/sources.csv (code,url) then Open Food Facts.

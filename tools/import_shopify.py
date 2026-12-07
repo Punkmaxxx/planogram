@@ -1,3 +1,4 @@
+# ruff: noqa
 """Import a brand's full catalogue from its Shopify products.json feed.
 
 Variants carry titles and gram weights, so sizes come from the store rather than being

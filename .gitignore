@@ -25,3 +25,4 @@ index.html.bak*
 *.db.bulk*
 *.db.prenorm*
 *.db.before-rebuild-*
+.audit/

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 # Fetch pack shots for a fixed code -> Instacart product-id map.
 #

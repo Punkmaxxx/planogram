@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Give every product a distinct barcode, inventing a placeholder where needed.
 

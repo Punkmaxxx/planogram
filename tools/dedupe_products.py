@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Group products by barcode and decide which shared barcodes are real duplicates.
 

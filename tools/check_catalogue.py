@@ -1,3 +1,4 @@
+# ruff: noqa
 """Validate the seed catalogue without touching the database."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Fetch pack shots from a brand storefront for rows with no sprite.
 

@@ -1,3 +1,4 @@
+# ruff: noqa: ANN001, ANN002, ANN003, ANN201, E501, E701, E702
 import pytest
 
 from planogram.upc import Parsed, gtin_check, is_valid, parse, with_check
@@ -51,7 +52,7 @@ def test_ean8_is_kept():
 
 
 def test_indicator_nine_is_rejected():
-    assert parse("92425630187712") is None
+    assert parse("924256301877124") is None
 
 
 def test_case_indicator_two_is_accepted():

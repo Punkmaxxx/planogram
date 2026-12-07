@@ -1,3 +1,4 @@
+# ruff: noqa
 """Move dry goods and tofu out of the catch-all Beverages category."""
 import sqlite3
 import sys
