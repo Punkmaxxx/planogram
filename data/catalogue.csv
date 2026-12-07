@@ -573,7 +573,7 @@ CAS060,219081364486,Cascadian Farm,Cereal Cinnamon Crunch,Cereal,cereal10,11.3,0
 CAS061,05633203,Cascadian Farm,Spud Puppies Organic,Frozen,fbag16,10.5,0.266
 CAS062,05365814,Cascadian Farm,Hash Browns Organic,Frozen,fveg16,10.6,0.296
 CAS063,219081238138,Cascadian Farm,Whole Grain & Kernza Wheat Flakes With Honey Oat Clusters,Frozen,fbag8,13.2,0.301
-CAS064,219084903286,Cascadian Farm,Organic Riced Cauliflower,Frozen,fveg,34.4,0.315
+CAS064,219084903286,Cascadian Farm,Organic Riced Cauliflower,Frozen,bagFrozen,34.4,0.315
 CAS065,31400848,Cascadian Farm,No Added Sugar Mixed Berry Cereal,Cereal,cereal10,24.0,0.312
 CAS066,219081240940,Cascadian Farm,Cocoa Crispy Rice Cereal,Cereal,cereal10,24.6,0.276
 CAS067,219084501482,Cascadian Farm,Organic Berry Vanilla Puffs,Frozen,cereal10,34.4,0.302
@@ -591,16 +591,16 @@ CAS080,219081156340,Cascadian Farm,No Sugar Added Cinnamon Apple Granola,Cereal,
 CAS081,219085019702,Cascadian Farm,Organic Crinkle Cut French Fries,Frozen,fveg10,9.0,0.25
 CAS082,29417636,Cascadian Farm,No Added Sugar Blueberry Vanilla Granola,Cereal,cereal10,21.3,0.284
 CAS083,219082500456,Cascadian Farm,Cocoa Almond Protein Granola,Cereal,cereal10,37.0,0.292
-CAS084,219085040188,Cascadian Farm,"Premium organic gardener's blend corn, carrots, peas and green beans",Frozen,fveg,21.2,0.267
+CAS084,219085040188,Cascadian Farm,"Premium organic gardener's blend corn, carrots, peas and green beans",Frozen,bagFrozen,21.2,0.267
 CAS085,29417483,Cascadian Farm,No Sugar Added Coconut Cashew Granola,Cereal,cereal12,38.1,0.278
-CAS086,219084779546,Cascadian Farm,Organic Mango Chunks,Frozen,fbag,27.4,0.329
-CAS087,219084779782,Cascadian Farm,Organic cherry berry blend,Frozen,fbag,33.2,0.312
+CAS086,219084779546,Cascadian Farm,Organic Mango Chunks,Frozen,bagFrozen,27.4,0.329
+CAS087,219084779782,Cascadian Farm,Organic cherry berry blend,Frozen,bagFrozen,33.2,0.312
 CAS088,219081217416,Cascadian Farm,Organic Honey Oat Crunch Cereal,Cereal,cereal10,35.6,0.297
 CAS089,219082467896,Cascadian Farm,Cinnamon Apple Chewy Bar,Snacks,bagChip12,35.2,0.285
 CAS090,000128097906,Cascadian Farm,Oats and Honey,Frozen,cereal10,24.1,0.33
 CAS091,845553001995,Cascadian Farm,Gluten-free fruitful o’s,Frozen,cereal10,33.4,0.27
 CAS092,425630184744,Cascadian Farm,california style blend,Frozen,fveg10,8.7,0.289
-CAS094,219084933504,Cascadian Farm,Organic Blackberries,Frozen,fbag,39.5,0.327
+CAS094,219084933504,Cascadian Farm,Organic Blackberries,Frozen,bagFrozen,39.5,0.327
 CAS096,219081297852,Cascadian Farm,Cinnamon Raisin Granola,Frozen,fbag8,8.4,0.313
 CAS097,219085300176,Cascadian Farm,Frozen organic raspberries,Frozen,fbag8,11.8,0.298
 CAS098,219084555560,Cascadian Farm,Cascadian Farm Organic Cinnamon Crunch Cereal,Frozen,fbag8,6.8,0.26
