@@ -708,7 +708,7 @@ FD11,042563605780,Field Day,Organic Classic Baked Beans,Canned Goods,can15,26.5,
 FD110,042563606190,Field Day,Organic Chia Seeds,Nuts & Seeds,pouch12,12.2,0.321
 FD111,042563606206,Field Day,Organic Hemp Hearts,Nuts & Seeds,pouch12,14.8,0.272
 FD112,042563601126,Field Day,Organic Creamy Almond Butter,Nut Butters,jar24,14.9,0.279
-FD113,042563602208,Field Day,Organic Crunchy Almond Butter,Nut Butters,jar24,8.6,0.275
+FD113,042563605704,Field Day,Organic Crunchy Almond Butter,Nut Butters,jar24,8.6,0.275
 FD114,042563602192,Field Day,Organic Smooth Peanut Butter,Nut Butters,jar24,13.8,0.331
 FD116,042563601164,Field Day,Organic Tahini,Nut Butters,jar24,10.4,0.312
 FD117,042563602062,Field Day,Organic Strawberry Fruit Spread,Preserves,jar13,10.8,0.279
@@ -769,7 +769,7 @@ FD166,042563606954,Field Day,Paper Towels 1 Roll,Household,pt1,15.5,0.416
 FD167,042563601676,Field Day,Bath Tissue 4 Roll,Household,pt1,7.4,0.382
 FD168,042563607029,Field Day,Paper Napkins 250 ct,Household,napkin,12.8,0.384
 FD169,042563606756,Field Day,Aluminum Foil 50 sq ft,Household,foil,5.4,0.366
-FD17,042563607166,Field Day,Organic Canned Crushed Tomato with Basil,Canned Goods,can28,33.2,0.293
+FD17,042563603991,Field Day,Organic Canned Crushed Tomato with Basil,Canned Goods,can28,33.2,0.293
 FD170,042563606220,Field Day,Vinegar Red Wine,Canned Goods,bottle17,35.9,0.258
 FD171,16303751,Field Day,Blueberry,Canned Goods,can15,35.6,0.247
 FD173,042563604813,Field Day,Curry Powder [UNFI-CARLISLE #2520559],Canned Goods,spice,29.6,0.267
@@ -856,7 +856,6 @@ FD263,042563603854,Field Day,Expeller Pressed Coconut Oil,Canned Goods,bottle12,
 FD264,16300781,Field Day,Toasted O S Wg,Canned Goods,can15,27.8,0.275
 FD265,06459291,Field Day,Penne Rigate Traditional,Canned Goods,can15,25.6,0.304
 FD266,25797534,Field Day,Vanilla Extract,Canned Goods,bottle2,26.7,0.269
-FD267,042563600860,Field Day,Tomato Cilantro Medium,Canned Goods,can15,31.1,0.292
 FD269,042563603588,Field Day,Light Unsweetened Coconut Milk,Canned Goods,can15,34.3,0.305
 FD27,042563606602,Field Day,Organic Beef Broth,Soups,cartonSoup,21.8,0.274
 FD271,06437756,Field Day,Elbow Macaroni Traditional,Canned Goods,can15,18.3,0.273
@@ -881,7 +880,6 @@ FD293,042563601997,Field Day,Black Sliced Ripe,Canned Goods,can5,28.0,0.271
 FD294,28302223,Field Day,Tomato Basil Pasta Sauce,Pasta Sauce,bottle24,19.4,0.302
 FD295,29069231,Field Day,Avocado Oil Refined,Canned Goods,bottle17,32.3,0.284
 FD296,25908183,Field Day,Sweet Corn Whole Kernel,Canned Goods,can15,34.2,0.28
-FD297,042563600662,Field Day,Skinny Stick Pretzels,Canned Goods,can12std,28.6,0.293
 FD298,10532485,Field Day,Olives Black Pitted Medium Ripe,Canned Goods,jar8,16.1,0.305
 FD299,20420918,Field Day,Skip White Albacore Tuna No Salt,Canned Goods,can5,28.8,0.299
 FD30,042563606640,Field Day,Organic Chicken Bone Broth,Soups,cartonSoup,25.2,0.287
@@ -1958,3 +1956,4 @@ WAT025,192150202974,Waterloo,Grapefruit Sparkling Water,Beverages,bottle12,29.1,
 WAT026,09125940,Waterloo,Cherry Limeade Sparkling Water,Beverages,bottle12,31.1,0.304
 WAT027,192150237310,Waterloo,Sparkling Water,Beverages,bottle12,32.7,0.318
 WAT028,192150242192,Waterloo,Sparking Water Melon Medley,Beverages,bottle12,37.4,0.305
+FD115,042563602208,Field Day,Organic Crunchy Peanut Butter,Nut Butters,jar24,14.2,0.276
