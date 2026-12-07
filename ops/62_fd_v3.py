@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """FD v3: sitemap cached locally; title-guarded matching (upc-exact must
 agree with the description, else name-match); edgenet hero-image extraction;

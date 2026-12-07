@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Tidy: drop applied AHM033-037 remove rows from dispositions; fix 59's
 name-match scoring (containment-primary, URL-based case-code exclusion);

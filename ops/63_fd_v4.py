@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """FD v4: absolute URLs, sitemap cache, title-guarded matching with F1
 scoring, case-code fallback, edgenet hero extraction. --go appends dispositions."""

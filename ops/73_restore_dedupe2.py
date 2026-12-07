@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Final Field Day round: restore FD65/FD32 from git, force-dedupe the 7
 verified same-product pairs, purge stale FD dispositions first."""

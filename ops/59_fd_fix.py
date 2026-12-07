@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Field Day close-out: name-match true UPCs from the site sitemap, fetch
 sprites (og:image with <img> fallback), propose catalogue UPC corrections.

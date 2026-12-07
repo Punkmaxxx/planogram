@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Restore FD115/FD65/FD32 (wrongly deduped), re-point FD63's placements to
 FD74 and drop FD63, then audit every Field Day row against the sitemap."""

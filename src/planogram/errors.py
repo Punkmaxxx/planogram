@@ -57,6 +57,10 @@ class ProposalAlreadyApplied(PlanogramError):
 
 
 
+class PlacementLocked(PlanogramError):
+    code, status = "PLACEMENT_LOCKED", 409
+
+
 class HardRuleViolation(PlanogramError):
     code, status = "HARD_RULE_VIOLATION", 409
 

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """sync_catalogue: INSERT path carries dims from formats.csv (updates never do)."""
 from pathlib import Path

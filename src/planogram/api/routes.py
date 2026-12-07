@@ -15,10 +15,10 @@ from sqlmodel import Session, col, select
 
 from .. import autofill
 from ..errors import (
-    FacingsOutOfRange,
     HardRuleViolation,
     InsufficientWidth,
     NotFound,
+    PlacementLocked,
     ProposalAlreadyApplied,
     ShelfOverload,
     StackExceeded,
@@ -305,7 +305,7 @@ def patch_placement(
     if not data:
         return _placement_out(db, p)
     if p.locked and set(data) - {"locked"}:
-        raise FacingsOutOfRange("placement is locked; unlock before editing")
+        raise PlacementLocked("placement is locked; unlock before editing")
 
     orientation = data.get("orientation", p.orientation)
     stack = data.get("stack", p.stack)
@@ -596,7 +596,7 @@ def move_placement(
         raise NotFound(f"placement {placement_id} not on shelf {shelf.id}")
 
     if p.locked:
-        raise FacingsOutOfRange("placement is locked; unlock before moving")
+        raise PlacementLocked("placement is locked; unlock before moving")
     if body.before_id is not None:
         target = next((i for i, r in enumerate(rows) if r.id == body.before_id), None)
         if target is None:

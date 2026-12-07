@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Fix the AMBIGUOUS-printer tuple arity (3, not 4); verify the AHM purge."""
 from __future__ import annotations

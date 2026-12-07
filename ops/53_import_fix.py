@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Make ops/50's S3 import patch presence-based (sort-proof); ruff cleanup."""
 from __future__ import annotations

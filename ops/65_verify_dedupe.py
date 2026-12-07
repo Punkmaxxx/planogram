@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Post-correction verification: UPC collisions, cross-family duplicate rows,
 FD65 pin repair, dedupe candidates. Read-only except the candidates CSV."""

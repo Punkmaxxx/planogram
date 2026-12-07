@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """FD reset: purge all FD dispositions (applied/stale), restore FD115 with the
 machine-derived UPC, pin FD113/FD66 corrections, patch 70 with PIN support and

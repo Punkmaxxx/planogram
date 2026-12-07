@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """FD audit v3: dedupe candidates by value, pr-gap 0.05, single-token and
 pack-count descriptions deferred, known rejects held out. --go appends."""

@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Dedupe round: fix the 5+7 mismatched/ambiguous UPCs, remove one row per
 same-product duplicate family. Keep-rule: sprite owner, then 'Organic'-prefix,

@@ -25,5 +25,5 @@ def test_move_refuses_locked_placement(client, product, shelf):
                 json={"product_id": product.id, "x_mm": 0})
     client.patch("/api/v1/placements/1", json={"locked": True})
     r = client.post("/api/v1/placements/1/move", json={"delta": 1})
-    assert r.status_code == 422, r.text
-    assert r.json()["code"] == "FACINGS_OUT_OF_RANGE"
+    assert r.status_code == 409, r.text
+    assert r.json()["code"] == "PLACEMENT_LOCKED"

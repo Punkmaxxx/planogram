@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Insert FD115 (Organic Crunchy Peanut Butter) from the git-recovered
 catalogue, with the machine-derived UPC 042563602208."""

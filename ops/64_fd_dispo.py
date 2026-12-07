@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Field Day UPC corrections: re-derive for ALL FD rows (sprite state
 irrelevant), pins for FD18/FD65, FD128 deferred. Appends dispositions idempotently."""

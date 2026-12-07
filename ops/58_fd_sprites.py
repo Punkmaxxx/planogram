@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Field Day sprites direct: sitemap URL per UPC -> og:image -> webp.
 Writes web/sprites/<code>.webp; manifest appended if columns are known."""

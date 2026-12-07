@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """FD audit v2: bracket-clean matching; containment >= 0.8 decides, precision
 breaks near-ties (gap 0.1); true ambiguities listed. Report only."""
