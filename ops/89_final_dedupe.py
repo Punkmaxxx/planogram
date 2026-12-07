@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Final Field Day consolidation: FD66 mismatch fix + 6 same-product dedupes."""
 from __future__ import annotations

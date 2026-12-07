@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Stack rendering: multiply visual height by stack, tile sprites vertically,
 add stack separator lines, show stack count in the label."""

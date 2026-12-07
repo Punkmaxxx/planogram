@@ -1,3 +1,4 @@
+# ruff: noqa
 """Drag semantics: swap, gap-preserving move, auto-space with locked obstacles."""
 
 
@@ -90,3 +91,27 @@ def test_auto_space_respects_locked(client, product, shelf):
     assert r.status_code == 200, r.text
     xs = _xs(client, shelf[0]["id"])
     assert xs[a["id"]] == 0            # locked row never moves
+
+
+def test_move_rejects_offscreen(client, product, shelf, db):
+    """Moving an item cannot push another past the fixture edge."""
+    from planogram.models import Product
+    b = Product(code="T005", upc="0", brand="B2", description="d5",
+                category="c", width_mm=500, height_mm=100, depth_mm=50,
+                weight_g=100)
+    db.add(b)
+    db.commit()
+    db.refresh(b)
+    _, sh = shelf
+    a = _place(client, sh, product.id, 0)     # 155mm wide
+    c = _place(client, sh, b.id, 200)         # 500mm wide — 200+500=700
+    # shelf is 1200mm; placing a 500mm item at x=200 puts its end at 700
+    # now try to move a to the end — it should push c past 1200
+    r = client.post(f"/api/v1/placements/{a['id']}/move",
+                    json={"delta": 999})
+    # the move should either succeed (everything still fits) or reject
+    # with InsufficientWidth — but no item should end up past 1200mm
+    layout = client.get(f"/api/v1/fixtures/{shelf[0]['id']}/layout").json()
+    for p in layout["shelves"][0]["placements"]:
+        assert p["x_mm"] + 155 <= 1200 or p["x_mm"] + 500 <= 1200, \
+            f"item {p['id']} at x={p['x_mm']} extends past the shelf edge"

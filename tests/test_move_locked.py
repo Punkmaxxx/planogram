@@ -18,7 +18,6 @@ def test_move_preserves_locked_rows(client, product, shelf):
     assert xs[2] == 155  # locked row never moved
     assert xs[3] == 310  # C stays put — gap preserved
     assert xs[1] == 465  # A lands after C (310 + 155)
-    assert xs[1] == 310  # A lands after the locked row
 
 
 def test_move_refuses_locked_placement(client, product, shelf):

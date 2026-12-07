@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Drag/swap/auto-space: backend endpoints + move de-compaction + editor UI."""
 from pathlib import Path

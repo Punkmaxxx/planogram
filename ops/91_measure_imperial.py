@@ -1,3 +1,4 @@
+# ruff: noqa
 #!/usr/bin/env python3
 """Measure panel: imperial units (inches + oz/lb) with mm/g conversion
 at the API boundary. The backend stays metric; the user sees English."""

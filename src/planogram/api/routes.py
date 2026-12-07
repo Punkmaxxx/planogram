@@ -674,6 +674,12 @@ def move_placement(
         if r.x_mm < cascade_end and r.x_mm + widths[r.id] > target:
             r.x_mm = cascade_end
             cascade_end = r.x_mm + widths[r.id]
+
+    # reject moves that push any item past the shelf edge
+    max_right = max(r.x_mm + widths[r.id] for r in rows)
+    if max_right > fixture.width_mm:
+        raise InsufficientWidth(fixture.width_mm, max_right)
+
     _invalidate(fixture, db)
     db.commit()
     return {"moved": 1, "index": new_index}
@@ -682,7 +688,7 @@ def move_placement(
 @router.post("/placements/{placement_id}/swap")
 def swap_placements(
     placement_id: int, body: SwapIn, db: Session = Depends(db_dep)
-) -> dict:
+) -> dict[str, Any]:
     """Exchange x positions of two placements on the same shelf."""
     a = db.get(Placement, placement_id)
     if a is None:
@@ -705,7 +711,7 @@ def swap_placements(
 
 
 @router.post("/shelves/{shelf_id}/auto-space")
-def auto_space(shelf_id: int, db: Session = Depends(db_dep)) -> dict:
+def auto_space(shelf_id: int, db: Session = Depends(db_dep)) -> dict[str, Any]:
     """Justify: equal gaps between items and equal margins at the edges.
     Locked placements stay put and act as fixed obstacles."""
     shelf = shelf_or_404(db, shelf_id)
@@ -726,7 +732,7 @@ def auto_space(shelf_id: int, db: Session = Depends(db_dep)) -> dict:
         cur = max(cur, e)
     if cur < fixture.width_mm:
         intervals.append((cur, fixture.width_mm))
-    buckets: dict[int, list] = {k: [] for k in range(len(intervals))}
+    buckets: dict[int, list[Any]] = {k: [] for k in range(len(intervals))}
     for p, w in entries:
         if p.locked:
             continue
