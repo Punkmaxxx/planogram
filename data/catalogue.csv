@@ -416,7 +416,7 @@ BRM111,25327298,Bob's Red Mill,Hot Cereal Organic Creamy Buckwheat,Baking,bag16,
 BRM112,25970296,Bob's Red Mill,Cornbread Mix Gluten Free,Baking,box20,5.7,0.287
 BRM113,22858986,Bob's Red Mill,Baking Flour 1 To 1,Baking,bag24,6.2,0.332
 BRM114,26889924,Bob's Red Mill,Active Dry Yeast Gluten Free,Baking,bagChip8,4.1,0.309
-BRM115,26887036,Bob's Red Mill,Baking Soda Gluten Free,Baking,bag16,7.9,0.285
+BRM115,26887036,Bob's Red Mill,Baking Soda Gluten Free,Baking,box16,7.9,0.285
 BRM116,22859068,Bob's Red Mill,Baking Flour 1 To 1 Gluten Free,Baking,flour2,6.4,0.295
 BRM117,24865616,Bob's Red Mill,Polenta Organic Yellow Corn,Baking,bag24,8.6,0.286
 BRM118,039978039026,Bob's Red Mill,Bob'S Better Bar Peanut Butter Chocolate & Oats [UNFI-CARLISLE #2369460],Baking,jar4,9.4,0.321
@@ -639,9 +639,9 @@ FD033,30797048,Field Day,Gravy Turkey Heat N Serve,Canned Goods,can12std,33.6,0.
 FD034,30797123,Field Day,Gravy Mushroom Heat N Serve,Canned Goods,can12std,23.5,0.264
 FD035,31636315,Field Day,Chicken Bone Broth,Soups,cartonSoup,31.6,0.278
 FD036,31363976,Field Day,Pizza Sauce,Pasta Sauce,bottle12,29.7,0.267
-FD037,31410663,Field Day,Cola Sparkling Soda 6/,Beverages,bagChip8,17.3,0.31
-FD038,31410823,Field Day,Cherry Vanilla Sparkling Soda 6/,Beverages,bagChip8,25.4,0.297
-FD039,31410908,Field Day,Root Beer Sparkling Soda 6/,Beverages,bagChip8,35.7,0.31
+FD037,31410663,Field Day,Cola Sparkling Soda 6/,Beverages,can12std,17.3,0.31
+FD038,31410823,Field Day,Cherry Vanilla Sparkling Soda 6/,Beverages,can12std,25.4,0.297
+FD039,31410908,Field Day,Root Beer Sparkling Soda 6/,Beverages,can12std,35.7,0.31
 FD04,042563600044,Field Day,Organic Canned Garbanzo Beans,Canned Goods,can15,19.3,0.283
 FD040,31449045,Field Day,Tomato Ketchup,Canned Goods,bottle17,20.2,0.312
 FD041,32144833,Field Day,Sesame Oil Toasted Unrefined,Canned Goods,bottle8,28.9,0.266
@@ -1006,7 +1006,7 @@ FD92,042563600921,Field Day,Organic Coconut Flour,Baking,bag16,7.7,0.268
 FD93,042563600938,Field Day,Organic Coconut Sugar,Baking,bag16,6.6,0.336
 FD94,042563600945,Field Day,Organic Semi Sweet Chocolate Chips,Baking,bagChip8,7.1,0.328
 FD95,042563600952,Field Day,Organic Raw Cane Sugar,Baking,bag24,12.7,0.285
-FD96,042563600969,Field Day,Baking Soda,Baking,bag16,11.2,0.299
+FD96,042563600969,Field Day,Baking Soda,Baking,box16,11.2,0.299
 FD97,042563600976,Field Day,Baking Powder,Baking,bagChip8,7.1,0.272
 FD98,042563600983,Field Day,Organic Brown Long Grain Rice,Rice & Grains,bag32,8.1,0.32
 FD99,042563600990,Field Day,Organic Thai Jasmine White Rice,Rice & Grains,bag32,8.8,0.313
@@ -1184,7 +1184,7 @@ LD028,101334497402,Liquid Death,Liquid Death Electrolyte Severed Lime,Beverages,
 LD029,101334495590,Liquid Death,Mountain Water,Beverages,bottle17,25.1,0.312
 LD030,404422007256,Liquid Death,Killer Cola,Beverages,can16,21.4,0.276
 LD031,404422007010,Liquid Death,Deathberry Inferno,Beverages,can16,25.3,0.314
-LD032,404422006884,Liquid Death,Cereal Criminal,Beverages,bag16,28.8,0.297
+LD032,404422006884,Liquid Death,Cereal Criminal,Beverages,soda12,28.8,0.297
 LD033,404422007942,Liquid Death,"Sparkling Water, Psycho Cider",Beverages,bottle17,22.6,0.331
 LD034,000119594582,Liquid Death,Cherry Obituary Flavored Sparkling Water,Beverages,bottle17,27.2,0.334
 LD035,404422004422,Liquid Death,Rootbeer Wrath,Beverages,can16,22.0,0.315
@@ -1382,7 +1382,7 @@ PAT025,109810201468,Patagonia Provisions,"Inca Berry + Almond Organic Bar With B
 PAT026,109810222708,Patagonia Provisions,Sardines in Tomato Sauce,Soups,cartonSoup,3.5,0.296
 PAT027,109810227512,Patagonia Provisions,Smoked jack mackerel,Soups,cartonSoup,6.5,0.3
 PAT028,109810226140,Patagonia Provisions,Bison Stick,Soups,cartonSoup,6.4,0.262
-PCF001,5101411120112,Everyone,Everyone Hand Soap Pacific Eucalyptus [UNFI-CARLISLE #2859064],Household,cartonSoup,11.6,0.263
+PCF001,5101411120112,Everyone,Everyone Hand Soap Pacific Eucalyptus [UNFI-CARLISLE #2859064],Personal Care,cartonSoup,11.6,0.263
 PCF002,878639013667,Every Man Jack,Every Man Jack Bar Soap Pacific Dive [UNFI-CARLISLE #3087376],Household,cartonSoup,5.6,0.273
 PCF003,31579551,Pacific Foods,Chicken Broth 4 Pack 6/,Soups,cartonSoup,12.4,0.265
 PCF004,26281544,Pacific Foods,Alm Barista Series Unswt,Soups,cartonSoup,12.0,0.303
