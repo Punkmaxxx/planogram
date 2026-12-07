@@ -1,9 +1,10 @@
 # ruff: noqa: ANN001, ANN201
 import importlib.util
+import types
 from pathlib import Path
 
 
-def _mod():
+def _mod() -> types.ModuleType:
     p = Path(__file__).resolve().parents[1] / "ops" / "109_upc_audit.py"
     spec = importlib.util.spec_from_file_location("upc_audit", p)
     mod = importlib.util.module_from_spec(spec)
