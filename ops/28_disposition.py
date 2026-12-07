@@ -76,6 +76,8 @@ for r in rows:
         new["category"] = d["new_category"]
     if d["new_upc"]:
         new["upc"] = d["new_upc"]
+    if d["action"] == "blank_upc":
+        new["upc"] = ""
     changed = [k for k in fields if new[k] != r[k]]
     if changed:
         print(f"  {d['action']:12} {r['code']}: "
