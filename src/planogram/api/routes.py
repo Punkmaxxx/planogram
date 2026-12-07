@@ -51,6 +51,7 @@ from ..schemas import (
     ApplyIn,
     FixtureIn,
     FixtureOut,
+    FindingOut,
     LayoutOut,
     PlacementIn,
     PlacementOut,
@@ -391,8 +392,8 @@ def delete_placement(placement_id: int, db: Session = Depends(db_dep)) -> Respon
     return Response(status_code=204)
 
 
-@router.get("/shelves/{shelf_id}/findings")
-def shelf_findings(shelf_id: int, db: Session = Depends(db_dep)) -> list[dict[str, Any]]:
+@router.get("/shelves/{shelf_id}/findings", response_model=list[FindingOut])
+def shelf_findings(shelf_id: int, db: Session = Depends(db_dep)) -> list[FindingOut]:
     shelf = shelf_or_404(db, shelf_id)
     fixture = fixture_or_404(db, shelf.fixture_id)
     found = evaluate(
@@ -403,7 +404,11 @@ def shelf_findings(shelf_id: int, db: Session = Depends(db_dep)) -> list[dict[st
         placements=placement_views(db, shelf_id),
         rules=rules(db),
     )
-    return [asdict(f) for f in found]
+    return [
+        FindingOut(rule_type=f.rule_type, severity=f.severity, message=f.message,
+                   placement_ids=list(f.placement_ids))
+        for f in found
+    ]
 
 
 @router.post("/shelves/{shelf_id}/autofill", response_model=ProposalOut)

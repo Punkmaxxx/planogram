@@ -103,3 +103,13 @@ def test_edit_returns_fixture_to_draft(client, product, shelf):
     assert client.get(f"/api/v1/fixtures/{fx['id']}").json()["status"] == "approved"
     client.post(f"/api/v1/shelves/{sh['id']}/placements", json={"product_id": product.id, "x_mm": 0})
     assert client.get(f"/api/v1/fixtures/{fx['id']}").json()["status"] == "draft"
+
+
+def test_findings_shape(client, product, shelf):
+    _, sh = shelf
+    client.post("/api/v1/rules", json={"kind": "min_facings", "severity": "hard", "param": 3})
+    client.post(f"/api/v1/shelves/{sh['id']}/placements",
+                json={"product_id": product.id, "x_mm": 0, "facings": 1})
+    found = client.get(f"/api/v1/shelves/{sh['id']}/findings").json()
+    assert found and set(found[0]) == {"rule_type", "severity", "message", "placement_ids"}
+    assert isinstance(found[0]["placement_ids"], list)
