@@ -47,10 +47,6 @@ class ShelfOverload(ValidationFailure):
     code = "SHELF_OVERLOAD"
 
 
-class FacingsOutOfRange(ValidationFailure):
-    code = "FACINGS_OUT_OF_RANGE"
-
-
 class ProposalAlreadyApplied(PlanogramError):
     code, status = "PROPOSAL_ALREADY_APPLIED", 409
 
