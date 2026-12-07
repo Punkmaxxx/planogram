@@ -44,7 +44,10 @@ for code, r in cat.items():
             # dims are measured data managed outside the sync
             "velocity": float(r["velocity"] or 0), "margin": float(r["margin"] or 0)}
     if code not in db_rows:
-        inserts.append((code, want))
+        # new rows need dims to satisfy NOT NULL; updates stay dims-free
+        w, h, d, wt = fmt[r['format']]
+        inserts.append((code, {**want, 'width_mm': w, 'height_mm': h,
+                                'depth_mm': d, 'weight_g': wt}))
         continue
     have = db_rows[code]
     diff = {k: v for k, v in want.items() if have.get(k) != v}
