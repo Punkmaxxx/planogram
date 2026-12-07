@@ -626,9 +626,9 @@ FD017,32490183,Field Day,Diced Green Chilies Tomatoes,Canned Goods,can12std,19.9
 FD018,32493726,Field Day,Yellow Cling Peach Slices,Canned Goods,can15,22.7,0.294
 FD019,32493801,Field Day,Bartlett Pear Slices,Canned Goods,can15,24.3,0.277
 FD02,042563600020,Field Day,Organic Canned Pinto Beans,Canned Goods,can15,30.1,0.248
-FD020,32495478,Field Day,Panko Bread Crumbs,Baking,can12std,32.0,0.268
-FD021,32495546,Field Day,Italian Style Bread Crumbs,Baking,can15,16.2,0.297
-FD022,32495621,Field Day,Original Bread Crumbs,Baking,can15,20.7,0.264
+FD020,32495478,Field Day,Panko Bread Crumbs,Baking,crumb8,32.0,0.268
+FD021,32495546,Field Day,Italian Style Bread Crumbs,Baking,crumb15,16.2,0.297
+FD022,32495621,Field Day,Original Bread Crumbs,Baking,crumb15,20.7,0.264
 FD023,32520040,Field Day,Chicken Noodle Soup,Soups,cartonSoup,36.1,0.256
 FD024,32520125,Field Day,Chicken Wild Rice Soup,Soups,cartonSoup,23.4,0.258
 FD025,32520200,Field Day,Tomato Basil Soup,Soups,cartonSoup,23.7,0.303
@@ -688,9 +688,9 @@ FD073,21072338,Field Day,Stone Ground Mustard,Canned Goods,bottle8,26.5,0.255
 FD074,24756143,Field Day,Coconut Almonds,Canned Goods,pouch10,26.2,0.301
 FD075,24761093,Field Day,Shampoo Lavender,Personal Care,bottle12,17.1,0.277
 FD076,29704811,Field Day,Mustard Dijon,Canned Goods,bottle8,21.8,0.304
-FD077,10531808,Field Day,Brown Rice Kids Mix Pasta,Pasta,bagChip8,21.0,0.287
+FD077,10531808,Field Day,Brown Rice Kids Mix Pasta,Pasta,box8,21.0,0.287
 FD078,10531723,Field Day,Brown Rice Fetuccine,Canned Goods,bagChip8,31.2,0.301
-FD079,24921978,Field Day,Clsc Mild Cheddar Mac & Chs,Pasta,can5,35.1,0.26
+FD079,24921978,Field Day,Clsc Mild Cheddar Mac & Chs,Pasta,pt1,35.1,0.26
 FD08,042563600082,Field Day,Canned Organic Three Bean Blend,Canned Goods,can15,15.7,0.261
 FD080,28911098,Field Day,Portobello Mushroom Pasta Sauce,Pasta Sauce,bottle24,30.0,0.268
 FD081,30300873,Field Day,Black Chia Seeds,Canned Goods,pouch10,30.9,0.274
